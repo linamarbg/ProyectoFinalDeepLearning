@@ -13,11 +13,12 @@ Código común para entrenar y evaluar los modelos. No define ninguna arquitectu
 | `metricas.py` | MAE, RMSE, MASE y AUC de interrupción |
 | `referencias.py` | Persistencia e ingenuo estacional en validación |
 | `entrenamiento.py` | Bucle de PyTorch: semillas, parada temprana y checkpoints |
-| `correr.py` | Corre un modelo en un bloque, de los datos al registro |
+| `correr.py` | Corre un modelo en un bloque o en la prueba final, de los datos al registro |
+| `piloto.py` | Corre el piloto y calcula la variabilidad y el número de ejecuciones |
 | `salidas.py` | Escribe predicciones y tablas de métricas |
 | `congelar_prueba.py` | Guarda y verifica el hash del conjunto de prueba |
 | `prueba_humo.py` | Prueba la cadena completa con un modelo trivial |
-| `colab_prueba_gpu.ipynb` | Corre la prueba de humo en Colab con GPU y Drive |
+| `colab_prueba_gpu.ipynb` | Corre la prueba de humo en Colab con GPU y Drive, sin tokens |
 | `pruebas/` | Pruebas automáticas. Ninguna lee 2025 |
 
 ## Uso
@@ -70,8 +71,17 @@ En Colab, `DIR_SALIDA` apunta a la carpeta de Drive. Sin esa variable, todo qued
 | Registro de cada corrida | `resultados/corridas/<corrida>.json` y `<corrida>_curvas.csv` | Sí |
 | Métricas por corrida | `resultados/metricas_por_corrida.csv` | Sí |
 | Referencias | `resultados/referencias_validacion.csv` | Sí |
+| Resumen del piloto | `resultados/piloto_por_modelo.csv` y `piloto_por_par.csv` | Sí |
+| Predicciones de la prueba | `resultados/predicciones/prueba/<modelo>_s<semilla>.parquet` | No |
+| Evaluaciones de la prueba | `resultados/evaluaciones_prueba.csv` | Sí |
 
 Si se corta la sesión, basta volver a correr con la misma configuración: continúa desde la última época. Con otra configuración da error, para no mezclar corridas.
+
+## Del piloto a la prueba
+
+1. **Piloto:** `correr_piloto` corre cada modelo con al menos 5 semillas en un bloque de validación. Después, `python3 src/piloto.py --delta <δ> --pliegue 4 --modelos a,b,c` calcula media, desviación, coeficiente de variación, `σ_d`, `δ/σ_d`, el número de ejecuciones y la diferencia mínima detectable. Usa la aproximación normal que pide el enunciado; `estadistica/comparacion.py` usa la t exacta, que con pocas semillas pide algo más. Por eso `corridas_requeridas` nunca baja de 6.
+2. **Preregistro:** se completa y se fecha `preregistro/borrador_preregistro.md` antes de la corrida definitiva.
+3. **Prueba:** `correr_prueba(fabrica, cfg, confirmar=True)`, con `pliegue=0`. Verifica el hash y se niega a evaluar dos veces la misma corrida. Si la sesión se corta durante el entrenamiento, se retoma sin gastar la evaluación; una falla durante la evaluación sí la gasta.
 
 ## Entradas
 
@@ -93,7 +103,7 @@ Están aquí para que se puedan revisar. Hay que cerrarlas antes del preregistro
 - **Optimizador:** Adam, con reducción opcional de la tasa de aprendizaje. Si la literatura usa otro, hay que agregarlo.
 - **Pérdida:** MAE por defecto; también admite Huber y MSE. Debe ser la misma para los tres modelos.
 
-## Pendiente para la corrida definitiva
+## Pendiente
 
-- Evaluar 2025 una sola vez por corrida. Falta el código que lo haga cumplir; hoy ninguna ruta del pipeline lo evalúa.
-- Verificar el hash con `congelar_prueba.py` antes de esa evaluación. Este es el hash propuesto como oficial; `eda/resultados/huellas.json` trae otro, calculado con otro método, y hay que dejar uno solo.
+- `eda/resultados/huellas.json` trae otro hash de la prueba, calculado con otro método. El oficial es el de `preregistro/hash_prueba.json`, que cubre todas las columnas crudas, y falta alinear el EDA.
+- Los tres modelos, que salen de `literatura/modelos_seleccionados.md`.

@@ -40,6 +40,23 @@ def hash_prueba() -> tuple[str, int]:
     return hashlib.sha256(texto.encode("utf-8")).hexdigest(), len(t)
 
 
+def verificar_hash() -> str:
+    """Comprueba que el conjunto de prueba es el congelado y devuelve su hash.
+
+    Raises
+    ------
+    RuntimeError
+        Si no hay hash guardado o si el conjunto cambió.
+    """
+    if not RUTA_HASH.exists():
+        raise RuntimeError(f"Falta {RUTA_HASH}: corre src/congelar_prueba.py.")
+    guardado = json.loads(RUTA_HASH.read_text(encoding="utf-8"))["sha256"]
+    valor, _ = hash_prueba()
+    if valor != guardado:
+        raise RuntimeError(f"El conjunto de prueba cambió. Guardado {guardado}, ahora {valor}.")
+    return valor
+
+
 def main() -> int:
     valor, filas = hash_prueba()
     if RUTA_HASH.exists():

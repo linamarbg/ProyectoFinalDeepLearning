@@ -12,19 +12,20 @@ from config import SALIDA
 COLUMNAS_PREDICCION = ["fila", "semana_t1", "y_real", "y_pred"]
 
 
-def ruta_predicciones(modelo: str, semilla: int, salida: Path = SALIDA) -> Path:
+def ruta_predicciones(modelo: str, semilla: int, salida: Path = SALIDA, subcarpeta: str = "") -> Path:
     """Devuelve la ruta acordada en DECISIONES.md: `<modelo>_s<semilla>.parquet`."""
-    return Path(salida) / "resultados" / "predicciones" / f"{modelo}_s{semilla}.parquet"
+    return Path(salida) / "resultados" / "predicciones" / subcarpeta / f"{modelo}_s{semilla}.parquet"
 
 
 def guardar_predicciones(modelo: str, semilla: int, fila: np.ndarray, semana_t1: np.ndarray,
-                         y_real: np.ndarray, y_pred: np.ndarray, salida: Path = SALIDA) -> Path:
+                         y_real: np.ndarray, y_pred: np.ndarray, salida: Path = SALIDA,
+                         subcarpeta: str = "") -> Path:
     """Guarda predicciones en el formato acordado con Camilo.
 
     Un modelo y una semilla comparten archivo entre pliegues. Si una `fila` ya estaba, se reemplaza,
-    así que repetir un pliegue no duplica nada.
+    así que repetir un pliegue no duplica nada. Las de la prueba van en `subcarpeta="prueba"`.
     """
-    ruta = ruta_predicciones(modelo, semilla, salida)
+    ruta = ruta_predicciones(modelo, semilla, salida, subcarpeta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     nuevo = pd.DataFrame({"fila": fila, "semana_t1": semana_t1, "y_real": y_real, "y_pred": y_pred})
     if ruta.exists():

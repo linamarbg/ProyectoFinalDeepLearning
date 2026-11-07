@@ -66,10 +66,10 @@ def test_variables_espaciales_no_miran_el_futuro(panel):
 
 def test_conjuntos_del_pliegue_estan_en_orden_y_con_hueco(panel):
     d = preparar_pliegue(panel, pliegue=1)
-    tr, pa, va = d.entrenamiento.semana_t1, d.parada.semana_t1, d.validacion.semana_t1
+    tr, pa, va = d.entrenamiento.semana_t1, d.parada.semana_t1, d.evaluacion.semana_t1
     assert np.timedelta64(pa.min() - tr.max(), "D") == np.timedelta64(9 * 7, "D")
     assert np.timedelta64(va.min() - pa.max(), "D") == np.timedelta64(9 * 7, "D")
-    assert len(d.validacion) == 90_003
+    assert len(d.evaluacion) == 90_003
     assert d.dimensiones["ventana"] == VENTANA
     assert d.dimensiones["n_canales"] == 3
     assert np.isfinite(d.entrenamiento.x).all()
