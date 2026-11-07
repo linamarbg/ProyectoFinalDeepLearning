@@ -29,7 +29,7 @@
 
 - **Primaria:** MAE. **Secundarias:** RMSE, MASE y AUC de interrupción.
 - **Referencias ingenuas:** persistencia e ingenuo estacional, más la mediana del entrenamiento como contexto (`resultados/referencias_validacion.csv`).
-- **Margen δ:** PENDIENTE. `DECISIONES.md` lo ancla al MAE de persistencia, pero en validación la mediana constante tiene menor MAE que la persistencia, así que hay que acordar sobre qué referencia se calcula.
+- **Margen δ:** propuesta de Lina del 2026-11-07, PENDIENTE de acordar con Camilo: δ = 0,0032, el 1 % del MAE de la mejor referencia ingenua en validación, que es la mediana del entrenamiento (0,3188). `DECISIONES.md` todavía lo ancla al MAE de persistencia (0,3487), y cambiarlo exige ese acuerdo.
 
 ## 5. Modelos base
 
