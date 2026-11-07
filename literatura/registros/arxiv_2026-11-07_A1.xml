@@ -1,0 +1,765 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/3TS/G889l1OhAK40xFLjC1nHRCI</id>
+  <title>arXiv Query: search_query=(abs:"deep learning" OR abs:"neural network" OR abs:"neural networks" OR abs:LSTM OR abs:GRU OR abs:"temporal convolutional" OR abs:transformer) AND (abs:forecasting OR abs:forecast OR abs:"time series" OR abs:"price prediction" OR abs:"demand prediction" OR abs:"supply prediction") AND (abs:"food supply" OR abs:"food market" OR abs:"food price" OR abs:"food prices" OR abs:"agri-food" OR abs:"agricultural product" OR abs:"agricultural products" OR abs:"agricultural commodity" OR abs:"agricultural commodities" OR abs:"agricultural price" OR abs:"agricultural prices" OR abs:"agricultural supply chain" OR abs:"vegetable price" OR abs:"vegetable prices" OR abs:"market arrival" OR abs:"market arrivals" OR abs:"supply volume" OR abs:"wholesale market")&amp;id_list=&amp;start=0&amp;max_results=100</title>
+  <updated>2026-11-07T17:07:57Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=(abs:%22deep+learning%22+OR+(abs:%22neural+network%22+OR+(abs:%22neural+networks%22+OR+(abs:LSTM+OR+(abs:GRU+OR+(abs:%22temporal+convolutional%22+OR+abs:transformer))))))+AND+((abs:forecasting+OR+(abs:forecast+OR+(abs:%22time+series%22+OR+(abs:%22price+prediction%22+OR+(abs:%22demand+prediction%22+OR+abs:%22supply+prediction%22)))))+AND+(abs:%22food+supply%22+OR+(abs:%22food+market%22+OR+(abs:%22food+price%22+OR+(abs:%22food+prices%22+OR+(abs:%22agri-food%22+OR+(abs:%22agricultural+product%22+OR+(abs:%22agricultural+products%22+OR+(abs:%22agricultural+commodity%22+OR+(abs:%22agricultural+commodities%22+OR+(abs:%22agricultural+price%22+OR+(abs:%22agricultural+prices%22+OR+(abs:%22agricultural+supply+chain%22+OR+(abs:%22vegetable+price%22+OR+(abs:%22vegetable+prices%22+OR+(abs:%22market+arrival%22+OR+(abs:%22market+arrivals%22+OR+(abs:%22supply+volume%22+OR+abs:%22wholesale+market%22))))))))))))))))))&amp;start=0&amp;max_results=100&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>100</opensearch:itemsPerPage>
+  <opensearch:totalResults>29</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2501.16697v2</id>
+    <title>An Analysis of the Interdependence Between Peanut and Other Agricultural Commodities in China's Futures Market</title>
+    <updated>2025-02-25T14:09:49Z</updated>
+    <link href="https://arxiv.org/abs/2501.16697v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.16697v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This study analyzes historical data from five agricultural commodities in the Chinese futures market to explore the correlation, cointegration, and Granger causality between Peanut futures and related futures. Multivariate linear regression models are constructed for prices and logarithmic returns, while dynamic relationships are examined using VAR and DCC-EGARCH models. The results reveal a significant dynamic linkage between Peanut and Soybean Oil futures through DCC-EGARCH, whereas the VAR model suggests limited influence from other futures. Additionally, the application of MLP, CNN, and LSTM neural networks for price prediction highlights the critical role of time step configurations in forecasting accuracy. These findings provide valuable insights into the interconnectedness of agricultural futures markets and the efficacy of advanced modeling techniques in financial analysis.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-28T04:29:05Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Suke Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.30720v1</id>
+    <title>Kalimati Vegetable Price Index Forecasting with a Momentum Corrected Online Stacking Ensemble</title>
+    <updated>2026-05-29T01:25:32Z</updated>
+    <link href="https://arxiv.org/abs/2605.30720v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.30720v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Forecasting agricultural commodity prices in emerging economies is difficult due to high volatility, frequent supply disruptions, and strong cultural influences on demand. This study introduces the Kalimati Vegetable Price Index (KVPI), a new inverse-volatility weighted composite index that aggregates 135 daily wholesale commodities from Kathmandu over ten years (2013-2023). By creating a stable macro-level signal, the KVPI reduces the noise inherent in modelling individual crops. A rich set of 64 causally valid features was developed, including festival lead-lag effects, rolling statistics, and calendar variables. Fourteen forecasting models spanning statistical, tree-based, deep learning, hybrid, and transformer architectures were rigorously evaluated across short (7-day), medium (14- and 30-day), and long-term (90-day) horizons. Tree-based ensembles proved notably robust, while classical statistical models and complex transformers struggled with the noisy dataset. The proposed Momentum-Corrected Online Stacking Ensemble achieved the strongest performance, yielding a Root Mean Square Error (RMSE) of 1.771, an exceptionally low Mean Absolute Percentage Error (MAPE) of 0.68%, and explaining 84.5% of the variance (R-squared = 0.845) at the 90-day horizon. This open-source pipeline provides policymakers and supply chain actors in Nepal and similar markets with a practical, reliable tool for anticipating price movements and strengthening food security.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-29T01:25:32Z</published>
+    <arxiv:comment>21 pages, 8 figures, 2 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sahaj Raj Malla</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.12747v1</id>
+    <title>Automated Agriculture Commodity Price Prediction System with Machine Learning Techniques</title>
+    <updated>2021-06-24T03:10:25Z</updated>
+    <link href="https://arxiv.org/abs/2106.12747v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.12747v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The intention of this research is to study and design an automated agriculture commodity price prediction system with novel machine learning techniques. Due to the increasing large amounts historical data of agricultural commodity prices and the need of performing accurate prediction of price fluctuations, the solution has largely shifted from statistical methods to machine learning area. However, the selection of proper set from historical data for forecasting still has limited consideration. On the other hand, when implementing machine learning techniques, finding a suitable model with optimal parameters for global solution, nonlinearity and avoiding curse of dimensionality are still biggest challenges, therefore machine learning strategies study are needed. In this research, we propose a web-based automated system to predict agriculture commodity price. In the two series experiments, five popular machine learning algorithms, ARIMA, SVR, Prophet, XGBoost and LSTM have been compared with large historical datasets in Malaysia and the most optimal algorithm, LSTM model with an average of 0.304 mean-square error has been selected as the prediction engine of the proposed system.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-24T03:10:25Z</published>
+    <arxiv:comment>This paper has been submitted to Advances in Science, Technology and Engineering Systems Journal</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Zhiyuan Chen</name>
+    </author>
+    <author>
+      <name>Howe Seng Goh</name>
+    </author>
+    <author>
+      <name>Kai Ling Sin</name>
+    </author>
+    <author>
+      <name>Kelly Lim</name>
+    </author>
+    <author>
+      <name>Nicole Ka Hei Chung</name>
+    </author>
+    <author>
+      <name>Xin Yu Liew</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.00698v1</id>
+    <title>NourishNet: Proactive Severity State Forecasting of Food Commodity Prices for Global Warning Systems</title>
+    <updated>2024-06-30T13:43:26Z</updated>
+    <link href="https://arxiv.org/abs/2407.00698v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.00698v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Price volatility in global food commodities is a critical signal indicating potential disruptions in the food market. Understanding forthcoming changes in these prices is essential for bolstering food security, particularly for nations at risk. The Food and Agriculture Organization of the United Nations (FAO) previously developed sophisticated statistical frameworks for the proactive prediction of food commodity prices, aiding in the creation of global early warning systems. These frameworks utilize food security indicators to produce accurate forecasts, thereby facilitating preparations against potential food shortages. Our research builds on these foundations by integrating robust price security indicators with cutting-edge deep learning (DL) methodologies to reveal complex interdependencies. DL techniques examine intricate dynamics among diverse factors affecting food prices. Through sophisticated time-series forecasting models coupled with a classification model, our approach enhances existing models to better support communities worldwide in advancing their food security initiatives.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.GN" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.NA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-30T13:43:26Z</published>
+    <arxiv:comment>MICS 2024 1st Place Paper, MSOE AI-Club Research Group</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sydney Balboni</name>
+    </author>
+    <author>
+      <name>Grace Ivey</name>
+    </author>
+    <author>
+      <name>Brett Storoe</name>
+    </author>
+    <author>
+      <name>John Cisler</name>
+    </author>
+    <author>
+      <name>Tyge Plater</name>
+    </author>
+    <author>
+      <name>Caitlyn Grant</name>
+    </author>
+    <author>
+      <name>Ella Bruce</name>
+    </author>
+    <author>
+      <name>Benjamin Paulson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.05430v1</id>
+    <title>Day-Ahead Electricity Price Forecasting for Volatile Markets Using Foundation Models with Regularization Strategy</title>
+    <updated>2026-02-05T08:20:50Z</updated>
+    <link href="https://arxiv.org/abs/2602.05430v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.05430v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Electricity price forecasting (EPF) is essential for energy markets stakeholders (e.g. grid operators, energy traders, policymakers) but remains challenging due to the inherent volatility and nonlinearity of price signals. Traditional statistical and deep learning (DL) models often struggle to capture complex temporal dependencies and integrate heterogeneous data effectively. While time series foundation models (TSFMs) have shown strong performance in general time series forecasting tasks, such as traffic forecasting and weather forecasting. However, their effectiveness in day-ahead EPF, particularly in volatile markets, remains underexplored. This paper presents a spike regularization strategy and evaluates a wide range of TSFMs, including Tiny Time Mixers (TTMs), MOIRAI, MOMENT, and TimesFM, against traditional statistical and DL models such as Autoregressive Integrated Moving Average (ARIMA), Long-short Term Memory (LSTM), and Convolutional Neural Network - LSTM (CNN-LSTM) using half-hourly wholesale market data with volatile trends in Singapore. Exogenous factors (e.g. weather and calendar variables) are also incorporated into models where applicable. Results demonstrate that TSFMs consistently outperform traditional approaches, achieving up to 37.4% improvement in MAPE across various evaluation settings. The findings offer practical guidance for improving forecast accuracy and decision-making in volatile electricity markets.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-05T08:20:50Z</published>
+    <arxiv:comment>Accepted to AI4TS Workshop @ AAAI'26 (Oral and Poster), see https://ai4ts.github.io/aaai2026</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Kritchanat Ponyuenyong</name>
+    </author>
+    <author>
+      <name>Pengyu Tu</name>
+    </author>
+    <author>
+      <name>Jia Wei Tan</name>
+    </author>
+    <author>
+      <name>Wei Soon Cheong</name>
+    </author>
+    <author>
+      <name>Jamie Ng Suat Ling</name>
+    </author>
+    <author>
+      <name>Lianlian Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.06227v1</id>
+    <title>A Benchmark of Classical and Deep Learning Models for Agricultural Commodity Price Forecasting on A Novel Bangladeshi Market Price Dataset</title>
+    <updated>2026-03-27T20:21:52Z</updated>
+    <link href="https://arxiv.org/abs/2604.06227v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.06227v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurate short-term forecasting of agricultural commodity prices is critical for food security planning and smallholder income stabilisation in developing economies, yet machine-learning-ready datasets for this purpose remain scarce in South Asia. This paper makes two contributions. First, we introduce AgriPriceBD, a benchmark dataset of 1,779 daily retail mid-prices for five Bangladeshi commodities - garlic, chickpea, green chilli, cucumber, and sweet pumpkin - spanning July 2020 to June 2025, extracted from government reports via an LLM-assisted digitisation pipeline. Second, we evaluate seven forecasting approaches spanning classical models - naïve persistence, SARIMA, and Prophet - and deep learning architectures - BiLSTM, Transformer, Time2Vec-enhanced Transformer, and Informer - with Diebold-Mariano statistical significance tests. Commodity price forecastability is fundamentally heterogeneous: naïve persistence dominates on near-random-walk commodities. Time2Vec temporal encoding provides no statistically significant advantage over fixed sinusoidal encoding and causes catastrophic degradation on green chilli (+146.1% MAE, p&lt;0.001). Prophet fails systematically, attributable to discrete step-function price dynamics incompatible with its smooth decomposition assumptions. Informer produces erratic predictions (variance up to 50x ground-truth), confirming sparse-attention Transformers require substantially larger training sets than small agricultural datasets provide. All code, models, and data are released publicly to support replication and future forecasting research on agricultural commodity markets in Bangladesh and similar developing economies.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="econ.EM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-27T20:21:52Z</published>
+    <arxiv:comment>26 pages, 22 figures, 7 tables</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Tashreef Muhammad</name>
+    </author>
+    <author>
+      <name>Tahsin Ahmed</name>
+    </author>
+    <author>
+      <name>Meherun Farzana</name>
+    </author>
+    <author>
+      <name>Md. Mahmudul Hasan</name>
+    </author>
+    <author>
+      <name>Abrar Eyasir</name>
+    </author>
+    <author>
+      <name>Md. Emon Khan</name>
+    </author>
+    <author>
+      <name>Mahafuzul Islam Shawon</name>
+    </author>
+    <author>
+      <name>Ferdous Mondol</name>
+    </author>
+    <author>
+      <name>Mahmudul Hasan</name>
+    </author>
+    <author>
+      <name>Muhammad Ibrahim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.13638v2</id>
+    <title>EDLaaS: Fully Homomorphic Encryption Over Neural Network Graphs for Vision and Private Strawberry Yield Forecasting</title>
+    <updated>2022-10-18T10:07:07Z</updated>
+    <link href="https://arxiv.org/abs/2110.13638v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.13638v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present automatically parameterised Fully Homomorphic Encryption (FHE) for encrypted neural network inference and exemplify our inference over FHE compatible neural networks with our own open-source framework and reproducible examples. We use the 4th generation Cheon, Kim, Kim and Song (CKKS) FHE scheme over fixed points provided by the Microsoft Simple Encrypted Arithmetic Library (MS-SEAL). We significantly enhance the usability and applicability of FHE in deep learning contexts, with a focus on the constituent graphs, traversal, and optimisation. We find that FHE is not a panacea for all privacy preserving machine learning (PPML) problems, and that certain limitations still remain, such as model training. However we also find that in certain contexts FHE is well suited for computing completely private predictions with neural networks. The ability to privately compute sensitive problems more easily, while lowering the barriers to entry, can allow otherwise too-sensitive fields to begin advantaging themselves of performant third-party neural networks. Lastly we show how encrypted deep learning can be applied to a sensitive real world problem in agri-food, i.e. strawberry yield forecasting, demonstrating competitive performance. We argue that the adoption of encrypted deep learning methods at scale could allow for a greater adoption of deep learning methodologies where privacy concerns exists, hence having a large positive potential impact within the agri-food sector and its journey to net zero.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-26T12:43:35Z</published>
+    <arxiv:comment>13 pages, 6 figures, journal</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>George Onoufriou</name>
+    </author>
+    <author>
+      <name>Marc Hanheide</name>
+    </author>
+    <author>
+      <name>Georgios Leontidis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.13681v1</id>
+    <title>Wholesale Electricity Price Forecasting using Integrated Long-term Recurrent Convolutional Network Model</title>
+    <updated>2021-12-23T06:45:12Z</updated>
+    <link href="https://arxiv.org/abs/2112.13681v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.13681v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Electricity price is a key factor affecting the decision-making for all market participants. Accurate forecasting of electricity prices is very important and is also very challenging since electricity price is highly volatile due to various factors. This paper proposes an integrated long-term recurrent convolutional network (ILRCN) model to predict electricity prices considering the majority contributing attributes to the market price as input. The proposed ILRCN model combines the functionalities of convolutional neural network and long short-term memory (LSTM) algorithm along with the proposed novel conditional error correction term. The combined ILRCN model can identify the linear and non-linear behavior within the input data. We have used ERCOT wholesale market price data along with load profile, temperature, and other factors for the Houston region to illustrate the proposed model. The performance of the proposed ILRCN electricity price forecasting model is verified using performance/evaluation metrics like mean absolute error and accuracy. Case studies reveal that the proposed ILRCN model is accurate and efficient in electricity price forecasting as compared to the support vector machine (SVM) model, fully-connected neural network model, LSTM model and the LRCN model without the conditional error correction stage.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-23T06:45:12Z</published>
+    <arxiv:comment>9 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Vasudharini Sridharan</name>
+    </author>
+    <author>
+      <name>Mingjian Tuo</name>
+    </author>
+    <author>
+      <name>Xingpeng Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.09907v1</id>
+    <title>Avocado Price Prediction Using a Hybrid Deep Learning Model: TCN-MLP-Attention Architecture</title>
+    <updated>2025-05-15T02:26:22Z</updated>
+    <link href="https://arxiv.org/abs/2505.09907v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.09907v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the growing demand for healthy foods, agricultural product price forecasting has become increasingly important. Hass avocados, as a high-value crop, exhibit complex price fluctuations influenced by factors such as seasonality, region, and weather. Traditional prediction models often struggle with highly nonlinear and dynamic data. To address this, we propose a hybrid deep learning model, TCN-MLP-Attention Architecture, combining Temporal Convolutional Networks (TCN) for sequential feature extraction, Multi-Layer Perceptrons (MLP) for nonlinear interactions, and an Attention mechanism for dynamic feature weighting. The dataset used covers over 50,000 records of Hass avocado sales across the U.S. from 2015 to 2018, including variables such as sales volume, average price, time, region, weather, and variety type, collected from point-of-sale systems and the Hass Avocado Board. After systematic preprocessing, including missing value imputation and feature normalization, the proposed model was trained and evaluated. Experimental results demonstrate that the TCN-MLP-Attention model achieves excellent predictive performance, with an RMSE of 1.23 and an MSE of 1.51, outperforming traditional methods. This research provides a scalable and effective approach for time series forecasting in agricultural markets and offers valuable insights for intelligent supply chain management and price strategy optimization.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-15T02:26:22Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Linwei Zhang</name>
+    </author>
+    <author>
+      <name> LuFeng</name>
+    </author>
+    <author>
+      <name>Ruijia Liang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.13665v1</id>
+    <title>Transformer based Multi-task Fusion Network for Food Spoilage Detection and Shelf life Forecasting</title>
+    <updated>2026-01-20T07:07:21Z</updated>
+    <link href="https://arxiv.org/abs/2601.13665v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.13665v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Food wastage is one of the critical challenges in the agricultural supply chain, and accurate and effective spoilage detection can help to reduce it. Further, it is highly important to forecast the spoilage information. This aids the longevity of the supply chain management in the agriculture field. This motivated us to propose fusion based architectures by combining CNN with LSTM and DeiT transformer for the following multi-tasks simultaneously: (i) vegetable classification, (ii) food spoilage detection, and (iii) shelf life forecasting. We developed a dataset by capturing images of vegetables from their fresh state until they were completely spoiled. From the experimental analysis it is concluded that the proposed fusion architectures CNN+CNN-LSTM and CNN+DeiT Transformer outperformed several deep learning models such as CNN, VGG16, ResNet50, Capsule Networks, and DeiT Transformers. Overall, CNN + DeiT Transformer yielded F1-score of 0.98 and 0.61 in vegetable classification and spoilage detection respectively and mean squared error (MSE) and symmetric mean absolute percentage error (SMAPE) of 3.58, and 41.66% respectively in spoilage forecasting. Further, the reliability of the fusion models was validated on noisy images and integrated with LIME to visualize the model decisions.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-20T07:07:21Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Mounika Kanulla</name>
+    </author>
+    <author>
+      <name>Rajasree Dadigi</name>
+    </author>
+    <author>
+      <name>Sailaja Thota</name>
+    </author>
+    <author>
+      <name>Vivek Yelleti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1805.05431v1</id>
+    <title>Comparison of Classical and Nonlinear Models for Short-Term Electricity Price Prediction</title>
+    <updated>2018-05-02T20:15:36Z</updated>
+    <link href="https://arxiv.org/abs/1805.05431v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1805.05431v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Electricity is bought and sold in wholesale markets at prices that fluctuate significantly. Short-term forecasting of electricity prices is an important endeavor because it helps electric utilities control risk and because it influences competitive strategy for generators. As the "smart grid" grows, short-term price forecasts are becoming an important input to bidding and control algorithms for battery operators and demand response aggregators. While the statistics and machine learning literature offers many proposed methods for electricity price prediction, there is no consensus supporting a single best approach. We test two contrasting machine learning approaches for predicting electricity prices, regression decision trees and recurrent neural networks (RNNs), and compare them to a more traditional ARIMA implementation. We conduct the analysis on a challenging dataset of electricity prices from ERCOT, in Texas, where price fluctuation is especially high. We find that regression decision trees in particular achieves high performance compared to the other methods, suggesting that regression trees should be more carefully considered for electricity price forecasting.</summary>
+    <category term="cs.CY" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-05-02T20:15:36Z</published>
+    <arxiv:primary_category term="cs.CY"/>
+    <author>
+      <name>Elaheh Fata</name>
+    </author>
+    <author>
+      <name>Igor Kadota</name>
+    </author>
+    <author>
+      <name>Ian Schneider</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.08622v1</id>
+    <title>Forecasting Drought Using Machine Learning in California</title>
+    <updated>2025-02-12T18:20:41Z</updated>
+    <link href="https://arxiv.org/abs/2502.08622v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.08622v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Drought is a frequent and costly natural disaster in California, with major negative impacts on agricultural production and water resource availability, particularly groundwater. This study investigated the performance of applying different machine learning approaches to predicting the U.S. Drought Monitor classification in California. Four approaches were used: a convolutional neural network (CNN), random forest, XGBoost, and long short term memory (LSTM) recurrent neural network, and compared to a baseline persistence model. We evaluated the models' performance in predicting severe drought (USDM drought category D2 or higher) using a macro F1 binary classification metric. The LSTM model emerged as the top performer, followed by XGBoost, CNN, and random forest. Further evaluation of our results at the county level suggested that the LSTM model would perform best in counties with more consistent drought patterns and where severe drought was more common, and the LSTM model would perform worse where drought scores increased rapidly. Utilizing 30 weeks of historical data, the LSTM model successfully forecasted drought scores for a 12-week period with a Mean Absolute Error (MAE) of 0.33, equivalent to less than half a drought category on a scale of 0 to 5. Additionally, the LSTM achieved a macro F1 score of 0.9, indicating high accuracy in binary classification for severe drought conditions. Evaluation of different window and future horizon sizes in weeks suggested that at least 24 weeks of data would result in the best performance, with best performance for shorter horizon sizes, particularly less than eight weeks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-12T18:20:41Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Nan K. Li</name>
+    </author>
+    <author>
+      <name>Angela Chang</name>
+    </author>
+    <author>
+      <name>David Sherman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.07455v1</id>
+    <title>Classical and quantum reservoir computing: development and applications in machine learning</title>
+    <updated>2023-10-11T13:01:05Z</updated>
+    <link href="https://arxiv.org/abs/2310.07455v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.07455v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Reservoir computing is a novel machine learning algorithm that uses a nonlinear dynamical system to efficiently learn complex temporal patterns from data. The objective of this thesis is to investigate the principles of reservoir computing and develop state-of-the-art variants capable of addressing diverse applications in machine learning. The research demonstrates the algorithm's robustness and adaptability across very different domains, including agricultural time series forecasting and the time propagation of quantum systems. The first contribution of this thesis consists in developing a reservoir computing-based methodology to predict future agricultural product prices, which is crucial for ensuring the sustainability of the food market. The next contribution of the thesis is devoted to solving the Schrödinger equation for complex quantum systems. A novel reservoir computing framework is proposed to efficiently propagate quantum wavefunctions in time, enabling the computation of all eigenstates of a quantum system within a specific energy range. This approach is used to study prominent systems in the field of quantum chemistry and quantum chaos. The last contribution of this thesis focuses on optimizing algorithm designs for quantum reservoir computing. The results demonstrate that families of quantum circuits with higher complexity, according to the majorization criterion, yield superior performance in quantum machine learning. Moreover, the impact of quantum noise on the algorithm performance is evaluated, revealing that the amplitude damping noise can actually be beneficial for the performance of quantum reservoir computing, while the depolarizing and phase damping noise should be prioritized for correction. Furthermore, the optimal design of quantum reservoirs is employed to construct a hybrid quantum-classical neural network that tackles a fundamental problem in drug design.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.DS" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-11T13:01:05Z</published>
+    <arxiv:comment>Doctoral thesis</arxiv:comment>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>Laia Domingo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.08314v1</id>
+    <title>Integrating Deep Learning Demand Forecasting with Multi-Objective Optimization for Circular Coffee Supply Chains: A Data-Driven Framework for Cost, Emissions, and Freshness Management</title>
+    <updated>2026-06-06T19:59:14Z</updated>
+    <link href="https://arxiv.org/abs/2606.08314v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.08314v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The coffee supply chain is one of the most complex agri-food networks, marked by geographically dispersed production, multi-tier coordination, and high sensitivity to quality and freshness. While sustainability and digitalization have gained attention, demand forecasting, optimization, and traceability are often treated separately. This study presents a two-phase integrated framework. First, a hybrid CNN-LSTM model is used for demand forecasting. On the public Coffee Chain Sales dataset with chronological 70/15/15 splitting, the model achieves MAE of 22.87 and R^2 of 0.90, outperforming the best deep learning benchmark by ~12% and classical methods by over 30%. In the second phase, the forecasted demand feeds a tri-objective mixed-integer linear programming (MILP) model that jointly minimizes cost, minimizes carbon emissions, and maximizes product freshness in a multi-period, multimodal, closed-loop supply chain with circular recovery. Freshness is modeled via exponential decay based on inventory age. Using the epsilon-constraint method, 25 Pareto solutions are obtained. Sensitivity and policy analyses show that balanced sustainability policies can reduce emissions by 22.4% with only a 9.9% cost increase while maintaining near-optimal freshness.
+  Keywords: Coffee supply chain; Deep learning; Demand forecasting; Multi-objective optimization; Circular economy; CNN-LSTM; Mixed-integer linear programming.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-06T19:59:14Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Gerçek Budak</name>
+      <arxiv:affiliation>Department of Industrial Engineering, Ankara Yıldırım Beyazıt University, Keçiören, Ankara 06010, Türkiye</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Faraz Gholamzadeh Gharehgheshlaghi</name>
+      <arxiv:affiliation>Department of Industrial Engineering, Ankara Yıldırım Beyazıt University, Keçiören, Ankara 06010, Türkiye</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Melika Barjesteh Vaezi</name>
+      <arxiv:affiliation>Department of Kinesiology and Sport Management, Texas Tech University, Lubbock, TX, United States</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ahmad Gholizadeh Lonbar</name>
+      <arxiv:affiliation>Department of Civil, Construction, and Environmental Engineering, University of Alabama, Tuscaloosa, AL, USA</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.20442v1</id>
+    <title>Multidimensional precipitation index prediction based on CNN-LSTM hybrid framework</title>
+    <updated>2025-04-29T05:32:43Z</updated>
+    <link href="https://arxiv.org/abs/2504.20442v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.20442v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the intensification of global climate change, accurate prediction of weather indicators is of great significance in disaster prevention and mitigation, agricultural production, and transportation. Precipitation, as one of the key meteorological indicators, plays a crucial role in water resource management, agricultural production, and urban flood control. This study proposes a multidimensional precipitation index prediction model based on a CNN- LSTM hybrid framework, aiming to improve the accuracy of precipitation forecasts. The dataset is sourced from Pune, Maharashtra, India, covering monthly mean precipitation data from 1972 to 2002. This dataset includes nearly 31 years (1972-2002) of monthly average precipitation, reflecting the long-term fluctuations and seasonal variations of precipitation in the region. By analyzing these time series data, the CNN-LSTM model effectively captures local features and long-term dependencies. Experimental results show that the model achieves a root mean square error (RMSE) of 6.752, which demonstrates a significant advantage over traditional time series prediction methods in terms of prediction accuracy and generalization ability. Furthermore, this study provides new research ideas for precipitation prediction. However, the model requires high computational resources when dealing with large-scale datasets, and its predictive ability for multidimensional precipitation data still needs improvement. Future research could extend the model to support and predict multidimensional precipitation data, thereby promoting the development of more accurate and efficient meteorological prediction technologies.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.HC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-29T05:32:43Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yuchen Wang</name>
+    </author>
+    <author>
+      <name>Pengfei Jia</name>
+    </author>
+    <author>
+      <name>Zhitao Shu</name>
+    </author>
+    <author>
+      <name>Keyan Liu</name>
+    </author>
+    <author>
+      <name>Abdul Rashid Mohamed Shariff</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2202.05517v1</id>
+    <title>Electricity Consumption Forecasting for Out-of-distribution Time-of-Use Tariffs</title>
+    <updated>2022-02-11T09:13:55Z</updated>
+    <link href="https://arxiv.org/abs/2202.05517v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2202.05517v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In electricity markets, retailers or brokers want to maximize profits by allocating tariff profiles to end consumers. One of the objectives of such demand response management is to incentivize the consumers to adjust their consumption so that the overall electricity procurement in the wholesale markets is minimized, e.g. it is desirable that consumers consume less during peak hours when cost of procurement for brokers from wholesale markets are high. We consider a greedy solution to maximize the overall profit for brokers by optimal tariff profile allocation. This in-turn requires forecasting electricity consumption for each user for all tariff profiles. This forecasting problem is challenging compared to standard forecasting problems due to following reasons: i. the number of possible combinations of hourly tariffs is high and retailers may not have considered all combinations in the past resulting in a biased set of tariff profiles tried in the past, ii. the profiles allocated in the past to each user is typically based on certain policy. These reasons violate the standard i.i.d. assumptions, as there is a need to evaluate new tariff profiles on existing customers and historical data is biased by the policies used in the past for tariff allocation. In this work, we consider several scenarios for forecasting and optimization under these conditions. We leverage the underlying structure of how consumers respond to variable tariff rates by comparing tariffs across hours and shifting loads, and propose suitable inductive biases in the design of deep neural network based architectures for forecasting under such scenarios. More specifically, we leverage attention mechanisms and permutation equivariant networks that allow desirable processing of tariff profiles to learn tariff representations that are insensitive to the biases in the data and still representative of the task.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-02-11T09:13:55Z</published>
+    <arxiv:comment>Accepted paper at AAAI workshop AIBSD 2022</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Jyoti Narwariya</name>
+    </author>
+    <author>
+      <name>Chetan Verma</name>
+    </author>
+    <author>
+      <name>Pankaj Malhotra</name>
+    </author>
+    <author>
+      <name>Lovekesh Vig</name>
+    </author>
+    <author>
+      <name>Easwara Subramanian</name>
+    </author>
+    <author>
+      <name>Sanjay Bhat</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1909.07786v1</id>
+    <title>High Resolution Forecasting of Heat Waves impacts on Leaf Area Index by Multiscale Multitemporal Deep Learning</title>
+    <updated>2019-09-13T15:06:33Z</updated>
+    <link href="https://arxiv.org/abs/1909.07786v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1909.07786v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Climate change impacts could cause progressive decrease of crop quality and yield, up to harvest failures. In particular, heat waves and other climate extremes can lead to localized food shortages and even threaten food security of communities worldwide. In this study, we apply a deep learning architecture for high resolution forecasting (300 m, 10 days) of the Leaf Area Index (LAI), whose dynamics has been widely used to model the growth phase of crops and impact of heat waves. LAI models can be computed at 0.1 degree spatial resolution with an auto regressive component adjusted with weather conditions, validated with remote sensing measurements. However model actionability is poor in regions of varying terrain morphology at this scale (about 8 km at the Alps latitude). Our deep learning model aims instead at forecasting LAI by training multiscale multitemporal (MSMT) data from the Copernicus Global Land Service (CGLS) project for all Europe at 300m resolution and medium-resolution historical weather data. Further, the deep learning model inputs integrate high-resolution land surface features, known to improve forecasts of agricultural productivity. The historical weather data are then replaced with forecast values to predict LAI values at 10 day horizon on Europe. We propose the MSMT model to develop a high resolution crop-specific warning system for mitigating damage due to heat waves and other extreme events.</summary>
+    <category term="q-bio.PE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-09-13T15:06:33Z</published>
+    <arxiv:primary_category term="q-bio.PE"/>
+    <author>
+      <name>Andrea Gobbi</name>
+    </author>
+    <author>
+      <name>Marco Cristoforetti</name>
+    </author>
+    <author>
+      <name>Giuseppe Jurman</name>
+    </author>
+    <author>
+      <name>Cesare Furlanello</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.11059v1</id>
+    <title>ClimateLLM: Efficient Weather Forecasting via Frequency-Aware Large Language Models</title>
+    <updated>2025-02-16T09:57:50Z</updated>
+    <link href="https://arxiv.org/abs/2502.11059v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.11059v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Weather forecasting is crucial for public safety, disaster prevention and mitigation, agricultural production, and energy management, with global relevance. Although deep learning has significantly advanced weather prediction, current methods face critical limitations: (i) they often struggle to capture both dynamic temporal dependencies and short-term abrupt changes, making extreme weather modeling difficult; (ii) they incur high computational costs due to extensive training and resource requirements; (iii) they have limited adaptability to multi-scale frequencies, leading to challenges when separating global trends from local fluctuations. To address these issues, we propose ClimateLLM, a foundation model for weather forecasting. It captures spatiotemporal dependencies via a cross-temporal and cross-spatial collaborative modeling framework that integrates Fourier-based frequency decomposition with Large Language Models (LLMs) to strengthen spatial and temporal modeling. Our framework uses a Mixture-of-Experts (MoE) mechanism that adaptively processes different frequency components, enabling efficient handling of both global signals and localized extreme events. In addition, we introduce a cross-temporal and cross-spatial dynamic prompting mechanism, allowing LLMs to incorporate meteorological patterns across multiple scales effectively. Extensive experiments on real-world datasets show that ClimateLLM outperforms state-of-the-art approaches in accuracy and efficiency, as a scalable solution for global weather forecasting.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-16T09:57:50Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Shixuan Li</name>
+    </author>
+    <author>
+      <name>Wei Yang</name>
+    </author>
+    <author>
+      <name>Peiyu Zhang</name>
+    </author>
+    <author>
+      <name>Xiongye Xiao</name>
+    </author>
+    <author>
+      <name>Defu Cao</name>
+    </author>
+    <author>
+      <name>Yuehan Qin</name>
+    </author>
+    <author>
+      <name>Xiaole Zhang</name>
+    </author>
+    <author>
+      <name>Yue Zhao</name>
+    </author>
+    <author>
+      <name>Paul Bogdan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.08177v1</id>
+    <title>Premonition Net, A Multi-Timeline Transformer Network Architecture Towards Strawberry Tabletop Yield Forecasting</title>
+    <updated>2022-11-15T14:36:49Z</updated>
+    <link href="https://arxiv.org/abs/2211.08177v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.08177v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Yield forecasting is a critical first step necessary for yield optimisation, with important consequences for the broader food supply chain, procurement, price-negotiation, logistics, and supply. However yield forecasting is notoriously difficult, and oft-inaccurate. Premonition Net is a multi-timeline, time sequence ingesting approach towards processing the past, the present, and premonitions of the future. We show how this structure combined with transformers attains critical yield forecasting proficiency towards improving food security, lowering prices, and reducing waste. We find data availability to be a continued difficulty however using our premonition network and our own collected data we attain yield forecasts 3 weeks ahead with a a testing set RMSE loss of ~0.08 across our latest season.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-15T14:36:49Z</published>
+    <arxiv:comment>9 pages, 6 figures, IEEE two column format style</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>George Onoufriou</name>
+    </author>
+    <author>
+      <name>Marc Hanheide</name>
+    </author>
+    <author>
+      <name>Georgios Leontidis</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.10228v1</id>
+    <title>California Crop Yield Benchmark: Combining Satellite Image, Climate, Evapotranspiration, and Soil Data Layers for County-Level Yield Forecasting of Over 70 Crops</title>
+    <updated>2025-06-11T23:12:22Z</updated>
+    <link href="https://arxiv.org/abs/2506.10228v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.10228v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>California is a global leader in agricultural production, contributing 12.5% of the United States total output and ranking as the fifth-largest food and cotton supplier in the world. Despite the availability of extensive historical yield data from the USDA National Agricultural Statistics Service, accurate and timely crop yield forecasting remains a challenge due to the complex interplay of environmental, climatic, and soil-related factors. In this study, we introduce a comprehensive crop yield benchmark dataset covering over 70 crops across all California counties from 2008 to 2022. The benchmark integrates diverse data sources, including Landsat satellite imagery, daily climate records, monthly evapotranspiration, and high-resolution soil properties. To effectively learn from these heterogeneous inputs, we develop a multi-modal deep learning model tailored for county-level, crop-specific yield forecasting. The model employs stratified feature extraction and a timeseries encoder to capture spatial and temporal dynamics during the growing season. Static inputs such as soil characteristics and crop identity inform long-term variability. Our approach achieves an overall R2 score of 0.76 across all crops of unseen test dataset, highlighting strong predictive performance across California diverse agricultural regions. This benchmark and modeling framework offer a valuable foundation for advancing agricultural forecasting, climate adaptation, and precision farming. The full dataset and codebase are publicly available at our GitHub repository.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-11T23:12:22Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Hamid Kamangir</name>
+    </author>
+    <author>
+      <name>Mona Hajiesmaeeli</name>
+    </author>
+    <author>
+      <name>Mason Earles</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.03347v1</id>
+    <title>Optimal quantum reservoir computing for market forecasting: An application to fight food price crises</title>
+    <updated>2023-11-22T14:22:47Z</updated>
+    <link href="https://arxiv.org/abs/2401.03347v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.03347v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The emerging technology of quantum reservoir computing (QRC) stands out in the noisy-intermediate scale quantum era (NISQ) for its exceptional efficiency and adaptability. By harnessing the power of quantum computing, it holds a great potential to untangle complex economic markets, as demonstrated here in an application to food price crisis prediction - a critical effort in combating food waste and establishing sustainable food chains. Nevertheless, a pivotal consideration for its success is the optimal design of the quantum reservoirs, ensuring both high performance and compatibility with current devices. In this paper, we provide an efficient criterion for that purpose, based on the complexity of the reservoirs. Our results emphasize the crucial role of optimal design in the algorithm performance, especially in the absence of external regressor variables, showcasing the potential for novel insights and transformative applications in the field of time series prediction using quantum computing.</summary>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-22T14:22:47Z</published>
+    <arxiv:primary_category term="quant-ph"/>
+    <author>
+      <name>L. Domingo</name>
+    </author>
+    <author>
+      <name>M. Grande</name>
+    </author>
+    <author>
+      <name>G. Carlo</name>
+    </author>
+    <author>
+      <name>F. Borondo</name>
+    </author>
+    <author>
+      <name>J. Borondo</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.06269v1</id>
+    <title>A machine learning model for skillful climate system prediction</title>
+    <updated>2025-05-06T03:06:14Z</updated>
+    <link href="https://arxiv.org/abs/2505.06269v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.06269v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Climate system models (CSMs), through integrating cross-sphere interactions among the atmosphere, ocean, land, and cryosphere, have emerged as pivotal tools for deciphering climate dynamics and improving forecasting capabilities. Recent breakthroughs in artificial intelligence (AI)-driven meteorological modeling have demonstrated remarkable success in single-sphere systems and partially spheres coupled systems. However, the development of a fully coupled AI-based climate system model encompassing atmosphere-ocean-land-sea ice interactions has remained an unresolved challenge. This paper introduces FengShun-CSM, an AI-based CSM model that provides 60-day global daily forecasts for 29 critical variables across atmospheric, oceanic, terrestrial, and cryospheric domains. The model significantly outperforms the European Centre for Medium-Range Weather Forecasts (ECMWF) subseasonal-to-seasonal (S2S) model in predicting most variables, particularly precipitation, land surface, and oceanic components. This enhanced capability is primarily attributed to its improved representation of intra-seasonal variability modes, most notably the Madden-Julian Oscillation (MJO). Remarkably, FengShun-CSM exhibits substantial potential in predicting subseasonal extreme events. Such breakthroughs will advance its applications in meteorological disaster mitigation, marine ecosystem conservation, and agricultural productivity enhancement. Furthermore, it validates the feasibility of developing AI-powered CSMs through machine learning technologies, establishing a transformative paradigm for next-generation Earth system modeling.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-06T03:06:14Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Chenguang Zhou</name>
+    </author>
+    <author>
+      <name>Lei Chen</name>
+    </author>
+    <author>
+      <name>Xiaohui Zhong</name>
+    </author>
+    <author>
+      <name>Bo Lu</name>
+    </author>
+    <author>
+      <name>Hao Li</name>
+    </author>
+    <author>
+      <name>Libo Wu</name>
+    </author>
+    <author>
+      <name>Jie Wu</name>
+    </author>
+    <author>
+      <name>Jiahui Hu</name>
+    </author>
+    <author>
+      <name>Zesheng Dou</name>
+    </author>
+    <author>
+      <name>Pang-Chi Hsu</name>
+    </author>
+    <author>
+      <name>Xiaoye Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.14493v1</id>
+    <title>Grazing Detection using Deep Learning and Sentinel-2 Time Series Data</title>
+    <updated>2025-10-16T09:37:43Z</updated>
+    <link href="https://arxiv.org/abs/2510.14493v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.14493v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Grazing shapes both agricultural production and biodiversity, yet scalable monitoring of where grazing occurs remains limited. We study seasonal grazing detection from Sentinel-2 L2A time series: for each polygon-defined field boundary, April-October imagery is used for binary prediction (grazed / not grazed). We train an ensemble of CNN-LSTM models on multi-temporal reflectance features, and achieve an average F1 score of 77 percent across five validation splits, with 90 percent recall on grazed pastures. Operationally, if inspectors can visit at most 4 percent of sites annually, prioritising fields predicted by our model as non-grazed yields 17.2 times more confirmed non-grazing sites than random inspection. These results indicate that coarse-resolution, freely available satellite data can reliably steer inspection resources for conservation-aligned land-use compliance. Code and models have been made publicly available.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-16T09:37:43Z</published>
+    <arxiv:comment>Code and models: https://github.com/aleksispi/pib-ml-grazing</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Aleksis Pirinen</name>
+    </author>
+    <author>
+      <name>Delia Fano Yela</name>
+    </author>
+    <author>
+      <name>Smita Chakraborty</name>
+    </author>
+    <author>
+      <name>Erik Källman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.07972v2</id>
+    <title>Sub-Seasonal Climate Forecasting via Machine Learning: Challenges, Analysis, and Advances</title>
+    <updated>2020-06-24T15:27:47Z</updated>
+    <link href="https://arxiv.org/abs/2006.07972v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.07972v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Sub-seasonal climate forecasting (SSF) focuses on predicting key climate variables such as temperature and precipitation in the 2-week to 2-month time scales. Skillful SSF would have immense societal value, in areas such as agricultural productivity, water resource management, transportation and aviation systems, and emergency planning for extreme weather events. However, SSF is considered more challenging than either weather prediction or even seasonal prediction. In this paper, we carefully study a variety of machine learning (ML) approaches for SSF over the US mainland. While atmosphere-land-ocean couplings and the limited amount of good quality data makes it hard to apply black-box ML naively, we show that with carefully constructed feature representations, even linear regression models, e.g., Lasso, can be made to perform well. Among a broad suite of 10 ML approaches considered, gradient boosting performs the best, and deep learning (DL) methods show some promise with careful architecture choices. Overall, suitable ML methods are able to outperform the climatological baseline, i.e., predictions based on the 30-year average at a given location and time. Further, based on studying feature importance, ocean (especially indices based on climatic oscillations such as El Nino) and land (soil moisture) covariates are found to be predictive, whereas atmospheric covariates are not considered helpful.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-14T18:39:27Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Sijie He</name>
+    </author>
+    <author>
+      <name>Xinyan Li</name>
+    </author>
+    <author>
+      <name>Timothy DelSole</name>
+    </author>
+    <author>
+      <name>Pradeep Ravikumar</name>
+    </author>
+    <author>
+      <name>Arindam Banerjee</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.11715v2</id>
+    <title>Deep Reinforcement Learning-Assisted Federated Learning for Robust Short-term Utility Demand Forecasting in Electricity Wholesale Markets</title>
+    <updated>2023-07-25T16:18:12Z</updated>
+    <link href="https://arxiv.org/abs/2206.11715v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.11715v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Short-term load forecasting (STLF) plays a significant role in the operation of electricity trading markets. Considering the growing concern of data privacy, federated learning (FL) is increasingly adopted to train STLF models for utility companies (UCs) in recent research. Inspiringly, in wholesale markets, as it is not realistic for power plants (PPs) to access UCs' data directly, FL is definitely a feasible solution of obtaining an accurate STLF model for PPs. However, due to FL's distributed nature and intense competition among UCs, defects increasingly occur and lead to poor performance of the STLF model, indicating that simply adopting FL is not enough. In this paper, we propose a DRL-assisted FL approach, DEfect-AwaRe federated soft actor-critic (DearFSAC), to robustly train an accurate STLF model for PPs to forecast precise short-term utility electricity demand. Firstly. we design a STLF model based on long short-term memory (LSTM) using just historical load data and time data. Furthermore, considering the uncertainty of defects occurrence, a deep reinforcement learning (DRL) algorithm is adopted to assist FL by alleviating model degradation caused by defects. In addition, for faster convergence of FL training, an auto-encoder is designed for both dimension reduction and quality evaluation of uploaded models. In the simulations, we validate our approach on real data of Helsinki's UCs in 2019. The results show that DearFSAC outperforms all the other approaches no matter if defects occur or not.</summary>
+    <category term="cs.DC" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-23T14:07:23Z</published>
+    <arxiv:primary_category term="cs.DC"/>
+    <author>
+      <name>Chenghao Huang</name>
+    </author>
+    <author>
+      <name>Weilong Chen</name>
+    </author>
+    <author>
+      <name>Shengrong Bu</name>
+    </author>
+    <author>
+      <name>Yanru Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2104.11891v2</id>
+    <title>Wavelet analysis and energy-based measures for oil-food price relationship as a footprint of financialisation effect</title>
+    <updated>2022-03-22T18:53:31Z</updated>
+    <link href="https://arxiv.org/abs/2104.11891v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.11891v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper we exploit the wavelet analysis approach to investigate oil-food price correlation and its determinants in the domains of time and frequency. Wavelet analysis is able to differentiate high frequency from low frequency movements which correspond, respectively, to short and long run dynamics. We show that the significant local correlation between food and oil is only apparent and this is mainly due both to the activity of commodity index investments and, to a lesser extent, to a growing demand from emerging economies. Moreover, the activity of commodity index investments gives evidence of the overall financialisation process. In addition, we employ wavelet entropy to assess the predictability of the time series under consideration at different frequencies. We find that some variables share a similar predictability structure with food and oil. These variables are the ones that move the most along with oil and food. We also introduce a novel measure, the Cross Wavelet Energy Entropy Measure (CWEEM), based on wavelet transformation and information entropy, with the aim of quantifying the intrinsic predictability of food and oil given demand from emerging economies, commodity index investments, financial stress, and global economic activity. The results show that these dynamics are best predicted by global economic activity at all frequencies and by demand from emerging economies and commodity index investments at high frequencies only.</summary>
+    <category term="q-fin.CP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-24T06:33:16Z</published>
+    <arxiv:primary_category term="q-fin.CP"/>
+    <author>
+      <name>Loretta Mastroeni</name>
+    </author>
+    <author>
+      <name>Alessandro Mazzoccoli</name>
+    </author>
+    <author>
+      <name>Greta Quaresima</name>
+    </author>
+    <author>
+      <name>Pierluigi Vellucci</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.01767v1</id>
+    <title>Leveraging AI for fine-grained food safety risk forecasting in sparse data conditions</title>
+    <updated>2026-08-03T06:41:38Z</updated>
+    <link href="https://arxiv.org/abs/2608.01767v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.01767v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensuring food safety represents a critical public health challenge, particularly when inspection resources are limited and regional sampling data are sparse. This study proposes a Transformer-based framework capable of forecasting fine-grained, city-level food safety risks by unifying over 11 million inspection records with supplemental demographic, economic, and environmental indicators extracted from the Statistical Yearbook. A three-stage pretraining design leverages partial supervision from the Wilson interval (capturing both safety and risk rankings), together with semi-supervised label refinement, to effectively utilize historical records even when local sample sizes are insufficient. Experimental evaluations on data from 2022 show that the proposed approach outperforms baselines significantly. A subsequent field experiment in collaboration with the Zhejiang Provincial Administration for Market Regulation further demonstrates improved detection rates and more efficient allocation of inspection resources compared to a manually developed plan. Observations of regulatory decision-making reveal a threshold-based heuristic employed by inspectors, hinting that additional training or decision-support interfaces could further enhance the impact of AI-generated risk scores. Overall, these findings underscore that a rigorous integration of large-scale public inspection data, Wilson interval-based confidence modeling, and advanced deep learning can facilitate earlier and more granular identification of food safety threats. By reducing reliance on reactive measures alone, the proposed framework has the potential to advance proactive, data-driven oversight of the global food supply.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-03T06:41:38Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Dongqi Wang</name>
+    </author>
+    <author>
+      <name>Weiwei Chen</name>
+    </author>
+    <author>
+      <name>Han Zhou</name>
+    </author>
+    <author>
+      <name>Weihua Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.18475v1</id>
+    <title>Weakly Supervised Framework Considering Multi-temporal Information for Large-scale Cropland Mapping with Satellite Imagery</title>
+    <updated>2024-11-27T16:11:52Z</updated>
+    <link href="https://arxiv.org/abs/2411.18475v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.18475v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accurately mapping large-scale cropland is crucial for agricultural production management and planning. Currently, the combination of remote sensing data and deep learning techniques has shown outstanding performance in cropland mapping. However, those approaches require massive precise labels, which are labor-intensive. To reduce the label cost, this study presented a weakly supervised framework considering multi-temporal information for large-scale cropland mapping. Specifically, we extract high-quality labels according to their consistency among global land cover (GLC) products to construct the supervised learning signal. On the one hand, to alleviate the overfitting problem caused by the model's over-trust of remaining errors in high-quality labels, we encode the similarity/aggregation of cropland in the visual/spatial domain to construct the unsupervised learning signal, and take it as the regularization term to constrain the supervised part. On the other hand, to sufficiently leverage the plentiful information in the samples without high-quality labels, we also incorporate the unsupervised learning signal in these samples, enriching the diversity of the feature space. After that, to capture the phenological features of croplands, we introduce dense satellite image time series (SITS) to extend the proposed framework in the temporal dimension. We also visualized the high dimensional phenological features to uncover how multi-temporal information benefits cropland extraction, and assessed the method's robustness under conditions of data scarcity. The proposed framework has been experimentally validated for strong adaptability across three study areas (Hunan Province, Southeast France, and Kansas) in large-scale cropland mapping, and the internal mechanism and temporal generalizability are also investigated.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-27T16:11:52Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Yuze Wang</name>
+    </author>
+    <author>
+      <name>Aoran Hu</name>
+    </author>
+    <author>
+      <name>Ji Qi</name>
+    </author>
+    <author>
+      <name>Yang Liu</name>
+    </author>
+    <author>
+      <name>Chao Tao</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.11114v1</id>
+    <title>Reuse out-of-year data to enhance land cover mapping via feature disentanglement and contrastive learning</title>
+    <updated>2024-04-17T07:00:20Z</updated>
+    <link href="https://arxiv.org/abs/2404.11114v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.11114v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Timely up-to-date land use/land cover (LULC) maps play a pivotal role in supporting agricultural territory management, environmental monitoring and facilitating well-informed and sustainable decision-making. Typically, when creating a land cover (LC) map, precise ground truth data is collected through time-consuming and expensive field campaigns. This data is then utilized in conjunction with satellite image time series (SITS) through advanced machine learning algorithms to get the final map. Unfortunately, each time this process is repeated (e.g., annually over a region to estimate agricultural production or potential biodiversity loss), new ground truth data must be collected, leading to the complete disregard of previously gathered reference data despite the substantial financial and time investment they have required. How to make value of historical data, from the same or similar study sites, to enhance the current LULC mapping process constitutes a significant challenge that could enable the financial and human-resource efforts invested in previous data campaigns to be valued again. Aiming to tackle this important challenge, we here propose a deep learning framework based on recent advances in domain adaptation and generalization to combine remote sensing and reference data coming from two different domains (e.g. historical data and fresh ones) to ameliorate the current LC mapping process. Our approach, namely REFeD (data Reuse with Effective Feature Disentanglement for land cover mapping), leverages a disentanglement strategy, based on contrastive learning, where invariant and specific per-domain features are derived to recover the intrinsic information related to the downstream LC mapping task and alleviate possible distribution shifts between domains. Additionally, REFeD is equipped with an effective supervision scheme where feature disentanglement is further enforced via multiple levels of supervision at different granularities. The experimental assessment over two study areas covering extremely diverse and contrasted landscapes, namely Koumbia (located in the West-Africa region, in Burkina Faso) and Centre Val de Loire (located in centre Europe, France), underlines the quality of our framework and the obtained findings demonstrate that out-of-year information coming from the same (or similar) study site, at different periods of time, can constitute a valuable additional source of information to enhance the LC mapping process.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-17T07:00:20Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Cassio F. Dantas</name>
+      <arxiv:affiliation>UMR TETIS, INRAE, EVERGREEN</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Raffaele Gaetano</name>
+      <arxiv:affiliation>EVERGREEN, Cirad</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Claudia Paris</name>
+      <arxiv:affiliation>EVERGREEN</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dino Ienco</name>
+      <arxiv:affiliation>EVERGREEN</arxiv:affiliation>
+    </author>
+  </entry>
+</feed>
