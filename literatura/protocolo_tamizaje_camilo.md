@@ -1,0 +1,90 @@
+# Protocolo de tamizaje (búsquedas S1 y A1)
+
+Fijado el 2026-11-07, antes de leer los títulos. Aplica a `registros/scopus_2026-11-07_S1.csv` y
+`registros/arxiv_2026-11-07_A1.xml`. Las decisiones quedan en `tamizaje_camilo.csv`.
+
+## Pregunta que alimenta
+
+¿Qué modelos de redes neuronales se usan como referencia para pronosticar series de tiempo
+agroalimentarias de mercado (precio, demanda o abastecimiento)? El conteo de modelos se hace en la
+etapa de texto completo, sobre los estudios incluidos.
+
+## Criterios de inclusión
+
+Un registro pasa el tamizaje de título y resumen si cumple los cuatro:
+
+| Código | Criterio |
+| --- | --- |
+| I1 | La variable pronosticada es una magnitud de mercado o de cadena de abastecimiento agroalimentaria: precio (mayorista, minorista, al productor, futuros de productos agrícolas), demanda, ventas o consumo, abastecimiento, llegadas, despachos o volumen comercializado, producción agregada tratada como serie de oferta, exportaciones o importaciones, inventarios o reservas de alimentos |
+| I2 | Usa al menos una red neuronal (MLP o ANN, ELM, RNN, LSTM, GRU, CNN, TCN, Transformer, o un híbrido que contenga una de ellas) |
+| I3 | Pronostica valores futuros en el tiempo (horizonte posterior a la información usada) |
+| I4 | Estudio empírico primario: artículo, ponencia o capítulo, con texto completo en inglés o español |
+
+Que el estudio compare la red con al menos otro modelo, criterio I-1 de la respuesta a Lina, se
+verifica en el texto completo, porque muchos resúmenes no lo dicen.
+
+## Criterios de exclusión
+
+| Código | Motivo |
+| --- | --- |
+| E1 | Tipo de documento: revisión, revisión de congreso (actas completas), fe de erratas, editorial, carta, nota, libro completo, artículo de datos o retractado |
+| E2 | Idioma del texto completo distinto de inglés o español |
+| E3 | La variable no es agroalimentaria de mercado: rendimiento o fenología de cultivos, enfermedades o plagas, calidad, inocuidad o frescura, clima, agua, suelo, energía, emisiones, productos no alimentarios (petróleo, metales, acciones, carbono), salud animal o humana, logística sin variable de mercado |
+| E4 | No es pronóstico temporal: clasificación, detección, segmentación, estimación del estado actual, optimización o simulación sin pronóstico |
+| E5 | No usa redes neuronales |
+| E6 | Duplicado de otro registro (mismo DOI o mismo título normalizado) |
+
+Se registra el primer criterio que falla, en el orden E6, E1, E2, E3, E4, E5.
+
+## Procedimiento
+
+1. **Duplicados.** Mismo DOI o mismo título normalizado (minúsculas, solo letras y números). Se
+   conserva el registro de Scopus. Las actas de congreso que comparten título pero son volúmenes
+   distintos no son duplicados; salen por E1.
+2. **Metadatos.** E1 y E2 se aplican con los campos `Document Type` y `Language of Original
+   Document` de Scopus.
+3. **Títulos.** Se leen todos los títulos restantes. Se excluye solo cuando el título muestra sin
+   ambigüedad un motivo E3 a E5. Ante la duda, el registro pasa.
+4. **Resúmenes.** Se leen título, resumen y palabras clave de los que pasaron, y se decide
+   `incluir`, `excluir` o `dudoso`. Los dudosos pasan a texto completo.
+5. **Auditoría.** Se relee el resumen de una muestra aleatoria (semilla 42) de los excluidos por
+   título para estimar cuántos se habrían incluido. Si aparece alguno, se revisa la regla que lo
+   excluyó y se repite el paso 3.
+6. **Revisiones.** Las revisiones excluidas por E1 se listan aparte. Sirven para buscar estudios
+   primarios por referencias (bola de nieve), que se registran como una búsqueda nueva.
+
+## Resultados del tamizaje de título y resumen (2026-11-07)
+
+Las cifras salen de `tamizaje_conteos.json`.
+
+| Paso | Registros | Salen | Motivo |
+| --- | --- | --- | --- |
+| Identificados | 2.225 (Scopus 2.196, arXiv 29) | | |
+| 1. Duplicados | 2.225 | 6 | E6 (los 6 son de arXiv y ya estaban en Scopus) |
+| 2. Metadatos | 2.219 | 230 | E1: 113, E2: 117 |
+| 3. Títulos | 1.989 | 1.418 | E3: 1.361, E1: 46, E4: 9, E5: 2 |
+| 4. Resúmenes | 571 | 46 | E3: 29, E4: 13, E5: 3, E1: 1 |
+| Pasan a texto completo | 525 | | 446 incluidos y 79 dudosos |
+
+**Auditoría.** En una muestra aleatoria de 100 exclusiones por título (semilla 42) apareció un falso
+negativo: S1-1351, cuyo título no menciona precios. Se revisó la regla y se buscaron en los resúmenes
+de todas las exclusiones por título las frases que unen *predict* o *forecast* con *price*, *demand*,
+*sales*, *consumption*, *arrivals*, *exports* o *imports*. Se leyeron los 154 casos encontrados:
+3 pasaron a incluidos y 13 a dudosos, casi todos plataformas cuyo título no menciona el pronóstico
+de precios. Una segunda muestra de 60 exclusiones (semilla 7) no encontró falsos negativos.
+
+**Coherencia.** Cuatro registros que pronostican rendimiento (S1-0695, S1-0926, S1-1808, S1-1958) se
+habían marcado como dudosos en el resumen. Se excluyeron por E3, igual que los demás estudios de
+rendimiento. Los de "grain yield" de China siguen como dudosos porque esa expresión suele traducir
+producción total y no rendimiento por hectárea; el texto completo lo aclara.
+
+**Decisiones abiertas para el texto completo.**
+
+- Algodón (S1-0523, S1-0711, S1-1936, S1-2115): producto agrícola no alimentario. Se decide si entra
+  como "producto agrícola" o se excluye por I1.
+- Demanda de restaurantes y domicilios (S1-0189, S1-0985): consumo de alimentos fuera del mercado
+  mayorista.
+- Producción de una sola finca (S1-0505, S1-0967, S1-1436): frontera entre producción y rendimiento.
+- Que la red se compare con al menos otro modelo se verifica en todos los incluidos.
+- 525 textos completos son demasiados para leer con el mismo detalle. Se propone priorizar los que
+  comparan dos o más arquitecturas de red y declarar ese criterio antes de empezar.

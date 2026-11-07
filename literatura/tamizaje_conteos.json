@@ -1,0 +1,38 @@
+{
+ "registros": 2225,
+ "scopus": 2196,
+ "arxiv": 29,
+ "duplicados": 6,
+ "excl_metadatos": {
+  "E2": 117,
+  "E1": 113
+ },
+ "titulos_leidos": 1989,
+ "excl_titulo": {
+  "E3": 1361,
+  "E1": 46,
+  "E4": 9,
+  "E5": 2
+ },
+ "resumenes_leidos": 571,
+ "resumen": {
+  "incluir": 446,
+  "dudoso": 79,
+  "excluir": 46
+ },
+ "excl_resumen": {
+  "E3": 29,
+  "E4": 13,
+  "E5": 3,
+  "E1": 1
+ },
+ "a_texto_completo": 525,
+ "a_texto_completo_por_fuente": {
+  "Scopus": 518,
+  "arXiv": 7
+ },
+ "incluidos_por_periodo": {
+  "antes_2018": 42,
+  "2018_en_adelante": 404
+ }
+}
