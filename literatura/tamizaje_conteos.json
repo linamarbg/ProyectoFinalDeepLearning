@@ -34,5 +34,45 @@
  "incluidos_por_periodo": {
   "antes_2018": 42,
   "2018_en_adelante": 404
+ },
+ "fallo_dudosos": {
+  "revisados": 79,
+  "excluir": 45,
+  "incluir": 33,
+  "dudoso": 1,
+  "excluidos_por_criterio": {
+   "E3": 18,
+   "E4": 14,
+   "E5": 11,
+   "E1": 2
+  }
+ },
+ "pasan_tras_fallo": 480,
+ "pasan_tras_fallo_detalle": {
+  "incluir": 479,
+  "dudoso": 1
+ },
+ "niveles_texto_completo": {
+  "B": 268,
+  "A": 164,
+  "C": 48
+ },
+ "familias_en_resumenes_preliminar": {
+  "LSTM": 233,
+  "MLP/ANN": 152,
+  "CNN": 70,
+  "GRU": 52,
+  "Transformer": 49,
+  "RNN/Elman": 47,
+  "TDNN/NAR": 22,
+  "TCN": 16,
+  "RBF": 13,
+  "ELM": 9,
+  "N-BEATS": 9,
+  "Autoencoder/GAN": 8,
+  "GNN": 7,
+  "Reservorio": 3,
+  "ANFIS": 3,
+  "DBN": 2
  }
 }

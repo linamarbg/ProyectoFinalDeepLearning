@@ -78,13 +78,37 @@ habían marcado como dudosos en el resumen. Se excluyeron por E3, igual que los 
 rendimiento. Los de "grain yield" de China siguen como dudosos porque esa expresión suele traducir
 producción total y no rendimiento por hectárea; el texto completo lo aclara.
 
-**Decisiones abiertas para el texto completo.**
+## Fallo sobre los casos dudosos y el alcance del texto completo (2026-11-07)
 
-- Algodón (S1-0523, S1-0711, S1-1936, S1-2115): producto agrícola no alimentario. Se decide si entra
-  como "producto agrícola" o se excluye por I1.
-- Demanda de restaurantes y domicilios (S1-0189, S1-0985): consumo de alimentos fuera del mercado
-  mayorista.
-- Producción de una sola finca (S1-0505, S1-0967, S1-1436): frontera entre producción y rendimiento.
-- Que la red se compare con al menos otro modelo se verifica en todos los incluidos.
-- 525 textos completos son demasiados para leer con el mismo detalle. Se propone priorizar los que
-  comparan dos o más arquitecturas de red y declarar ese criterio antes de empezar.
+Se fijaron reglas para los casos frontera y después se leyó el resumen completo de los 79 dudosos.
+
+**Reglas.**
+
+1. **Productos no alimentarios.** El algodón y la resina se excluyen por E3, porque I1 exige una
+   variable *agroalimentaria*. Un estudio que mezcla un producto alimentario con uno no alimentario
+   (S1-0077: algodón y cúrcuma) se mantiene.
+2. **Servicios de comida.** La demanda de restaurantes, domicilios, eventos y alimentos procesados se
+   excluye por E3. Las ventas de productos frescos en mercados, supermercados o bodegas sí entran.
+3. **Producción.** Entra la producción agregada (regional, provincial o nacional) tratada como serie.
+   Se excluyen por E3 la producción de una sola finca y el rendimiento por hectárea, y por E4 la
+   producción estimada con insumos del mismo período (no es pronóstico).
+4. **Plataformas.** Una plataforma entra solo si el resumen dice que el precio o la demanda se
+   pronostica con una red. Si no lo dice, sale por E5.
+5. **Red como referencia.** Un estudio cuyo modelo propuesto no es una red entra si compara contra una
+   red (por ejemplo, LightGBM frente a ANN), porque esa red es justamente una referencia.
+
+**Resultado.** De los 79 dudosos, 33 entran, 45 salen (E3: 18, E4: 14, E5: 11, E1: 2) y 1 (S1-0416)
+pasa a texto completo porque el resumen no dice qué serie usa. Pasan 480 estudios.
+
+**Alcance del texto completo.** Para cada estudio que pasa se contaron las familias de redes que
+nombran el título, el resumen y las palabras clave (columna `familias_resumen`).
+
+| Nivel | Estudios | Criterio | Lectura |
+| --- | --- | --- | --- |
+| A | 164 | Nombra dos o más familias de redes | Texto completo: modelos, referencias, métricas y horizonte |
+| B | 268 | Nombra una familia | Extracción desde el resumen; texto completo solo si el resumen no dice contra qué compara |
+| C | 48 | Dice "red neuronal" o "aprendizaje profundo" sin precisar | Texto completo para identificar la arquitectura |
+
+El conteo de los modelos de referencia más usados se hace dos veces: con el nivel A solo y con todos
+los niveles. Si los tres primeros coinciden, la selección es robusta; si no, se reporta la
+diferencia. Este criterio se fija antes de leer los textos completos.
