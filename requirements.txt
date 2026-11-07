@@ -1,0 +1,8 @@
+# Las versiones exactas se fijan con el `pip freeze` del entorno real de Colab,
+# en la primera corrida de cada parte. src/descargar_datos.py solo usa la biblioteca estándar.
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+torch

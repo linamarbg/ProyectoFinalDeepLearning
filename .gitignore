@@ -1,0 +1,8 @@
+interno/
+datos/
+checkpoints/
+__pycache__/
+resultados/predicciones/
+.ipynb_checkpoints/
+.DS_Store
+.venv/
