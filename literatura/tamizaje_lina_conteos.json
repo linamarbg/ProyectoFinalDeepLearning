@@ -1,0 +1,17 @@
+{
+  "identificados": {
+    "W1_wos": 672,
+    "I1_ieee": 730
+  },
+  "duplicados_quitados": 32,
+  "unicos": 1370,
+  "en_ambas_bases": 29,
+  "unicos_en_periodo": {
+    "desde": 2018,
+    "hasta": 2026,
+    "registros": 1296
+  },
+  "sin_anio": 0,
+  "sin_resumen": 0,
+  "sin_doi": 23
+}
