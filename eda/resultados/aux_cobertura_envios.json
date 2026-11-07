@@ -1,0 +1,82 @@
+{
+ "archivo": "sipsa_a_envios.parquet",
+ "registros_usados": 12675912,
+ "max_dif_relativa_panel_vs_envios": 0.0,
+ "celdas_con_dato_en_envios_y_no_en_panel": 750687,
+ "frac_cero_sin_panel": 0.8831243913908193,
+ "mediana_razon_sin_panel_positiva": 3.060890797706512,
+ "frac_cero_con_panel": 0.16984864388147394,
+ "por_dias_encuestados_t1": [
+  {
+   "dias_t1": 1,
+   "filas": 145,
+   "y_media": 0.22193859065144553,
+   "y_de": 0.4460563438653547,
+   "frac_y_cero": 0.7310344827586207,
+   "frac_interrupcion": 0.8
+  },
+  {
+   "dias_t1": 2,
+   "filas": 1113,
+   "y_media": 0.5707304147131576,
+   "y_de": 0.5070518915642995,
+   "frac_y_cero": 0.302785265049416,
+   "frac_interrupcion": 0.3926325247079964
+  },
+  {
+   "dias_t1": 3,
+   "filas": 6679,
+   "y_media": 0.5840398813425052,
+   "y_de": 0.4696237863992235,
+   "frac_y_cero": 0.2638119478963917,
+   "frac_interrupcion": 0.34571043569396614
+  },
+  {
+   "dias_t1": 4,
+   "filas": 40602,
+   "y_media": 0.6020896183389761,
+   "y_de": 0.43364391155369264,
+   "frac_y_cero": 0.20358603024481553,
+   "frac_interrupcion": 0.30151224077631644
+  },
+  {
+   "dias_t1": 5,
+   "filas": 123381,
+   "y_media": 0.6044455670577875,
+   "y_de": 0.4343604148484864,
+   "frac_y_cero": 0.1980288699232459,
+   "frac_interrupcion": 0.30080806607176147
+  },
+  {
+   "dias_t1": 6,
+   "filas": 251810,
+   "y_media": 0.6068816333466038,
+   "y_de": 0.41915613797697754,
+   "frac_y_cero": 0.17937730828799492,
+   "frac_interrupcion": 0.2881061117509233
+  },
+  {
+   "dias_t1": 7,
+   "filas": 198514,
+   "y_media": 0.6239908866403291,
+   "y_de": 0.4004895775708787,
+   "frac_y_cero": 0.14734477165338464,
+   "frac_interrupcion": 0.25615825584089785
+  }
+ ],
+ "frac_filas_dias_t1": {
+  "1": 0.00023302755832117306,
+  "2": 0.001788687395941142,
+  "3": 0.010733731462255964,
+  "4": 0.06525093050314668,
+  "5": 0.1982839529187907,
+  "6": 0.40468047904037646,
+  "7": 0.3190291911211679
+ },
+ "ventana_52": {
+  "frac_con_dato_panel": 0.7936034120673908,
+  "frac_con_dato_envios": 0.9223668380397895,
+  "panel_sobre_envios": 0.8603988991559517,
+  "frac_cero_en_semanas_solo_envios": 0.7225694479447038
+ }
+}
