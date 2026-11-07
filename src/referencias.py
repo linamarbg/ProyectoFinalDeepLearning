@@ -1,0 +1,128 @@
+"""Referencias ingenuas sobre los bloques de validación. No lee ni evalúa 2025.
+
+Uso:
+    python3 src/referencias.py
+
+Oficiales:
+
+* `persistencia`: supone que la tasa de t+1 repite la de t y la expresa sobre la base del objetivo:
+  log1p(tasa_t / base8_t), que es log1p(ratio_t). Existe en todas las filas.
+* `ingenuo_estacional`: repite el objetivo de hace 52 semanas: el y_reg de la fila t-52. Si esa
+  fila no existe, usa la persistencia, y la columna `cobertura` dice cuántas filas sí la tenían.
+
+Variantes, registradas para que se vea qué se comparó y evaluadas solo en las filas que las tienen:
+
+* `persistencia_objetivo`: el y_reg de la fila t-1, sin respaldo.
+* `estacional_sobre_base_actual`: la tasa de hace 52 semanas sobre la base de hoy, sin respaldo.
+* `mediana_entrenamiento`: un pronóstico constante, la mediana del entrenamiento de cada bloque. Es
+  contexto para fijar el margen delta: minimiza el MAE entre los pronósticos que no usan variables.
+
+Escribe `resultados/referencias_validacion.csv` y las predicciones de las dos oficiales.
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from config import SALIDA
+from datos import cargar_panel, pliegues_externos
+from metricas import escala_mase, evaluar
+from salidas import actualizar_csv, guardar_predicciones
+from ventanas import fila_rezagada, indices_temporales
+
+ESTACIONALIDAD = 52   # semanas
+SEMILLA_REFERENCIA = 0  # son deterministas; el 0 solo completa el nombre del archivo
+
+
+def persistencia(p: pd.DataFrame) -> np.ndarray:
+    """Pronostica con la tasa de la semana t sobre la base del objetivo."""
+    return np.log1p(p["ratio_t"].to_numpy())
+
+
+def ingenuo_estacional(p: pd.DataFrame, m: int = ESTACIONALIDAD) -> tuple[np.ndarray, np.ndarray]:
+    """Pronostica con el y_reg de la fila t-m, y con la persistencia si esa fila no existe.
+
+    Returns
+    -------
+    (pronóstico, máscara de las filas que sí tenían el dato de hace m semanas)
+    """
+    previa = fila_rezagada(*indices_temporales(p), m)
+    hay = previa >= 0
+    return np.where(hay, p["y_reg"].to_numpy()[previa], persistencia(p)), hay
+
+
+def _variantes(p: pd.DataFrame) -> dict[str, np.ndarray]:
+    """Calcula las variantes de contraste; dejan NaN donde no hay dato."""
+    cid, w, pos = indices_temporales(p)
+    y = p["y_reg"].to_numpy()
+    previa, anual = fila_rezagada(cid, w, pos, 1), fila_rezagada(cid, w, pos, ESTACIONALIDAD)
+    tasa_anual = p["tasa_t1"].fillna(0.0).to_numpy()[anual] / p["base8"].to_numpy()
+    return {
+        "persistencia_objetivo": np.where(previa >= 0, y[previa], np.nan),
+        "estacional_sobre_base_actual": np.where(anual >= 0, np.log1p(tasa_anual), np.nan),
+    }
+
+
+def evaluar_referencias(p: pd.DataFrame) -> pd.DataFrame:
+    """Evalúa cada referencia en cada bloque y en los cuatro juntos."""
+    pers = persistencia(p)
+    esta, hay = ingenuo_estacional(p)
+    modelos = {
+        "persistencia": (pers, np.ones(len(p), dtype=bool), True),
+        "ingenuo_estacional": (esta, hay, True),
+    }
+    for nombre, v in _variantes(p).items():
+        modelos[nombre] = (v, ~np.isnan(v), False)
+
+    y = p["y_reg"].to_numpy()
+    pliegues = pliegues_externos(p)
+    constante = np.full(len(p), np.nan)
+    for tr, va in pliegues:
+        constante[va] = np.median(y[tr])
+    modelos["mediana_entrenamiento"] = (constante, ~np.isnan(constante), False)
+
+    escalas = [escala_mase(p, tr) for tr, _ in pliegues]
+    filas = []
+    for nombre, (pred, disponible, oficial) in modelos.items():
+        juntos, escala_juntos = [], []
+        for k, ((_, va), escala) in enumerate(zip(pliegues, escalas), start=1):
+            usar = va if oficial else va[disponible[va]]
+            filas.append({"modelo": nombre, "oficial": oficial, "pliegue": f"k{k}", "filas": len(usar),
+                          "cobertura": float(disponible[va].mean()),
+                          **evaluar(y[usar], pred[usar], escala)})
+            juntos.append(usar)
+            escala_juntos.append(np.full(len(usar), escala))
+        todas = np.concatenate(juntos)
+        escala = float(np.concatenate(escala_juntos).mean())
+        total_va = np.concatenate([va for _, va in pliegues])
+        filas.append({"modelo": nombre, "oficial": oficial, "pliegue": "todos", "filas": len(todas),
+                      "cobertura": float(disponible[total_va].mean()),
+                      **evaluar(y[todas], pred[todas], escala)})
+    return pd.DataFrame(filas)
+
+
+def main(salida: Path = SALIDA) -> int:
+    p = cargar_panel()
+    tabla = evaluar_referencias(p)
+    actualizar_csv(Path(salida) / "resultados" / "referencias_validacion.csv", tabla,
+                   clave=["modelo", "pliegue"])
+
+    validacion = np.concatenate([va for _, va in pliegues_externos(p)])
+    t = p.iloc[validacion]
+    esta, _ = ingenuo_estacional(p)
+    for nombre, pred in {"persistencia": persistencia(p), "ingenuo_estacional": esta}.items():
+        ruta = guardar_predicciones(nombre, SEMILLA_REFERENCIA, t["fila"].to_numpy(),
+                                    t["semana_t1"].to_numpy(), t["y_reg"].to_numpy(),
+                                    pred[validacion], salida)
+        print(f"{nombre}: {len(t)} predicciones en {ruta}")
+
+    with pd.option_context("display.width", 140, "display.max_columns", 20):
+        print(tabla[tabla["pliegue"] == "todos"].round(4).to_string(index=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
