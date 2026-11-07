@@ -1,88 +1,101 @@
-"""Las ventanas solo ven semanas hasta t, y el escalado sale solo del entrenamiento."""
+"""Las ventanas solo ven semanas hasta t, y las covariables se ajustan solo con el entrenamiento."""
 import numpy as np
 import pytest
 
-from config import DINAMICAS, DINAMICAS_LOG
-from ventanas import Transformador, agregar_rezago, construir_conjunto, indices_temporales
+from config import CON_INDICADOR, COVARIABLES, COVARIABLES_LOG
+from ventanas import Transformador, canales_ventana, indices_temporales
 
 VENTANA = 5
-
-
-def _conjunto(p, filas, ventana=VENTANA):
-    t = Transformador().ajustar(p, np.arange(len(p)))
-    return construir_conjunto(p, filas, t, ventana), t
+NIVEL, OBSERVADO, INICIADO = 0, 1, 2
 
 
 def _posicion(p, mercado, numero):
     return p.index[(p["mercado"] == mercado) & (p["numero"] == numero)][0]
 
 
-def test_la_ventana_va_de_la_semana_mas_antigua_a_t(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
+def _tasas_por_numero(p, mercado):
+    a = p[p["mercado"] == mercado].set_index("numero")
+    return a["tasa_t"].to_dict()
+
+
+def test_el_ultimo_paso_es_t(panel_sintetico):
+    p = panel_sintetico
+    x = canales_ventana(p, np.arange(len(p)), VENTANA)
+    assert np.allclose(x[:, -1, NIVEL], np.log1p(p["ratio_t"]))
+    assert (x[:, -1, OBSERVADO] == 1).all()
+    assert (x[:, -1, INICIADO] == 1).all()
+
+
+def test_el_nivel_va_en_orden_y_usa_la_base_de_la_fila(panel_sintetico):
+    p = panel_sintetico
     fila = _posicion(p, "A", 30)
-    c, _ = _conjunto(p, np.array([fila]))
-    assert p["numero"].to_numpy()[c.indices[0]].tolist() == [26, 27, 28, 29, 30]
-    assert (p["mercado"].to_numpy()[c.indices[0]] == "A").all()
+    x = canales_ventana(p, np.array([fila]), VENTANA)[0]
+    tasas = _tasas_por_numero(p, "A")
+    esperado = [np.log1p(tasas[n] / p.loc[fila, "base8"]) for n in [26, 27, 28, 29, 30]]
+    assert np.allclose(x[:, NIVEL], esperado)
 
 
-def test_semana_ausente_queda_marcada(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
-    fila = _posicion(p, "B", 13)
-    c, _ = _conjunto(p, np.array([fila]))
-    # Faltan 10, 11 y 12; existen 9 y 13.
-    assert c.indices[0].tolist()[1:4] == [-1, -1, -1]
-    assert p["numero"].to_numpy()[c.indices[0][[0, 4]]].tolist() == [9, 13]
+def test_semana_sin_fila_se_recupera_con_la_fila_anterior(panel_sintetico):
+    """A B le faltan las filas 10 a 12. La fila 9 trae `tasa_t1` de la semana 10; 11 y 12 no tienen dato."""
+    p = panel_sintetico
+    fila_13, fila_9 = _posicion(p, "B", 13), _posicion(p, "B", 9)
+    x = canales_ventana(p, np.array([fila_13]), VENTANA)[0]     # semanas 9 a 13
+    assert x[:, OBSERVADO].tolist() == [1, 1, 0, 0, 1]
+    assert x[:, INICIADO].tolist() == [1, 1, 1, 1, 1]
+    esperado = np.log1p(p.loc[fila_9, "tasa_t1"] / p.loc[fila_13, "base8"])
+    assert x[1, NIVEL] == pytest.approx(esperado)
+    assert x[2, NIVEL] == 0 and x[3, NIVEL] == 0
 
 
-def test_al_inicio_de_la_serie_la_historia_queda_incompleta(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
+def test_semana_antes_de_la_primera_aparicion(panel_sintetico):
+    p = panel_sintetico
+    fila = _posicion(p, "C", 21)
+    x = canales_ventana(p, np.array([fila]), VENTANA)[0]        # semanas 17 a 21
+    assert x[:, INICIADO].tolist() == [0, 0, 0, 1, 1]
+    assert x[:, OBSERVADO].tolist() == [0, 0, 0, 1, 1]
+    assert (x[:3, NIVEL] == 0).all()
+
+
+def test_semana_antes_del_inicio_del_panel(panel_sintetico):
+    p = panel_sintetico
     fila = _posicion(p, "A", 1)
-    c, _ = _conjunto(p, np.array([fila]))
-    assert c.indices[0].tolist()[:3] == [-1, -1, -1]
+    x = canales_ventana(p, np.array([fila]), VENTANA)[0]        # semanas -3 a 1
+    assert x[:, INICIADO].tolist() == [0, 0, 0, 1, 1]
+    assert x[:, OBSERVADO].tolist() == [0, 0, 0, 1, 1]
 
 
-def test_alterar_el_futuro_no_cambia_la_ventana(panel_sintetico):
-    """Prueba central contra la fuga: cambia todo lo posterior a t y el objetivo de la fila t."""
-    p = agregar_rezago(panel_sintetico)
+def test_alterar_el_futuro_no_cambia_nada_de_la_fila(panel_sintetico):
+    """Prueba central contra la fuga: cambia todo lo posterior a t y el objetivo de la propia fila."""
+    p = panel_sintetico
     fila = _posicion(p, "A", 40)
     entrenamiento = np.flatnonzero(p["numero"].to_numpy() <= 40)
     t = Transformador().ajustar(p, entrenamiento)
-    antes = construir_conjunto(p, np.array([fila]), t, VENTANA)
-    x_antes = antes.din[antes.indices[0]].copy()
+    x_antes = canales_ventana(p, np.array([fila]), VENTANA)
+    cov_antes = t.covariables(p.iloc[[fila]])
 
-    alterado = panel_sintetico.copy()
+    alterado = p.copy()
     futuro = alterado["numero"].to_numpy() > 40
     numericas = [c for c in alterado.select_dtypes("number").columns if c not in ("numero", "fila")]
     alterado.loc[futuro, numericas] = alterado.loc[futuro, numericas] * 1000 + 5
-    # También cambia el objetivo de la fila t, que habla de t+1.
-    alterado.loc[fila, "y_reg"] = 99.0
-    alterado.loc[fila, "tasa_t1"] = 99.0
-    alterado = agregar_rezago(alterado)
-    despues = construir_conjunto(alterado, np.array([fila]), t, VENTANA)
-    assert np.array_equal(x_antes, despues.din[despues.indices[0]])
+    # El objetivo de la fila t habla de t+1 y no puede entrar.
+    alterado.loc[fila, ["tasa_t1", "y_reg"]] = 99.0
+
+    assert np.array_equal(x_antes, canales_ventana(alterado, np.array([fila]), VENTANA))
+    assert np.array_equal(cov_antes, t.covariables(alterado.iloc[[fila]]))
 
 
-def test_el_rezago_del_objetivo_es_el_de_la_fila_anterior(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
-    a = p[p["mercado"] == "A"].sort_values("numero")
-    assert np.isnan(a["y_rezago"].iloc[0])
-    assert np.allclose(a["y_rezago"].iloc[1:], a["y_reg"].iloc[:-1])
-    # Tras una semana ausente no hay rezago: no se toma una fila de más atrás.
-    b = p[p["mercado"] == "B"].set_index("numero")
-    assert np.isnan(b.loc[13, "y_rezago"])
+def test_quitar_las_filas_futuras_no_cambia_la_ventana(panel_sintetico):
+    """Una ventana no puede depender de que existan filas posteriores a t."""
+    p = panel_sintetico
+    fila = _posicion(p, "B", 40)
+    completa = canales_ventana(p, np.array([fila]), VENTANA)
+    recortado = p[p["numero"] <= 40].reset_index(drop=True)
+    nueva = recortado.index[(recortado["mercado"] == "B") & (recortado["numero"] == 40)][0]
+    assert np.array_equal(completa, canales_ventana(recortado, np.array([nueva]), VENTANA))
 
 
-def test_el_objetivo_de_la_fila_t_no_entra_en_su_ventana(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
-    fila = _posicion(p, "A", 40)
-    alterado = p.copy()
-    alterado.loc[fila, "y_reg"] = 99.0
-    t = Transformador().ajustar(p, np.arange(len(p)))
-    assert np.array_equal(t.dinamicas(p)[fila], t.dinamicas(alterado)[fila])
-
-
-def test_el_escalado_sale_solo_del_entrenamiento(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
+def test_el_ajuste_sale_solo_del_entrenamiento(panel_sintetico):
+    p = panel_sintetico
     filas = np.flatnonzero(p["numero"].to_numpy() < 50)
     original = Transformador().ajustar(p, filas)
     alterado = p.copy()
@@ -90,27 +103,42 @@ def test_el_escalado_sale_solo_del_entrenamiento(panel_sintetico):
     alterado.loc[fuera, "activas8"] = 1e6
     alterado.loc[fuera, "grupo_dom"] = "nuevo"
     otro = Transformador().ajustar(alterado, filas)
-    assert np.array_equal(original.media_din, otro.media_din, equal_nan=True)
-    assert np.array_equal(original.desvio_din, otro.desvio_din, equal_nan=True)
+    assert np.array_equal(original.mediana, otro.mediana)
+    assert np.array_equal(original.media, otro.media)
+    assert np.array_equal(original.desvio, otro.desvio)
     assert original.vocabulario == otro.vocabulario
 
 
+def test_faltante_se_imputa_con_la_mediana_y_lleva_indicador(panel_sintetico):
+    p = panel_sintetico.copy()
+    columna = "frac_caida_mpio_t"
+    p.loc[p.index[:30], columna] = np.nan
+    t = Transformador().ajustar(p, np.arange(len(p)))
+    cov = t.covariables(p)
+    assert np.isfinite(cov).all()
+
+    pos = len(COVARIABLES_LOG) + COVARIABLES.index(columna)
+    esperado = (np.nanmedian(p[columna]) - t.media[pos]) / t.desvio[pos]
+    assert np.allclose(cov[:30, pos], esperado)
+
+    indicador = cov[:, len(COVARIABLES_LOG) + len(COVARIABLES) + CON_INDICADOR.index(columna)]
+    assert indicador.tolist() == p[columna].isna().astype(float).tolist()
+
+
+def test_ninguna_columna_prohibida_es_entrada():
+    prohibidas = {"tasa_t1", "ratio_t1", "interrupcion_t1", "y_reg", "fila", "anio_t1", "mes_t1",
+                  "antig_sem", "semana", "semana_t1"}
+    assert not prohibidas & set(COVARIABLES_LOG + COVARIABLES + CON_INDICADOR)
+    assert set(CON_INDICADOR) <= set(COVARIABLES_LOG + COVARIABLES)
+
+
 def test_categoria_nueva_recibe_el_cero(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
+    p = panel_sintetico
     a = np.flatnonzero(p["mercado"].to_numpy() == "A")
     t = Transformador().ajustar(p, a)
     cod = t.categoricas(p[p["mercado"] == "B"])
     assert (cod[:, 0] == 0).all()
     assert t.cardinalidades()[0] == 2
-
-
-def test_faltantes_quedan_en_cero_tras_escalar(panel_sintetico):
-    p = agregar_rezago(panel_sintetico)
-    t = Transformador().ajustar(p, np.arange(len(p)))
-    din = t.dinamicas(p)
-    assert np.isfinite(din).all()
-    col = len(DINAMICAS_LOG) + DINAMICAS.index("y_rezago")
-    assert (din[p["y_rezago"].isna().to_numpy(), col] == 0).all()
 
 
 def test_rechaza_filas_duplicadas(panel_sintetico):

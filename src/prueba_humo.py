@@ -22,7 +22,6 @@ from config import SALIDA
 from correr import correr_pliegue, preparar_pliegue
 from datos import cargar_panel
 from entrenamiento import ConfigEntrenamiento, elegir_dispositivo, entorno, entrenar, fijar_semillas
-from ventanas import agregar_rezago
 
 
 class ModeloHumo(nn.Module):
@@ -31,10 +30,10 @@ class ModeloHumo(nn.Module):
     def __init__(self, d: dict) -> None:
         super().__init__()
         self.abandono = nn.Dropout(0.1)
-        self.lineal = nn.Linear(d["ventana"] * d["n_dinamicas"] + d["n_estaticas"], 1)
+        self.lineal = nn.Linear(d["ventana"] * d["n_canales"] + d["n_covariables"], 1)
 
     def forward(self, lote) -> torch.Tensor:
-        plano = torch.cat([lote.x.flatten(1), lote.estaticas], dim=1)
+        plano = torch.cat([lote.x.flatten(1), lote.covariables], dim=1)
         return self.lineal(self.abandono(plano)).squeeze(-1)
 
 
@@ -56,7 +55,7 @@ def main() -> int:
     dispositivo = elegir_dispositivo()
     print("Dispositivo:", dispositivo, "| GPU:", entorno()["gpu"], "| salida:", salida)
 
-    p = agregar_rezago(cargar_panel())
+    p = cargar_panel()
     datos = preparar_pliegue(p, pliegue=1)
     base = dict(modelo="humo", semilla=0, pliegue=1, tasa_aprendizaje=1e-3, tamano_lote=1024,
                 max_epocas=epocas, paciencia=epocas)

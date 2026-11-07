@@ -17,7 +17,8 @@ Variantes, registradas para que se vea qué se comparó y evaluadas solo en las 
 * `mediana_entrenamiento`: un pronóstico constante, la mediana del entrenamiento de cada bloque. Es
   contexto para fijar el margen delta: minimiza el MAE entre los pronósticos que no usan variables.
 
-Escribe `resultados/referencias_validacion.csv` y las predicciones de las dos oficiales.
+Escribe `resultados/referencias_validacion.csv` y las predicciones de las dos oficiales y de la
+mediana. En la comparación estadística, las tres deben listarse en `--referencias`.
 """
 from __future__ import annotations
 
@@ -54,6 +55,15 @@ def ingenuo_estacional(p: pd.DataFrame, m: int = ESTACIONALIDAD) -> tuple[np.nda
     return np.where(hay, p["y_reg"].to_numpy()[previa], persistencia(p)), hay
 
 
+def mediana_entrenamiento(p: pd.DataFrame) -> np.ndarray:
+    """Pronostica cada bloque con la mediana de su entrenamiento; deja NaN fuera de los bloques."""
+    y = p["y_reg"].to_numpy()
+    pred = np.full(len(p), np.nan)
+    for tr, va in pliegues_externos(p):
+        pred[va] = np.median(y[tr])
+    return pred
+
+
 def _variantes(p: pd.DataFrame) -> dict[str, np.ndarray]:
     """Calcula las variantes de contraste; dejan NaN donde no hay dato."""
     cid, w, pos = indices_temporales(p)
@@ -77,13 +87,11 @@ def evaluar_referencias(p: pd.DataFrame) -> pd.DataFrame:
     for nombre, v in _variantes(p).items():
         modelos[nombre] = (v, ~np.isnan(v), False)
 
-    y = p["y_reg"].to_numpy()
-    pliegues = pliegues_externos(p)
-    constante = np.full(len(p), np.nan)
-    for tr, va in pliegues:
-        constante[va] = np.median(y[tr])
+    constante = mediana_entrenamiento(p)
     modelos["mediana_entrenamiento"] = (constante, ~np.isnan(constante), False)
 
+    y = p["y_reg"].to_numpy()
+    pliegues = pliegues_externos(p)
     escalas = [escala_mase(p, tr) for tr, _ in pliegues]
     filas = []
     for nombre, (pred, disponible, oficial) in modelos.items():
@@ -113,7 +121,9 @@ def main(salida: Path = SALIDA) -> int:
     validacion = np.concatenate([va for _, va in pliegues_externos(p)])
     t = p.iloc[validacion]
     esta, _ = ingenuo_estacional(p)
-    for nombre, pred in {"persistencia": persistencia(p), "ingenuo_estacional": esta}.items():
+    oficiales = {"persistencia": persistencia(p), "ingenuo_estacional": esta,
+                 "mediana_entrenamiento": mediana_entrenamiento(p)}
+    for nombre, pred in oficiales.items():
         ruta = guardar_predicciones(nombre, SEMILLA_REFERENCIA, t["fila"].to_numpy(),
                                     t["semana_t1"].to_numpy(), t["y_reg"].to_numpy(),
                                     pred[validacion], salida)

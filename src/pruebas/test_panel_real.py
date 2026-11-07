@@ -7,7 +7,7 @@ from config import FIN_TRAIN, PANEL, UMBRAL_Y
 from correr import preparar_pliegue
 from datos import cargar_panel, pliegues_externos, variables_espaciales
 from referencias import evaluar_referencias
-from ventanas import agregar_rezago
+from ventanas import canales_ventana, indices_temporales
 
 pytestmark = pytest.mark.skipif(not PANEL.exists(), reason="Falta datos/: corre src/descargar_datos.py")
 
@@ -18,11 +18,12 @@ PLIEGUES_ESPERADOS = [
     (416_247, 93_023, "2022-10-31"),
     (508_775, 98_874, "2023-10-30"),
 ]
+VENTANA = 52
 
 
 @pytest.fixture(scope="module")
 def panel() -> pd.DataFrame:
-    return agregar_rezago(cargar_panel())
+    return cargar_panel()
 
 
 def test_no_carga_nada_despues_del_entrenamiento(panel):
@@ -64,13 +65,71 @@ def test_variables_espaciales_no_miran_el_futuro(panel):
 
 
 def test_conjuntos_del_pliegue_estan_en_orden_y_con_hueco(panel):
-    d = preparar_pliegue(panel, pliegue=1, ventana=26)
+    d = preparar_pliegue(panel, pliegue=1)
     tr, pa, va = d.entrenamiento.semana_t1, d.parada.semana_t1, d.validacion.semana_t1
     assert np.timedelta64(pa.min() - tr.max(), "D") == np.timedelta64(9 * 7, "D")
     assert np.timedelta64(va.min() - pa.max(), "D") == np.timedelta64(9 * 7, "D")
     assert len(d.validacion) == 90_003
-    assert d.dimensiones["ventana"] == 26
-    assert np.isfinite(d.entrenamiento.din).all()
+    assert d.dimensiones["ventana"] == VENTANA
+    assert d.dimensiones["n_canales"] == 3
+    assert np.isfinite(d.entrenamiento.x).all()
+    assert np.isfinite(d.entrenamiento.covariables).all()
+
+
+def test_las_dos_fuentes_de_la_tasa_coinciden(panel):
+    """Donde existen las filas τ y τ-1, `tasa_t` de τ es igual a `tasa_t1` de τ-1."""
+    cid, w, pos = indices_temporales(panel)
+    siguiente = np.full(len(panel), -1)
+    hay = w + 1 < pos.shape[1]
+    siguiente[hay] = pos[cid[hay], w[hay] + 1]
+    tiene_siguiente = siguiente >= 0
+    t1 = panel["tasa_t1"].to_numpy()[tiene_siguiente]
+    t = panel["tasa_t"].to_numpy()[siguiente[tiene_siguiente]]
+    assert np.allclose(t1, t)
+
+
+def test_el_ultimo_paso_de_la_ventana_es_t(panel):
+    filas = np.arange(0, len(panel), 7)
+    x = canales_ventana(panel, filas, 1)
+    assert np.allclose(x[:, -1, 0], np.log1p(panel["ratio_t"].to_numpy()[filas]), atol=1e-5)
+
+
+def test_composicion_de_la_ventana_coincide_con_el_eda(panel):
+    """Compara con `faltantes` de eda/resultados/series_resultados.json, calculado por Camilo."""
+    x = canales_ventana(panel, np.arange(len(panel)), VENTANA)
+    assert x[..., 1].mean() == pytest.approx(0.794, abs=0.001)    # semanas con dato
+    assert 1 - x[..., 2].mean() == pytest.approx(0.103, abs=0.001)  # antes de la primera aparición
+    assert (x[..., 1].sum(axis=1) == VENTANA).mean() == pytest.approx(0.532, abs=0.001)
+    assert (x[..., 1].sum(axis=1) < 26).mean() == pytest.approx(0.193, abs=0.001)
+
+
+def test_ventanas_reales_contra_un_calculo_directo(panel):
+    """Recalcula con un recorrido fila por fila, sin matrices, y compara cada canal."""
+    rng = np.random.default_rng(0)
+    filas = rng.choice(len(panel), 200, replace=False)
+    x = canales_ventana(panel, filas, VENTANA)
+    por_corredor = {c: g.set_index("semana") for c, g in panel.groupby(["mercado", "cod_mpio"])}
+    inicio_panel = panel["semana"].min()
+    for k, fila in enumerate(filas):
+        r = panel.iloc[fila]
+        g = por_corredor[(r["mercado"], r["cod_mpio"])]
+        primera = g.index.min()
+        for j in range(VENTANA):
+            tau = r["semana"] - pd.Timedelta(weeks=VENTANA - 1 - j)
+            previa = tau - pd.Timedelta(weeks=1)
+            if tau < inicio_panel:
+                tasa = None
+            elif tau in g.index:
+                tasa = g.loc[tau, "tasa_t"]
+            elif previa in g.index:
+                tasa = g.loc[previa, "tasa_t1"]
+            else:
+                tasa = None
+            esperado_obs = float(tasa is not None)
+            assert x[k, j, 1] == esperado_obs
+            assert x[k, j, 2] == float(tau >= primera and tau >= inicio_panel)
+            esperado_nivel = 0.0 if tasa is None else np.log1p(tasa / r["base8"])
+            assert x[k, j, 0] == pytest.approx(esperado_nivel, abs=1e-5)
 
 
 def test_tabla_de_referencias(panel):
@@ -86,21 +145,8 @@ def test_tabla_de_referencias(panel):
     assert t.loc[("ingenuo_estacional", "todos"), "cobertura"] < 1.0
 
 
-def test_ninguna_ventana_real_pasa_de_su_semana(panel):
-    """Cada posición de la ventana es del mismo corredor y exactamente la semana esperada."""
-    d = preparar_pliegue(panel, pliegue=4, ventana=26)
-    v = d.validacion
-    rng = np.random.default_rng(0)
-    muestra = rng.choice(len(v), 5_000, replace=False)
-    semana = panel["semana"].to_numpy()
-    mercado = panel["mercado"].to_numpy()
-    mpio = panel["cod_mpio"].to_numpy()
-    filas = v.fila[muestra]
-    for i, fila in zip(muestra, filas):
-        ind = v.indices[i]
-        hay = ind >= 0
-        assert ind[-1] == fila                      # la última posición es la propia fila t
-        esperadas = semana[fila] - np.arange(25, -1, -1) * np.timedelta64(7, "D")
-        assert (semana[ind[hay]] == esperadas[hay]).all()
-        assert (mercado[ind[hay]] == mercado[fila]).all()
-        assert (mpio[ind[hay]] == mpio[fila]).all()
+def test_referencias_coinciden_con_el_eda(panel):
+    """En el último bloque, Camilo calculó por su cuenta estos dos valores (series_resultados.json)."""
+    t = evaluar_referencias(panel).set_index(["modelo", "pliegue"])
+    assert t.loc[("persistencia", "k4"), "mae"] == pytest.approx(0.3457, abs=5e-5)
+    assert t.loc[("mediana_entrenamiento", "k4"), "mae"] == pytest.approx(0.3103, abs=5e-5)

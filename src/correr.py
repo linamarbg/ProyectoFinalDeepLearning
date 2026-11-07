@@ -21,7 +21,7 @@ import numpy as np
 import pandas as pd
 from torch import nn
 
-from config import SALIDA, VENTANA_PROVISIONAL
+from config import CANALES, SALIDA, VENTANA
 from datos import pliegues_externos, pliegues_internos
 from entrenamiento import (ConfigEntrenamiento, ResultadoEntrenamiento, TensoresVentanas, elegir_dispositivo,
                            entorno, entrenar, fijar_semillas, predecir)
@@ -41,12 +41,12 @@ class DatosPliegue:
     dimensiones: dict                # lo que necesita un modelo para construirse
 
 
-def preparar_pliegue(p: pd.DataFrame, pliegue: int, ventana: int = VENTANA_PROVISIONAL) -> DatosPliegue:
+def preparar_pliegue(p: pd.DataFrame, pliegue: int, ventana: int = VENTANA) -> DatosPliegue:
     """Prepara un bloque de validación.
 
     Parameters
     ----------
-    p : panel con `y_rezago`.
+    p : panel de `cargar_panel`.
     pliegue : bloque externo, de 1 a 4.
     ventana : semanas de historia, incluida t.
     """
@@ -55,14 +55,14 @@ def preparar_pliegue(p: pd.DataFrame, pliegue: int, ventana: int = VENTANA_PROVI
     filas_tr, filas_parada = externo_tr[interno_tr], externo_tr[interno_va]
 
     transformador = Transformador().ajustar(p, filas_tr)
-    din = transformador.dinamicas(p)
+    entrenamiento = construir_conjunto(p, filas_tr, transformador, ventana)
     return DatosPliegue(
-        entrenamiento=construir_conjunto(p, filas_tr, transformador, ventana, din),
-        parada=construir_conjunto(p, filas_parada, transformador, ventana, din),
-        validacion=construir_conjunto(p, externo_va, transformador, ventana, din),
+        entrenamiento=entrenamiento,
+        parada=construir_conjunto(p, filas_parada, transformador, ventana),
+        validacion=construir_conjunto(p, externo_va, transformador, ventana),
         escala_mase=escala_mase(p, filas_tr),
-        dimensiones={"ventana": ventana, "n_dinamicas": din.shape[1],
-                     "n_estaticas": len(transformador.media_est),
+        dimensiones={"ventana": ventana, "n_canales": len(CANALES),
+                     "n_covariables": entrenamiento.covariables.shape[1],
                      "cardinalidades": transformador.cardinalidades()},
     )
 
@@ -99,7 +99,7 @@ def registrar_corrida(cfg: ConfigEntrenamiento, resultado: ResultadoEntrenamient
 
 
 def correr_pliegue(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamiento, p: pd.DataFrame,
-                   ventana: int = VENTANA_PROVISIONAL, salida: Path = SALIDA,
+                   ventana: int = VENTANA, salida: Path = SALIDA,
                    dispositivo=None) -> dict:
     """Entrena un modelo en un bloque, lo evalúa y registra todo.
 
@@ -107,7 +107,7 @@ def correr_pliegue(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamient
     ----------
     fabrica : recibe las dimensiones de `DatosPliegue` y devuelve el modelo.
     cfg : configuración de la corrida; `cfg.pliegue` dice qué bloque usar.
-    p : panel con `y_rezago`.
+    p : panel de `cargar_panel`.
     ventana : semanas de historia.
     salida : carpeta base; en Colab, la de Drive.
 

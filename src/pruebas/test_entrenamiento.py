@@ -15,23 +15,22 @@ from ventanas import ConjuntoVentanas
 class ModeloPrueba(nn.Module):
     """Modelo mínimo de prueba, con dropout para ejercitar el generador aleatorio."""
 
-    def __init__(self, ventana=4, n_din=3, n_est=2):
+    def __init__(self, ventana=4, n_canales=3, n_cov=2):
         super().__init__()
         self.abandono = nn.Dropout(0.2)
-        self.capa = nn.Linear(ventana * n_din + n_est, 1)
+        self.capa = nn.Linear(ventana * n_canales + n_cov, 1)
 
     def forward(self, lote):
-        plano = torch.cat([lote.x.flatten(1), lote.estaticas], dim=1)
+        plano = torch.cat([lote.x.flatten(1), lote.covariables], dim=1)
         return self.capa(self.abandono(plano)).squeeze(-1)
 
 
-def _conjunto(n=200, semilla=0, din=None):
+def _conjunto(n=200, semilla=0):
     rng = np.random.default_rng(semilla)
-    din = rng.random((300, 3), dtype=np.float32) if din is None else din
-    indices = rng.integers(-1, 300, size=(n, 4), dtype=np.int32)
-    estaticas = rng.random((n, 2), dtype=np.float32)
-    y = (din[indices.clip(min=0)].mean(axis=(1, 2)) + 0.1 * estaticas[:, 0]).astype(np.float32)
-    return ConjuntoVentanas(din, indices, estaticas, np.zeros((n, 1), dtype=np.int64), y,
+    x = rng.random((n, 4, 3), dtype=np.float32)
+    covariables = rng.random((n, 2), dtype=np.float32)
+    y = x.mean(axis=(1, 2)) + 0.1 * covariables[:, 0]
+    return ConjuntoVentanas(x, covariables, np.zeros((n, 1), dtype=np.int64), y.astype(np.float64),
                             np.arange(n), np.full(n, np.datetime64("2021-01-04")))
 
 
@@ -44,21 +43,23 @@ def _cfg(**cambios):
 def _entrenar(cfg, carpeta, **extra):
     fijar_semillas(cfg.semilla)
     modelo = ModeloPrueba()
-    tr = _conjunto(semilla=0)
-    va = _conjunto(n=60, semilla=1, din=tr.din)
-    return modelo, entrenar(modelo, cfg, tr, va, carpeta, "cpu", **extra)
+    return modelo, entrenar(modelo, cfg, _conjunto(semilla=0), _conjunto(n=60, semilla=1), carpeta, "cpu", **extra)
+
+
+def _iguales(a, b):
+    return all(torch.equal(x, y) for x, y in zip(a.state_dict().values(), b.state_dict().values()))
 
 
 def test_misma_semilla_da_los_mismos_pesos(tmp_path):
     a, _ = _entrenar(_cfg(), tmp_path / "a")
     b, _ = _entrenar(_cfg(), tmp_path / "b")
-    assert all(torch.equal(x, y) for x, y in zip(a.state_dict().values(), b.state_dict().values()))
+    assert _iguales(a, b)
 
 
 def test_otra_semilla_da_otros_pesos(tmp_path):
     a, _ = _entrenar(_cfg(), tmp_path / "a")
     b, _ = _entrenar(_cfg(semilla=2), tmp_path / "b")
-    assert not all(torch.equal(x, y) for x, y in zip(a.state_dict().values(), b.state_dict().values()))
+    assert not _iguales(a, b)
 
 
 @pytest.mark.parametrize("corte", [1, 3, 5])
@@ -79,7 +80,7 @@ def test_retomar_tras_un_corte_da_lo_mismo_que_no_cortar(tmp_path, corte):
     np.random.seed(999)
     retomado, r_retomado = _entrenar(_cfg(), tmp_path / "cortado")
 
-    assert all(torch.equal(x, y) for x, y in zip(seguido.state_dict().values(), retomado.state_dict().values()))
+    assert _iguales(seguido, retomado)
     a = pd.DataFrame(r_seguido.curvas).drop(columns="segundos")
     b = pd.DataFrame(r_retomado.curvas).drop(columns="segundos")
     pd.testing.assert_frame_equal(a, b)
@@ -108,9 +109,15 @@ def test_parada_temprana_y_mejores_pesos(tmp_path):
     mejor = min(f["perdida_validacion"] for f in r.curvas)
     assert r.mejor_validacion == mejor
     # El modelo devuelto reproduce la pérdida de su mejor época.
-    va = TensoresVentanas(_conjunto(n=60, semilla=1, din=_conjunto(semilla=0).din), "cpu")
+    va = TensoresVentanas(_conjunto(n=60, semilla=1), "cpu")
     pred = predecir(modelo, va)
     assert np.mean(np.abs(pred - va.y.numpy())) == pytest.approx(mejor, rel=1e-5)
+
+
+@pytest.mark.parametrize("perdida", ["mae", "huber", "mse"])
+def test_las_perdidas_admitidas_entrenan(tmp_path, perdida):
+    _, r = _entrenar(_cfg(perdida=perdida, max_epocas=2), tmp_path)
+    assert r.epocas == 2
 
 
 def test_perdida_no_finita_detiene_la_corrida(tmp_path):
@@ -119,19 +126,16 @@ def test_perdida_no_finita_detiene_la_corrida(tmp_path):
             return super().forward(lote) * float("nan")
 
     fijar_semillas(1)
-    tr = _conjunto()
     with pytest.raises(RuntimeError):
-        entrenar(Roto(), _cfg(), tr, _conjunto(n=60, semilla=1, din=tr.din), tmp_path, "cpu")
+        entrenar(Roto(), _cfg(), _conjunto(), _conjunto(n=60, semilla=1), tmp_path, "cpu")
 
 
-def test_el_lote_arma_la_ventana_y_pone_ceros_en_lo_ausente():
-    din = np.array([[1.0], [2.0], [3.0]], dtype=np.float32)
-    c = ConjuntoVentanas(din, np.array([[-1, 0, 2]], dtype=np.int32), np.zeros((1, 1), np.float32),
-                         np.zeros((1, 1), np.int64), np.zeros(1, np.float32), np.array([0]),
-                         np.array([np.datetime64("2021-01-04")]))
-    lote = TensoresVentanas(c, "cpu").lote(torch.tensor([0]))
-    assert lote.x.squeeze().tolist() == [0.0, 1.0, 3.0]
-    assert lote.mascara.squeeze().tolist() == [False, True, True]
+def test_el_lote_toma_las_observaciones_pedidas():
+    c = _conjunto()
+    lote = TensoresVentanas(c, "cpu").lote(torch.tensor([3, 7]))
+    assert np.array_equal(lote.x.numpy(), c.x[[3, 7]])
+    assert np.array_equal(lote.covariables.numpy(), c.covariables[[3, 7]])
+    assert np.allclose(lote.y.numpy(), c.y[[3, 7]])
 
 
 def test_predecir_conserva_el_orden():
@@ -144,7 +148,7 @@ def test_predecir_conserva_el_orden():
 
 
 def _uno(c, i):
-    return ConjuntoVentanas(c.din, c.indices[[i]], c.estaticas[[i]], c.categoricas[[i]], c.y[[i]],
+    return ConjuntoVentanas(c.x[[i]], c.covariables[[i]], c.categoricas[[i]], c.y[[i]],
                             c.fila[[i]], c.semana_t1[[i]])
 
 

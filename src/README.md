@@ -7,9 +7,9 @@ Código común para entrenar y evaluar los modelos. No define ninguna arquitectu
 | Archivo | Qué hace |
 | --- | --- |
 | `descargar_datos.py` | Descarga los datos y verifica su SHA-256 |
-| `config.py` | Rutas, partición, ventana provisional y lista cerrada de variables de entrada |
+| `config.py` | Rutas, partición, ventana y lista cerrada de variables de entrada |
 | `datos.py` | Carga el panel y define los pliegues. Por defecto no lee 2025 |
-| `ventanas.py` | Arma las ventanas por corredor y ajusta el escalado solo en entrenamiento |
+| `ventanas.py` | Arma los canales por corredor y ajusta las covariables solo en entrenamiento |
 | `metricas.py` | MAE, RMSE, MASE y AUC de interrupción |
 | `referencias.py` | Persistencia e ingenuo estacional en validación |
 | `entrenamiento.py` | Bucle de PyTorch: semillas, parada temprana y checkpoints |
@@ -36,7 +36,7 @@ python3 -m pytest src/pruebas
 
 `pytest` no está en `requirements.txt`, porque solo hace falta para desarrollar.
 
-Las referencias son deterministas: quien corra `referencias.py` obtiene las mismas predicciones, en `resultados/predicciones/`.
+Las referencias son deterministas: quien corra `referencias.py` obtiene las mismas predicciones, en `resultados/predicciones/`. Al compararlas con `estadistica/ejecutar_comparacion.py`, hay que pasar `--referencias persistencia,ingenuo_estacional,mediana_entrenamiento`; lo que no esté en esa lista se trata como una red.
 
 ## Cómo conectar un modelo
 
@@ -44,19 +44,18 @@ Un modelo es un `nn.Module` que recibe un `Lote` y devuelve un tensor `(lote,)` 
 
 ```python
 def fabrica(d):
-    # d: ventana, n_dinamicas, n_estaticas, cardinalidades
+    # d: ventana, n_canales, n_covariables, cardinalidades
     return MiModelo(d)
 
 cfg = ConfigEntrenamiento(modelo="mi_modelo", semilla=1, pliegue=4, tasa_aprendizaje=...,
                           tamano_lote=..., max_epocas=..., paciencia=...)
-metricas = correr_pliegue(fabrica, cfg, agregar_rezago(cargar_panel()))
+metricas = correr_pliegue(fabrica, cfg, cargar_panel())
 ```
 
 | Campo de `Lote` | Forma | Contenido |
 | --- | --- | --- |
-| `x` | `(lote, ventana, n_dinamicas)` | Historia, de la semana más antigua a t |
-| `mascara` | `(lote, ventana)` | `True` si esa semana existe para el corredor |
-| `estaticas` | `(lote, n_estaticas)` | Distancia y atributos fijos del corredor |
+| `x` | `(lote, ventana, 3)` | `nivel`, `observado` e `iniciado`, de la semana más antigua a t |
+| `covariables` | `(lote, n_covariables)` | Variables de la fila t, escaladas, seguidas de los indicadores de ausencia |
 | `categoricas` | `(lote, 4)` | `mercado`, `depto_origen`, `cod_mpio`, `grupo_dom`; 0 es una categoría nueva |
 | `y` | `(lote,)` | Objetivo |
 
@@ -74,19 +73,27 @@ En Colab, `DIR_SALIDA` apunta a la carpeta de Drive. Sin esa variable, todo qued
 
 Si se corta la sesión, basta volver a correr con la misma configuración: continúa desde la última época. Con otra configuración da error, para no mezclar corridas.
 
+## Entradas
+
+Siguen la propuesta de Camilo en `eda/decisiones_para_modelos.md`.
+
+- **Ventana:** 52 semanas, porque cubre el ciclo anual. Se eligió midiendo en las últimas 52 semanas del entrenamiento, el mismo bloque k4 que luego evalúa los modelos; hay que declararlo en el preregistro.
+- **Historia:** tres canales por semana τ. `nivel` es `log1p(tasa_τ / base8_t)`, o 0 si no hay dato. `observado` vale 1 si el panel permite conocer la tasa de τ, por la fila τ o por la fila τ-1. `iniciado` vale 1 desde la primera aparición del corredor. No se interpola, no se rellena hacia adelante y no se descartan filas con la ventana incompleta.
+- **Covariables:** las demás variables de la fila t, sin `antig_sem`. Los faltantes se imputan con la mediana de entrenamiento, y `frac_caida_mpio_t`, `frac_caida_vec_t`, `tasa_int_vec26` y `ratio_t_1` llevan un indicador de ausencia.
+- **Opcionales no incluidos:** las fracciones de caída del mercado y nacional por semana de la ventana. Entran solo como covariables de t.
+
 ## Definiciones provisionales
 
 Están aquí para que se puedan revisar. Hay que cerrarlas antes del preregistro.
 
-- **Ventana:** 26 semanas, hasta que Camilo la defina en `eda/decisiones_para_modelos.md`.
-- **Faltantes:** una semana sin fila queda en cero y con la máscara en `False`. Un valor faltante en una fila existente se imputa con la media de entrenamiento.
 - **Persistencia:** `log1p(tasa_t / base8_t)`. Repite la tasa de t y la expresa sobre la base del objetivo.
 - **Ingenuo estacional:** el `y_reg` de la fila t-52; si no existe, la persistencia.
-- **Escala del MASE:** el MAE de la persistencia en las filas que entrenan los pesos del bloque. Es una sola para todo el panel.
+- **Escala del MASE:** el MAE de la persistencia en las filas que entrenan los pesos del bloque. Es una sola para todo el panel. `estadistica/ejecutar_comparacion.py` usa todo el entrenamiento, así que en validación da un MASE un poco distinto; en la prueba final deben coincidir.
 - **Parada temprana:** usa el último bloque interno de `pliegues_internos`. Esas filas no entrenan los pesos, y el modelo no se vuelve a entrenar con ellas.
 - **Optimizador:** Adam, con reducción opcional de la tasa de aprendizaje. Si la literatura usa otro, hay que agregarlo.
+- **Pérdida:** MAE por defecto; también admite Huber y MSE. Debe ser la misma para los tres modelos.
 
 ## Pendiente para la corrida definitiva
 
 - Evaluar 2025 una sola vez por corrida. Falta el código que lo haga cumplir; hoy ninguna ruta del pipeline lo evalúa.
-- Verificar el hash con `congelar_prueba.py` antes de esa evaluación.
+- Verificar el hash con `congelar_prueba.py` antes de esa evaluación. Este es el hash propuesto como oficial; `eda/resultados/huellas.json` trae otro, calculado con otro método, y hay que dejar uno solo.

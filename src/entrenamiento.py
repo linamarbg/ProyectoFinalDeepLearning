@@ -31,21 +31,18 @@ from ventanas import ConjuntoVentanas
 class Lote(NamedTuple):
     """Lote de observaciones en el dispositivo de entrenamiento."""
 
-    x: torch.Tensor            # (lote, ventana, n_dinamicas), de la semana más antigua a t
-    mascara: torch.Tensor      # (lote, ventana), True si esa semana existe para el corredor
-    estaticas: torch.Tensor    # (lote, n_estaticas)
+    x: torch.Tensor            # (lote, ventana, 3): nivel, observado, iniciado; la última semana es t
+    covariables: torch.Tensor  # (lote, n_covariables)
     categoricas: torch.Tensor  # (lote, n_categoricas), enteros; 0 es una categoría nueva
     y: torch.Tensor            # (lote,)
 
 
 class TensoresVentanas:
-    """Conjunto de ventanas en el dispositivo. Arma cada lote sin copiar toda la historia."""
+    """Conjunto de ventanas en el dispositivo."""
 
-    def __init__(self, conjunto: ConjuntoVentanas, dispositivo: torch.device | str,
-                 din: torch.Tensor | None = None) -> None:
-        self.din = torch.from_numpy(conjunto.din).to(dispositivo) if din is None else din
-        self.indices = torch.from_numpy(conjunto.indices).to(dispositivo)
-        self.estaticas = torch.from_numpy(conjunto.estaticas).to(dispositivo)
+    def __init__(self, conjunto: ConjuntoVentanas, dispositivo: torch.device | str) -> None:
+        self.x = torch.from_numpy(conjunto.x).to(dispositivo)
+        self.covariables = torch.from_numpy(conjunto.covariables).to(dispositivo)
         self.categoricas = torch.from_numpy(conjunto.categoricas).to(dispositivo)
         self.y = torch.from_numpy(conjunto.y.astype(np.float32)).to(dispositivo)
 
@@ -53,11 +50,8 @@ class TensoresVentanas:
         return len(self.y)
 
     def lote(self, posiciones: torch.Tensor) -> Lote:
-        """Arma el lote de esas observaciones. Una semana inexistente queda en cero."""
-        indices = self.indices[posiciones].long()
-        mascara = indices >= 0
-        x = self.din[indices.clamp(min=0)] * mascara.unsqueeze(-1)
-        return Lote(x, mascara, self.estaticas[posiciones], self.categoricas[posiciones],
+        """Arma el lote de esas observaciones."""
+        return Lote(self.x[posiciones], self.covariables[posiciones], self.categoricas[posiciones],
                     self.y[posiciones])
 
     def lotes(self, tamano: int, generador: torch.Generator | None = None) -> Iterator[Lote]:
@@ -84,7 +78,7 @@ class ConfigEntrenamiento:
     max_epocas: int
     paciencia: int                      # épocas sin mejorar antes de parar
     decaimiento_pesos: float = 0.0
-    perdida: str = "mae"                # "mae" o "mse"; la métrica primaria es MAE
+    perdida: str = "mae"                # "mae", "huber" o "mse"; la métrica primaria es MAE
     factor_plateau: float | None = None  # si se da, reduce la tasa al estancarse la validación
     paciencia_plateau: int = 0
     recorte_gradiente: float | None = None
@@ -237,7 +231,8 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
     if cfg.factor_plateau is not None:
         planificador = torch.optim.lr_scheduler.ReduceLROnPlateau(
             optimizador, factor=cfg.factor_plateau, patience=cfg.paciencia_plateau)
-    criterio = {"mae": nn.functional.l1_loss, "mse": nn.functional.mse_loss}[cfg.perdida]
+    criterio = {"mae": nn.functional.l1_loss, "huber": nn.functional.huber_loss,
+                "mse": nn.functional.mse_loss}[cfg.perdida]
     generador = torch.Generator().manual_seed(cfg.semilla)
 
     estado = {"epoca": 0, "mejor_validacion": float("inf"), "mejor_epoca": 0, "mejor_pesos": None,
@@ -256,8 +251,7 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
     estado["sesiones"].append(entorno())
 
     datos_tr = TensoresVentanas(entrenamiento, dispositivo)
-    din_compartida = datos_tr.din if validacion.din is entrenamiento.din else None
-    datos_va = TensoresVentanas(validacion, dispositivo, din=din_compartida)
+    datos_va = TensoresVentanas(validacion, dispositivo)
 
     while not estado["terminado"]:
         inicio = time.perf_counter()
