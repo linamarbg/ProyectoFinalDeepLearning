@@ -112,3 +112,51 @@ nombran el título, el resumen y las palabras clave (columna `familias_resumen`)
 El conteo de los modelos de referencia más usados se hace dos veces: con el nivel A solo y con todos
 los niveles. Si los tres primeros coinciden, la selección es robusta; si no, se reporta la
 diferencia. Este criterio se fija antes de leer los textos completos.
+
+## Extracción en texto completo (2026-11-08)
+
+**Obtención de los textos.** De los 212 estudios de los niveles A y C se consiguieron 90 textos
+completos que entraron a la extracción:
+
+- acceso abierto descargado directamente (OpenAlex, Europe PMC, arXiv);
+- Springer, Elsevier y Taylor & Francis leídos con el acceso institucional de Uninorte.
+
+No fueron accesibles:
+
+- IEEE (45 estudios), que responde con un control antibots;
+- Wiley y algunos capítulos de libro, que no están suscritos;
+- MDPI, cuya página bloquea la extracción automática.
+
+Esos estudios se extraen desde el resumen y quedan marcados en la columna `fuente_extraccion`. Los
+textos completos no se guardan en el repositorio por derechos de autor; solo se guardan los campos
+extraídos.
+
+**Método.** Un script cuenta en cada texto las familias de redes, las referencias no neuronales, las
+métricas, la frecuencia de los datos y el horizonte. Para no contar los modelos que el artículo solo
+cita en su revisión de literatura, el conteo empieza en la sección de resultados o experimentos y
+exige al menos dos menciones. Ese ajuste salió de verificar a mano una muestra de 8 textos (semilla
+42). Antes del ajuste, S1-1564 aparecía con MLP, ELM, RNN y CNN; después quedan sus referencias
+reales, TDNN y ARIMA. Persisten dos limitaciones:
+
+- el script no distingue el modelo propuesto de las referencias: cuenta las familias que el estudio
+  usa o compara;
+- el horizonte no se detecta en 56 de los 90 textos.
+
+**Resultado** (`conteo_modelos.json`, `extraccion_texto_completo.csv`). Las tres familias más usadas
+son las mismas en los tres conteos de sensibilidad:
+
+| Conteo | 1.º | 2.º | 3.º | 4.º |
+| --- | --- | --- | --- | --- |
+| Todos los niveles (480) | LSTM (246) | MLP/ANN (167) | CNN (69) | Transformer (59) |
+| Nivel A (164) | LSTM (122) | MLP/ANN (63) | CNN (61) | GRU (49) |
+| Solo texto completo (90) | LSTM (63) | MLP/ANN (38) | CNN (31) | Transformer (27) |
+
+La selección LSTM, MLP y CNN es robusta según el criterio fijado. El cuarto puesto varía entre
+Transformer y GRU.
+
+En los 90 textos completos:
+
+- la referencia no neuronal más usada es ARIMA/SARIMA (42), seguida de SVR/SVM (23);
+- solo 13 incluyen una referencia ingenua o de persistencia;
+- 24 aplican la prueba de Diebold-Mariano;
+- la mayoría usa datos diarios (49).
