@@ -1,0 +1,74 @@
+{
+  "periodo": {
+    "desde": 2018,
+    "hasta": 2026
+  },
+  "identificados": {
+    "scopus": 2196,
+    "arxiv": 29,
+    "wos": 672,
+    "ieee": 730,
+    "total": 3627
+  },
+  "duplicados": {
+    "dentro_de_lina": 32,
+    "dentro_de_camilo": 6,
+    "entre_lina_y_camilo": 928
+  },
+  "unicos": 2661,
+  "fuera_de_periodo": 195,
+  "evaluados_en_periodo": 2466,
+  "excluidos_por_criterio": {
+    "E1": 179,
+    "E2": 101,
+    "E3": 1556,
+    "E4": 88,
+    "E5": 51
+  },
+  "incluidos": 491,
+  "incluidos_por_tipo": {
+    "otro": 282,
+    "congreso": 202,
+    "preprint": 7
+  },
+  "como_se_decidio_los_incluidos": {
+    "acuerdo": 278,
+    "solo_camilo": 135,
+    "solo_lina": 57,
+    "resolucion_desacuerdo": 21
+  },
+  "por_tamizaje_en_periodo": {
+    "lina": {
+      "evaluados": 1296,
+      "incluir": 351,
+      "excluir": 945,
+      "fuera_de_periodo": 74
+    },
+    "camilo": {
+      "evaluados": 2049,
+      "pasan": 431,
+      "excluir": 1618,
+      "fuera_de_periodo": 170
+    }
+  },
+  "acuerdo_en_periodo": {
+    "n": 879,
+    "ambos_incluyen": 278,
+    "solo_lina_incluye": 16,
+    "solo_camilo_incluye": 18,
+    "ambos_excluyen": 567,
+    "acuerdo_observado": 0.9613,
+    "kappa": 0.9133,
+    "kappa_ic95": [
+      0.8847,
+      0.9418
+    ]
+  },
+  "desacuerdos": {
+    "total": 39,
+    "fuera_de_periodo": 5,
+    "resueltos": 34,
+    "incluir": 21,
+    "excluir": 13
+  }
+}

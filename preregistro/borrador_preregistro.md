@@ -29,7 +29,7 @@
 
 - **Primaria:** MAE. **Secundarias:** RMSE, MASE y AUC de interrupción.
 - **Referencias ingenuas:** persistencia e ingenuo estacional, más la mediana del entrenamiento como contexto (`resultados/referencias_validacion.csv`).
-- **Margen δ:** propuesta de Lina del 2026-11-07, PENDIENTE de acordar con Camilo: δ = 0,0032, el 1 % del MAE de la mejor referencia ingenua en validación, que es la mediana del entrenamiento (0,3188). `DECISIONES.md` todavía lo ancla al MAE de persistencia (0,3487), y cambiarlo exige ese acuerdo.
+- **Margen δ:** δ = 0,0032, el 1 % del MAE de la mejor referencia ingenua en validación, que es la mediana del entrenamiento (0,3188). Acordado por Lina y Camilo el 2026-11-08 y registrado en `DECISIONES.md`.
 
 ## 5. Modelos base
 
@@ -62,3 +62,6 @@ Según `estadistica/README.md`: comparaciones pareadas por semilla con correcci�
 - PENDIENTE de revisar: el EDA también calculó el desplazamiento del objetivo con 2025 (`psi_y_reg`).
 - La ventana de 52 semanas se eligió midiendo en las últimas 52 semanas del entrenamiento, el mismo bloque k4 de validación.
 - La definición de persistencia se fijó después de comparar variantes en validación; todas están en `resultados/referencias_validacion.csv`.
+- El tamizaje de título y resumen de Web of Science e IEEE Xplore se hizo con reglas automáticas escritas con asistencia de IA, adoptadas en bloque sin lectura individual, y los casos dudosos los falló esa misma herramienta, que también propuso cómo resolver los 34 desacuerdos con Camilo dentro del período; el detalle está en `literatura/protocolo_tamizaje_lina.md`.
+- El filtro 2018-2026 se acordó después de los dos tamizajes y de ver que no cambiaba las tres familias más nombradas en los resúmenes de los estudios de Camilo.
+- El margen δ se ancló primero a la persistencia y se cambió a la mediana del entrenamiento después de ver los MAE de las referencias en validación, antes de correr cualquiera de los tres modelos.

@@ -1,0 +1,120 @@
+# Protocolo de tamizaje (búsquedas W1 e I1)
+
+Aplica a `registros/wos_2026-11-07_W1.txt` y `registros/ieee_2026-11-07_I1.csv`. Las decisiones quedan en `tamizaje_lina.csv` y las cifras para el diagrama PRISMA en `tamizaje_lina_conteos.json`.
+
+## Declaración sobre cómo se tomaron las decisiones
+
+**Nadie leyó cada registro.** El tamizaje de título y resumen de estas dos búsquedas se hizo con reglas automáticas:
+
+1. Claude escribió las reglas de `sugerir_tamizaje.py`, que buscan palabras en el título y el resumen y usan el tipo de documento y el idioma que da cada base.
+2. Lina decidió el 2026-11-08 adoptar en bloque el resultado de esas reglas como decisión de tamizaje, sin leer ni revisar los registros uno por uno.
+3. Cada decisión lleva en `nota` el motivo que dio la regla. Las columnas `sugerencia_claude`, `criterio_sugerido` y `motivo_sugerencia` conservan la salida original.
+4. Los 194 registros que las reglas dejaron como dudosos los falló Claude el 2026-11-08, por encargo de Lina. Leyó el título y extractos del resumen (el inicio y las frases sobre pronóstico o modelos, hasta 620 caracteres), y el final del resumen en 16 casos. Cada fallo y su razón están en `fallos_dudosos_lina.csv`.
+
+Texto propuesto para el informe:
+
+> El tamizaje de título y resumen de los registros de Web of Science e IEEE Xplore se realizó con reglas automáticas basadas en palabras clave, escritas con asistencia de una herramienta de inteligencia artificial (Claude) y aplicadas sobre los criterios I1 a I4 y E1 a E6. Lina Buelvas adoptó en bloque sus resultados, sin lectura individual de los registros. Los 194 casos dudosos los resolvió la misma herramienta a partir del título y de extractos del resumen, por encargo de la autora. Una revisión por muestreo de títulos estimó que cerca del 5 % de las exclusiones por variable no agroalimentaria podría ser incorrecta (2 de 40; intervalo de Wilson al 95 %: 1 % a 17 %). En los 879 estudios de 2018 a 2026 presentes también en las búsquedas de Scopus y arXiv, el acuerdo con el tamizaje de Camilo Molina fue de 96,1 % (κ de Cohen = 0,91; IC 95 % aproximado: 0,88 a 0,94). Los 34 desacuerdos los resolvió la misma herramienta a partir del resumen completo y de las reglas de fallo de Camilo Molina.
+
+## Criterios
+
+Son los de `protocolo_tamizaje_camilo.md`, con sus códigos y su orden: inclusión I1 a I4 y exclusión E1 a E6. Para escribir las reglas, Claude leyó solo las secciones de pregunta y criterios de ese protocolo. No abrió sus resultados, sus fallos sobre casos dudosos ni `tamizaje_camilo.csv`, de modo que las reglas no dependen de las decisiones de Camilo.
+
+Las reglas no verifican todo lo que piden los criterios:
+
+- **I4:** solo se comprueba el idioma y el tipo de documento que da la base.
+- **E6:** los duplicados se quitaron antes, por DOI y por título normalizado.
+- **Comparación contra otro modelo:** igual que en el protocolo de Camilo, se verifica en el texto completo.
+- **Red neuronal:** un resumen que dice «machine learning» sin nombrar una red queda como `dudoso`.
+
+## Resultado
+
+| Etapa | Incluir | Dudoso | Excluir |
+| --- | --- | --- | --- |
+| Reglas | 273 | 194 | 903 |
+| Fallo de los dudosos | +105 | -194 | +89 |
+| **Final** | **378** | **0** | **992** |
+| Final, solo 2018-2026 | 351 | 0 | 945 |
+
+Exclusiones finales por criterio: E1, 75; E2, 8; E3, 729; E4, 135; E5, 45.
+
+Para los dudosos se usó esta regla: si pronosticar una variable de mercado de alimentos es el objetivo y no se puede descartar una red, el registro pasa a texto completo; si el resumen nombra sus modelos y ninguno es una red, sale por E5. De los incluidos, 18 llevan en `nota` que falta verificar en el texto completo.
+
+## Revisión por muestreo
+
+Claude leyó solo los títulos de muestras al azar. No se revisaron resúmenes, así que el juicio también es aproximado.
+
+| Ronda | Reglas | Grupo | Muestra | Posibles errores |
+| --- | --- | --- | --- | --- |
+| 1 | Primera versión; sirvió para ajustarlas | Seis grupos | 212 | Se usó para corregir las reglas |
+| 2 | Tras la primera corrección | Incluir | 45 | 1 (L0326) |
+| 2 | | Excluir E3 | 45 | Hasta 3 (L0733, L0619, L0278) |
+| 2 | | Excluir E4 | 15 | 0 |
+| 2 | | Excluir E5 | 12 | Al menos 1 (L0851) |
+| 3 | Versión final | Excluir E3 | 40 | 2 (L0746, L0109) |
+
+Después de la ronda 2 se agregaron «inflation» a las variables de mercado y más nombres de redes; L0733 y L0851 pasaron a incluir y L0619 a dudoso. Solo E3 se volvió a medir con la versión final. El grupo `dudoso` no se evaluó, porque es justo el que falta leer.
+
+Con 2 errores en 40, la tasa de exclusión errónea en E3 sería cercana al 5 %, con intervalo de Wilson al 95 % de 1 % a 17 %. Sobre 681 registros eso significa entre unos 9 y 112. Es una estimación por títulos con una muestra pequeña.
+
+L0326, L0746 y L0109 llevan la marca `SEÑALADO` en `nota`. Se dejó la decisión de la regla, para no mezclar criterios a mano.
+
+## Comparación con el tamizaje de Camilo
+
+Se hizo el 2026-11-08, después de cerrar estas decisiones. El SHA-256 del archivo antes de comparar está en `tamizaje_lina_conteos.json`. Las cifras salen de `comparacion_tamizaje.json` y el detalle por estudio de `comparacion_tamizaje.csv`, generados con `comparar_tamizajes.py`.
+
+| Medida | Valor |
+| --- | --- |
+| Estudios en común | 928, de 1.370 de Lina y 2.219 de Camilo |
+| Ambos incluyen | 297 |
+| Ambos excluyen | 592 |
+| Solo Lina incluye | 20 |
+| Solo Camilo incluye | 19 |
+| Acuerdo observado | 95,8 % |
+| κ de Cohen | 0,91 (IC 95 % aproximado: 0,88 a 0,94) |
+
+Un registro `dudoso` de Camilo cuenta como incluido, porque su protocolo lo pasa a texto completo.
+
+Cómo leer este resultado:
+
+- **No es el acuerdo entre dos personas.** Del lado de Lina decidieron reglas y Claude. Las reglas se escribieron con los criterios de Camilo, así que ambos tamizajes comparten su base y el κ puede sobrestimar el acuerdo entre revisores independientes.
+- **Sirve para estimar el error de las reglas.** De los 564 registros comunes que las reglas excluyeron y Camilo también evaluó, Camilo incluyó 18 (3,2 %), un valor compatible con la estimación por muestreo. Algunos son errores claros de las reglas; por ejemplo, L0764 pronostica el precio del cardamomo y salió por contener «weather» en el título.
+- **Parte de los desacuerdos viene de reglas distintas.** Camilo excluye el algodón, la resina y la demanda de restaurantes, y solo admite plataformas si el resumen dice que usan una red. Estas decisiones se tomaron sin conocer esas reglas.
+
+## Acuerdos con Camilo
+
+El 2026-11-08 Camilo respondió que sí a los tres puntos que Lina le planteó por correo: el filtro de años, δ = 0,0032 y los estudios de congresos. Lina lo informó en el chat; la respuesta no está en el hilo de correo. Los acuerdos están en `DECISIONES.md`.
+
+- **Filtro 2018-2026.** Se aplicó después de los dos tamizajes, en las cuatro bases. Deja 351 de los 378 incluidos de Lina y 431 de los 480 de Camilo. En los estudios de Camilo no cambia las tres familias más nombradas en los resúmenes: LSTM, MLP/ANN y CNN. Se aplicó al pie de la letra, así que quedan fuera 14 registros con año 2027, de los cuales Camilo había incluido 3. En 13 estudios comunes las bases dan años distintos, pero ninguno cambia de lado del filtro.
+- **Congresos.** Se admiten, y eso no cambió ninguna decisión. Los registros de congreso de IEEE Xplore que salieron por E1 son revisiones o retractaciones, salvo L1289, que salió por contener «Survey» en el título y que por su tema (avance de cultivos) saldría por E3. El E1 de Camilo excluye las actas completas, no las ponencias.
+
+## Resolución de los desacuerdos
+
+De los 39 desacuerdos, 5 quedaron fuera por el filtro. Los otros 34 los resolvió Claude el 2026-11-08, después de leer el resumen completo, con los criterios I1 a I4 y E1 a E5 y las reglas de fallo de `protocolo_tamizaje_camilo.md`. Cada fallo y su razón están en `resolucion_desacuerdos.csv`, y no se modificó `tamizaje_lina.csv`.
+
+- **Base del fallo.** 20 con los criterios y 14 con las reglas de Camilo: productos no alimentarios 2, servicios de comida 4, producción 5 y plataformas 3. El correo a Camilo proponía usar las reglas de algodón, restaurantes y plataformas; la de producción se añadió aquí, y Camilo no ha revisado estos fallos.
+- **Resultado.** 21 pasan a incluir y 13 a excluir. Prevaleció la decisión de Camilo en 29 y la del lado de Lina en 5.
+- **Errores del lado de Lina.** De los 541 estudios comunes dentro del período que las reglas excluyeron, 17 debían incluirse (3,1 %; intervalo de Wilson al 95 %: 2,0 % a 5,0 %). De esos 17, 12 salieron por una palabra del título, como «healthcare», «auction», «power», «weather» o «yield». En L0948 el fallo de Claude dijo que no había redes y el resumen nombra LSTM: el extracto leído no lo mostraba. Sale igual, por la regla de servicios de comida.
+- **Errores del lado de Camilo.** L0188 y L0295 salieron por el título sin leer el resumen, y uno pronostica producción nacional y el otro futuros agrícolas.
+- **Metadatos en conflicto.** L0012 tiene idioma coreano en Scopus e inglés en WoS, y se decide en el texto completo. L0286 es carta en Scopus y artículo en WoS; se incluye porque el resumen describe un estudio empírico.
+
+## Conjunto final de las cuatro bases
+
+Las cifras salen de `tamizaje_conjunto_conteos.json` y el detalle por estudio de `tamizaje_conjunto.csv`, generados con `consolidar_tamizaje.py`.
+
+| Etapa | Registros |
+| --- | --- |
+| Identificados: Scopus 2.196, arXiv 29, WoS 672, IEEE Xplore 730 | 3.627 |
+| Duplicados: 32 dentro de WoS e IEEE Xplore, 6 dentro de Scopus y arXiv, 928 entre ambos pares | -966 |
+| Únicos | 2.661 |
+| Fuera de 2018-2026 | -195 |
+| Evaluados dentro del período | 2.466 |
+| Excluidos: E1 179, E2 101, E3 1.556, E4 88, E5 51 | -1.975 |
+| **Incluidos** | **491** |
+
+De los 491, 278 los incluyeron ambos tamizajes, 135 solo aparecen en Scopus o arXiv, 57 solo en WoS o IEEE Xplore y 21 salen de resolver desacuerdos. Por tipo: 282 de revistas y otros, 202 de congresos y 7 preprints de arXiv. Si ambos excluyen con criterios distintos, se conserva el de Camilo, porque viene de lectura humana.
+
+## Lo que falta
+
+1. **Confirmar los 34 fallos.** Lina y Camilo deben revisar `resolucion_desacuerdos.csv`, y el informe debe decir quién los confirmó.
+2. **Exclusiones que nadie leyó.** 321 registros solo están en WoS o IEEE Xplore y los excluyeron las reglas. Con la tasa medida, se habrían perdido entre 6 y 16 estudios.
+3. **Texto completo.** 61 incluidos no están en la extracción de Camilo: los 57 que solo aparecen en WoS o IEEE Xplore y 4 de los desacuerdos (L0012, L0188, L0286 y L0295). El conteo de modelos de Camilo debe rehacerse sobre los 491, porque incluye estudios que ya salieron: los 49 fuera del período y L0948.

@@ -1,0 +1,929 @@
+id_lina,id_camilo,emparejado_por,titulo,anio,en_periodo,decision_lina,criterio_lina,decision_camilo,criterio_camilo,pasa_lina,pasa_camilo,origen_lina,coinciden
+L0002,S1-1505,doi,Deep Data Analysis-Based Agricultural Products Management for Smart Public Healthcare,2022,si,excluir,E3,incluir,,False,True,regla,False
+L0012,S1-1586,doi,A Prediction Model for Hallabong Tangor Product Prices using LSTM (Long Short-term Memory) Network,2022,si,incluir,,excluir,E2,True,False,regla,False
+L0015,S1-1427,doi,Auction-based deep learning-driven smart agricultural supply chain mechanism,2023,si,excluir,E4,incluir,,False,True,regla,False
+L0016,S1-1008,doi,Time series to imaging-based deep learning model for detecting abnormal fluctuation in agriculture product price,2023,si,incluir,,excluir,E4,True,False,regla,False
+L0025,S1-0421,doi,Predicting sparse OD flows of perishable agricultural products in logistics and transportation networks: a socioeconomic-enhanced spatiotemporal graph model,2027,no,excluir,E3,incluir,,False,True,regla,False
+L0035,S1-2156,doi,A knowledge-based intelligent electronic commerce system for selling agricultural products,2007,no,incluir,,excluir,E4,True,False,fallo_claude,False
+L0065,S1-0112,doi,Two forecasting model selection methods based on time series image feature augmentation,2025,si,excluir,E4,incluir,,False,True,regla,False
+L0076,S1-0267,doi,Forecasting fluctuations in agricultural markets: The power of secondary decomposition and neural networks,2026,si,excluir,E3,incluir,,False,True,regla,False
+L0085,S1-1299,doi,New intelligent particle swarm optimization algorithm with extreme learning machine for forecasting Pattavia pineapple productivity: case study of Loei and Nong Khai provinces in Thailand,2024,si,excluir,E3,incluir,,False,True,regla,False
+L0109,S1-0323,doi,Climate-Sensitive Modeling of Rice Stock in Odisha Using Hybrid Machine Learning and Explainable AI,2026,si,excluir,E3,incluir,,False,True,regla,False
+L0188,S1-1890,doi,Deep Learning-Based Growth Prediction System: A Use Case of China Agriculture,2021,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L0189,S1-1316,doi,"Advanced agronomics model with species classification, minimum support price prediction, and profit suggestion using enhanced deep learning strategy",2023,si,incluir,,excluir,E4,True,False,regla,False
+L0219,S1-1869,doi,A Novel Approach in Prediction of Crop Production Using Recurrent Cuckoo Search Optimization Neural Networks,2021,si,incluir,,excluir,E3,True,False,regla,False
+L0245,S1-0990,doi,Toward a smart forecasting model in supply chain management: A case study of coffee in Vietnam,2025,si,excluir,E3,incluir,,False,True,regla,False
+L0286,S1-1086,doi,Agricultural price forecasting using NARX model for soybean oil,2023,si,incluir,,excluir,E1,True,False,regla,False
+L0295,S1-1527,doi,Multivariate Financial Time-Series Prediction With Certified Robustness,2020,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L0299,S1-0223,doi,Optimization model of agricultural economic structure based on LSTM,2026,si,excluir,E4,incluir,,False,True,regla,False
+L0301,S1-1876,doi,International agricultural trade forecasting using machine learning,2021,si,excluir,E3,incluir,,False,True,regla,False
+L0306,S1-0523,doi,Exogenous variable driven cotton prices prediction: comparison of statistical model with sequence based deep learning models,2025,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L0319,S1-0179,doi,ICompELM: a novel independent component analysis-based extreme learning machine model for time series forecasting,2026,si,excluir,E3,incluir,,False,True,regla,False
+L0326,S1-0069,doi,Enhancing agricultural commodity road freight price forecasting using machine learning techniques,2026,si,incluir,,excluir,E3,True,False,regla,False
+L0361,S1-0311,doi,Decoding agricultural supply chain trends with a news-driven temporal modelling framework,2026,si,excluir,E3,incluir,,False,True,regla,False
+L0364,S1-0967,doi,A framework for modeling and testing forecasting in agricultural production systems,2025,si,incluir,,excluir,E3,True,False,regla,False
+L0381,S1-2162,doi,Estimating surplus food supply for food rescue and delivery operations,2017,no,incluir,,excluir,E3,True,False,fallo_claude,False
+L0386,S1-0251,doi,Vine copula-based optimal multivariate deep learning model with genetic algorithm optimization for time series forecasting,2026,si,excluir,E4,incluir,,False,True,regla,False
+L0499,S1-2080,doi,A hybrid seasonal autoregressive integrated moving average and quantile regression for daily food sales forecasting,2015,no,incluir,,excluir,E5,True,False,regla,False
+L0566,S1-0711,doi,Forecasting global monthly cotton prices: the superiority of NNAR models over traditional models,2025,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L0612,S1-1304,doi,Globalizing Food Items Based on Ingredient Consumption,2024,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L0668,S1-0135,doi,Blockchain-Assisted IoT Framework for Reliable Monitoring and Predictive Analytics in Perishable Food Supply Chains,2026,si,excluir,E4,incluir,,False,True,regla,False
+L0717,S1-2016,doi,Forecasting model based on an improved Elman neural network and its application in the agricultural production,2013,no,incluir,,excluir,E3,True,False,regla,False
+L0764,S1-0843,doi,Weather-Aware LSTM Networks for Cardamom Price Forecasting,2025,si,excluir,E3,incluir,,False,True,regla,False
+L0796,S1-0020,doi,Joint Prediction of Cucumber Price and Yield Based on LSTM Weight Sharing,2026,si,excluir,E3,incluir,,False,True,regla,False
+L0853,S1-0144,doi,Agri-XAI: Ante-hoc Explainable Graph Learning for Spatial Crop and Market Intelligence,2026,si,incluir,,excluir,E5,True,False,fallo_claude,False
+L0869,S1-0858,doi,AI for Forecasting Food Production in Agricultural Markets,2025,si,incluir,,excluir,E3,True,False,regla,False
+L0880,S1-1185,doi,Optimizing Fresh Food Supply Chains Through Correlation Insights and LSTM Forecasting,2024,si,excluir,E4,incluir,,False,True,regla,False
+L0948,S1-0184,doi,Predicting Food Market Trends With Regression Models,2026,si,excluir,E5,incluir,,False,True,fallo_claude,False
+L0959,S1-0969,doi,Enhancing Agricultural Decision-Making: A Predictive Model for Crop Suitability and Pricing,2025,si,incluir,,excluir,E5,True,False,regla,False
+L1101,S1-0985,doi,Predictive Analytics in Food Supply Chain and Waste Management,2025,si,incluir,,excluir,E3,True,False,fallo_claude,False
+L1164,S1-0867,doi,Research on Wholegrain Yield Prediction in China Based on Machine Learning,2025,si,excluir,E3,incluir,,False,True,regla,False
+L0001,S1-1961,doi,Prediction of national agricultural products wholesale price index in China using deep learning,2022,si,incluir,,incluir,,True,True,regla,True
+L0003,S1-1557,doi,Deep learning in the information service system of agricultural Internet of Things for innovation enterprise,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0005,S1-1436,doi,Application of Deep Learning to Production Forecasting in Intelligent Agricultural Product Supply Chain,2023,si,incluir,,incluir,,True,True,regla,True
+L0006,S1-1136,titulo,How Deep Learning Affect Price Forecasting of Agricultural Supply Chain?,2023,si,incluir,,incluir,,True,True,regla,True
+L0007,S1-0767,doi,A Forecasting Approach for Wholesale Market Agricultural Product Prices Based on Combined Residual Correction,2025,si,incluir,,incluir,,True,True,regla,True
+L0008,S1-1947,doi,Forecasting Horticultural Products Price Using ARIMA Model and Neural Network Based on a Large-Scale Data Set Collected by Web Crawler,2019,si,incluir,,incluir,,True,True,regla,True
+L0009,S1-2141,doi,Multivariate analysis and neural networks application to price forecasting in the Brazilian agricultural market,2017,no,incluir,,incluir,,True,True,regla,True
+L0010,S1-1438,doi,Agricultural products price prediction based on improved RBF neural network model,2023,si,incluir,,incluir,,True,True,regla,True
+L0011,S1-0141,doi,Deep Neural Network Fusion Model for Accurate Logistics Demand Prediction of Agricultural Products,2026,si,incluir,,incluir,,True,True,regla,True
+L0014,S1-1791,doi,Using deep belief network to construct the agricultural information system based on Internet of Things,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0017,S1-0402,doi,"Applications of Machine Learning Models in Agricultural Product Drying: A Comprehensive Review of Advances, Challenges, and Prospects",2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0018,S1-0893,doi,Integrated GCN-BiGRU-TPE Agricultural Product Futures Prices Prediction Based on Multi-graph Construction,2025,si,incluir,,incluir,,True,True,regla,True
+L0020,S1-0229,doi,Demand Prediction and Supply Chain Inventory Control of Specialty Agricultural Products Based on SVR-BP,2026,si,incluir,,incluir,,True,True,regla,True
+L0021,S1-0387,doi,An Agricultural Product Price Prediction Model Based on Quadratic Clustering Decomposition and TOC-Optimized Deep Learning,2026,si,incluir,,incluir,,True,True,regla,True
+L0023,S1-1945,doi,Price Forecasting on a Large Scale Data Set using Time Series and Neural Network Models,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0024,S1-1823,doi,Comparative Analysis of ARIMA and Artificial Neural Network Techniques for Forecasting Non-Stationary Agricultural Output Time Series,2022,si,incluir,,incluir,,True,True,regla,True
+L0027,S1-0879,doi,Price Prediction for Fresh Agricultural Products Based on a Boosting Ensemble Algorithm,2025,si,incluir,,incluir,,True,True,regla,True
+L0028,S1-1879,doi,Time series forecasting of agricultural product prices based on recurrent neural networks and its evaluation method,2020,si,incluir,,incluir,,True,True,regla,True
+L0030,S1-1975,doi,Optimized neural network combined model based on the induced ordered weighted averaging operator for vegetable price forecasting,2021,si,incluir,,incluir,,True,True,regla,True
+L0031,S1-0161,doi,Research on Price Fluctuations in International Trade Process of Agricultural Products with a Machine Learning Model,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0032,S1-1797,titulo,Forecasting the Change in Organic Agricultural Output in the Northern Midland and Moutainous Provinces of Vietnam Based on Artificial Neural Network Model,2021,si,incluir,,incluir,,True,True,regla,True
+L0034,S1-1739,doi,Prediction of Food Production Using Machine Learning Algorithms of Multilayer Perceptron and ANFIS,2021,si,incluir,,incluir,,True,True,regla,True
+L0036,S1-1286,doi,Machine Learning Models of Exergoenvironmental Damages and Emissions Social Cost for Mushroom Production,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0037,S1-0429,doi,A Hybrid Secondary-Decomposition and Intelligent- Optimization Framework for Agricultural Product Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0038,S1-2165,doi,A combined neural network model for commodity price forecasting with SSA,2018,si,incluir,,incluir,,True,True,fallo_claude,True
+L0039,S1-1295,doi,Environmental Prediction in Cold Chain Transportation of Agricultural Products Based on K-Means++ and LSTM Neural Network,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0040,S1-1792,doi,Artificial Neural Networks in Agriculture,2021,si,excluir,E1,excluir,E1,False,False,regla,True
+L0041,S1-0589,doi,Development of an agricultural product price forecasting model via gradient boosting regression trees with a time series sampling approach,2025,si,excluir,E5,excluir,E5,False,False,regla,True
+L0042,S1-1359,doi,BMAE-Net: A Data-Driven Weather Prediction Network for Smart Agriculture,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0043,S1-1242,doi,Increasing the Accuracy of Soil Nutrient Prediction by Improving Genetic Algorithm Backpropagation Neural Networks,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0044,S1-1118,doi,Prediction of crop yield using climate variables in the south-western province of India: a functional artificial neural network modeling (FLANN) approach,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0045,S1-0788,doi,Evaluation of agricultural tourism competitiveness based on improved genetic neural network,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0046,S1-0912,doi,Enhancing crop yield prediction for agriculture productivity using federated learning integrating with graph and recurrent neural networks model,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0047,S1-1648,doi,Machine learning for demand forecasting in the physical internet: a case study of agricultural products in Thailand,2021,si,incluir,,incluir,,True,True,regla,True
+L0048,S1-0473,doi,Designing cost-effective and environmentally responsible saffron supply chains: A two-stage data-driven approach for public and service sector decision-making,2026,si,excluir,E4,excluir,E4,False,False,fallo_claude,True
+L0049,S1-1409,doi,A Novel Bézier LSTM Model: A Case Study in Corn Analysis,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0050,S1-2082,doi,Performance Analysis of Four Decomposition-Ensemble Models for One-Day-Ahead Agricultural Commodity Futures Price Forecasting,2017,no,incluir,,incluir,,True,True,regla,True
+L0051,S1-1425,doi,Multi-task framework of precipitation nowcasting,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0052,S1-2140,doi,"Annual precipitation forecast for west, southwest, and south provinces of Iran using artificial neural networks",2012,no,excluir,E3,excluir,E3,False,False,regla,True
+L0053,S1-2004,doi,Accuracy Analysis Mechanism for Agriculture Data Using the Ensemble Neural Network Method,2016,no,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0055,S1-1575,doi,China's Missing Pigs: Correcting China's Hog Inventory Data Using a Machine Learning ApproachJEL codes,2021,si,excluir,E5,excluir,E4,False,False,fallo_claude,True
+L0056,S1-2167,doi,"System learning approach to assess sustainability and forecast trends in regional dynamics: The San Luis Basin study, Colorado, USA",2016,no,excluir,E3,excluir,E3,False,False,regla,True
+L0058,S1-2030,doi,A neural network model based on the multi-stage optimization approach for short-term food price forecasting in China,2007,no,incluir,,incluir,,True,True,regla,True
+L0059,S1-2036,doi,"Forecast of daily mean, maximum and minimum temperature time series by three artificial neural network methods",2008,no,excluir,E3,excluir,E3,False,False,regla,True
+L0060,S1-0034,doi,Hybrid Machine Learning-Geostatistical Framework for Sustainable Spatiotemporal Temperature Forecasting,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0061,S1-1214,doi,Time-series prediction of onion quality changes in cold storage based on long short-term memory networks,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0062,S1-0581,doi,Research on sales forecasting and consumption recommendation system of e-commerce agricultural products based on LSTM model,2025,si,incluir,,incluir,,True,True,regla,True
+L0063,S1-1794,doi,Agricultural Price Prediction Based on Combined Forecasting Model under Spatial-Temporal Influencing Factors,2022,si,incluir,,incluir,,True,True,regla,True
+L0064,S1-1022,doi,The analysis of agricultural Internet of things product marketing by deep learning,2023,si,excluir,E3,excluir,E4,False,False,regla,True
+L0066,S1-1858,doi,Improving time series forecasting using information fusion in local agricultural markets,2021,si,incluir,,incluir,,True,True,fallo_claude,True
+L0067,S1-0890,doi,Hybrid modeling approaches for accurate greenhouse climate prediction: Combining mechanistic models and LSTM neural networks,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0068,S1-0013,doi,Hybrid neural network with image caption generator for spatio-temporal income inequality and poverty estimation: A case study in Ecuador,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0069,S1-1871,doi,Methods for Mid-Term Forecasting of Crop Export and Production,2021,si,incluir,,incluir,,True,True,regla,True
+L0070,S1-1158,doi,Capsular attention Conv-LSTM network (CACN): A deep learning structure for crop yield estimation based on multispectral imagery,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0071,S1-1558,doi,Weather radar echo prediction method based on convolution neural network and Long Short-Term memory networks for sustainable e-agriculture,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0073,S1-1351,doi,Cloud-based configurable data stream processing architecture in rural economic development,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0074,S1-0996,doi,Estimation of Global Solar Radiation in Unmonitored Areas of Brazil Using ERA5 Reanalysis and Artificial Neural Networks,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0075,S1-0846,doi,Integration of MRMR algorithm with advanced neural networks for modeling long-term crop water demand in agricultural basins,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0077,S1-1514,doi,Comparing deep neural network and econometric approaches to predicting the impact of climate change on agricultural yield,2020,si,excluir,E3,excluir,E1,False,False,regla,True
+L0078,S1-1046,doi,Optimal cropping pattern based on short-term streamflow forecasts to improve agricultural economic benefits and crop productivity under uncertainty conditions,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0079,S1-1930,doi,Modelling Crop Yield in Agricultural Regions Using Computer Vision Technology,2022,si,excluir,E3,excluir,E2,False,False,regla,True
+L0081,S1-0551,doi,HYBRID AI MODEL FOR PREDICTING AIR QUALITY AND RICE CROP YIELD USING SATELLITE DATA AND ENVIRONMENTAL VARIABLES,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0082,S1-0691,doi,Sensitivity analysis of variables affecting spray drift from pesticides for their environmental risk assessments on agricultural lands,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0083,S1-1660,doi,Forecasting Agricultural Commodity Prices Using Model Selection Framework With Time Series Features and Forecast Horizons,2020,si,incluir,,incluir,,True,True,regla,True
+L0084,S1-0425,doi,A dynamic approach for corn yield prediction to ensure agricultural resilience in the U.S. Midwest,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0086,S1-1768,doi,"Forecasting Rice Status for a Food Crisis Early Warning System Based on Satellite Imagery and Cellular Automata in Malang, Indonesia",2022,si,excluir,E3,excluir,E4,False,False,fallo_claude,True
+L0087,S1-0791,doi,Intelligent soil fertility forecasting using enhanced STGNN and hybrid swarm-based optimization,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0088,S1-1218,doi,Bee-inspired insights: Unleashing the potential of artificial bee colony optimized hybrid neural networks for enhanced groundwater level time series prediction,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0089,S1-0875,doi,Sales Forecasting and Consumption Recommendation System of E-commerce Agricultural Products Based on LSTM Model,2025,si,incluir,,incluir,,True,True,regla,True
+L0090,S1-1472,doi,Wholesale Food Price Index Forecasts with the Neural Network,2023,si,incluir,,incluir,,True,True,regla,True
+L0091,S1-2163,doi,The Optimal Confidence Intervals for Agricultural Products' Price Forecasts Based on Hierarchical Historical Errors,2016,no,incluir,,incluir,,True,True,regla,True
+L0092,S1-0320,doi,"Deep learning for precision agriculture: a systematic review of methods, challenges, and future directions",2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0093,S1-0598,doi,Impact of Advanced Agriculture Technologies and Energy Consumption on Crop Yields in Modern Agriculture Using Deep Learning Techniques,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0094,S1-1199,doi,Elevating Crop Classification Performance Through CNN-GRU Feature Fusion,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0095,S1-1786,doi,"Fusing multi-source data to map spatio-temporal dynamics of winter rape on the Jianghan Plain and Dongting Lake Plain, China",2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0097,S1-1603,doi,Improving Wheat Yield Prediction Accuracy Using LSTM-RF Framework Based on UAV Thermal Infrared and Multispectral Imagery,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0099,S1-1476,titulo,Enhancing Agricultural Yield Forecasting with Deep Convolutional Generative Adversarial Networks and Satellite Data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0101,S1-1722,doi,Bayesian Aggregation Improves Traditional Single-Image Crop Classification Approaches,2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L0102,S1-1290,doi,Mapping Integrated Crop-Livestock Systems Using Fused Sentinel-2 and PlanetScope Time Series and Deep Learning,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0103,S1-0587,doi,An empirical analysis of agricultural and rural carbon emissions under the background of rural revitalization strategy-based on machine learning algorithm,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0104,S1-1479,doi,Performance Evaluation of Regression-Based Machine Learning Models for Modeling Reference Evapotranspiration with Temperature Data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0105,S1-1781,doi,"Artificial-Intelligence-Based Time-Series Intervention Models to Assess the Impact of the COVID-19 Pandemic on Tomato Supply and Prices in Hyderabad, India",2021,si,incluir,,incluir,,True,True,regla,True
+L0106,S1-1840,doi,Cassava Leaf Disease Identification and Detection Using Deep Learning Approach,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0107,S1-2073,doi,"Drought forecasting by ANN, ANFIS, and SVM and comparison of the models",2017,no,excluir,E3,excluir,E3,False,False,regla,True
+L0108,S1-1612,doi,Research on precipitation prediction based on CEEMDAN-LSTM coupled model,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0110,S1-1145,doi,Water demand in watershed forecasting using a hybrid model based on autoregressive moving average and deep neural networks,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0111,S1-2067,titulo,Effect of Magnitude Differences in the Original Data on Price Forecasting,2014,no,incluir,,incluir,,True,True,fallo_claude,True
+L0112,S1-1510,titulo,Forecasting Wheat Production in Iran Using Time Series Technique and Artificial Neural Network,2022,si,incluir,,incluir,,True,True,regla,True
+L0113,S1-0564,doi,Change point-driven interrupted time series and machine learning models for forecasting indian food grain production,2025,si,incluir,,incluir,,True,True,regla,True
+L0114,S1-1072,doi,A novel metaheuristic optimization and soft computing techniques for improved hydrological drought forecasting,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0115,S1-1355,doi,Multispectral Crop Yield Prediction Using 3D-Convolutional Neural Networks and Attention Convolutional LSTM Approaches,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0116,S1-0896,doi,Predicting the impacts of key development indices on the ecological footprint in Afghanistan using deep learning,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0117,S1-0900,doi,A self-attention multisource precipitation fusion model for improving long-sequence precipitation estimation accuracy,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0118,S1-2190,doi,Soft computing approaches for forecasting reference evapotranspiration,2015,no,excluir,E3,excluir,E3,False,False,regla,True
+L0119,S1-0346,doi,An Integrated Forecast-Simulation System for Intelligent Preseason Farming Decision Support,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0121,S1-2183,titulo,PRECISION CORN FERTILIZER MODEL BASED ON COMBINATION FORECASTING METHOD,2010,no,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0122,S1-1043,titulo,TIME SERIES FORECASTING OF PRICE OF THE AGRICULTURAL PRODUCTS USING DATA SCIENCE,2024,si,incluir,,incluir,,True,True,regla,True
+L0123,S1-1922,doi,Prediction of Harvest Time of Apple Trees: An RNN-Based Approach,2022,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0124,S1-0150,doi,Enhancing Agricultural Sustainability Through Efficient Yield Monitoring: A Lightweight Spatio-Temporal Fusion Model with Dual Symmetric Branches,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0125,S1-2013,doi,"Prediction of drought-induced reduction of agricultural productivity in Chile from MODIS, rainfall estimates, and climate oscillation indices",2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L0126,S1-1800,doi,Corn yield prediction and uncertainty analysis based on remotely sensed variables using a Bayesian neural network approach,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0127,S1-0255,doi,Unlocking agricultural price trends with a BiGRU attention sequential model,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0128,S1-0562,doi,AgriTransformer: A Transformer-Based Model with Attention Mechanisms for Enhanced Multimodal Crop Yield Prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0129,S1-0812,doi,Examining dynamics: Unraveling the impact of oil price fluctuations on forecasting agricultural futures prices,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0130,S1-1831,doi,Cropland mapping with L-band UAVSAR and development of NISAR products,2021,si,excluir,E4,excluir,E3,False,False,regla,True
+L0131,S1-1507,doi,Time Series Forecasting of Agricultural Products' Sales Volumes Based on Seasonal Long Short-Term Memory,2020,si,incluir,,incluir,,True,True,regla,True
+L0132,S1-1717,doi,"Non-Destructive Detection of Fruit Quality Parameters Using Hyperspectral Imaging, Multiple Regression Analysis and Artificial Intelligence",2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0134,S1-0501,doi,"A Hybrid Model for Soybean Yield Prediction Integrating Convolutional Neural Networks, Recurrent Neural Networks, and Graph Convolutional Networks",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0135,S1-0750,doi,Unlocking drought in pistachio orchards: monitoring and forecasting using landsat time series and machine learning techniques,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0137,S1-0863,doi,Forecasting prices of salad vegetables using statistical and artificial intelligence techniques,2025,si,incluir,,incluir,,True,True,regla,True
+L0138,S1-1993,doi,A Heterogeneous Graph Enhanced LSTM Network for Hog Price Prediction Using Online Discussion,2021,si,incluir,,incluir,,True,True,regla,True
+L0139,S1-0657,doi,Research on Hybrid Architecture Neural Networks for Time Series Prediction,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0140,S1-1982,doi,Combined Terrestrial Evapotranspiration Index prediction using a hybrid artificial intelligence paradigm integrated with relief algorithm-based feature selection,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0141,S1-0742,doi,Machine learning integrated approach for modeling crop production in Bangladesh,2025,si,excluir,E4,excluir,E3,False,False,fallo_claude,True
+L0143,S1-1264,doi,Machine learning to predict grains futures prices,2024,si,incluir,,incluir,,True,True,regla,True
+L0144,S1-1673,doi,Modeling Current and Future Role of Agricultural Waste in the Production of Bioethanol for Gasoline Vehicles,2021,si,excluir,E3,excluir,E1,False,False,fallo_claude,True
+L0145,S1-1954,doi,Selection of Independent Variables for Crop Yield Prediction Using Artificial Neural Network Models with Remote Sensing Data,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0146,S1-0935,doi,Deep learning-based crop health enhancement through early disease prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0147,S1-1686,doi,A Multi-Period Product Recommender System in Online Food Market based on Recurrent Neural Networks,2020,si,excluir,E4,excluir,E4,False,False,regla,True
+L0148,S1-1038,doi,60-m Resolution Soil Moisture Estimation Based on a Multisensor Feedforward Neural Network Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0149,S1-0433,doi,Optimized hybrid deep learning model for banana price prediction,2026,si,incluir,,incluir,,True,True,regla,True
+L0150,S1-1225,doi,Precision Regulation and Forecasting of Greenhouse Tomato Growth Conditions Using an Improved GA-BP Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0151,S1-1647,doi,Forecasting Air Temperature on Edge Devices with Embedded AI,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0152,S1-1497,doi,Machine learning driven forecasts of agricultural water quality from rainfall ionic characteristics in Central Europe,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0154,S1-1983,doi,Daytime Rainy Cloud Detection and Convective Precipitation Delineation Based on a Deep Neural Network Method Using GOES-16 ABI Images,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0156,S1-2090,doi,Integrated model for predicting rice yield with climate change,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L0158,S1-1995,doi,Hybrid Data-Driven Models for Hydrological Simulation and Projection on the Catchment Scale,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0159,S1-1460,doi,Research on Drought Monitoring Based on Deep Learning: A Case Study of the Huang-Huai-Hai Region in China,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0160,S1-0277,doi,A fractal-enhanced deep learning framework for forecasting agricultural production in India,2026,si,incluir,,incluir,,True,True,regla,True
+L0161,S1-1301,doi,Wheat crop classification using deep learning,2024,si,excluir,E4,excluir,E1,False,False,regla,True
+L0164,S1-1303,doi,Ensemble Deep Learning Algorithm for Forecasting of Rice Crop Yield based on Soil Nutrition Levels,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0165,S1-0594,doi,Scientific planning of dynamic crops in complex agricultural landscapes based on adaptive optimization hybrid SA-GA method,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0167,S1-0218,doi,"Deep Learning and Federated Learning in Air Quality Forecasting: Trends, Insights, Challenges, and Future Perspectives",2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0168,S1-1137,doi,"Short- and long-term weather prediction based on a hybrid of CEEMDAN, LMD, and ANN",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0170,S1-1220,doi,Permanent pastures identification in Portugal using remote sensing and multi-level machine learning,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0171,S1-0226,doi,Intelligent Heat and Humidity Control System for Agricultural Product Warehousing and Logistics Using High-Throughput Humidification and Fuzzy Q-Learning Optimization,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0172,S1-0859,doi,A hybrid TCN-XGBoost model for agricultural product market price forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0173,S1-1560,doi,Simultaneous Prediction of Wheat Yield and Grain Protein Content Using Multitask Deep Learning from Time-Series Proximal Sensing,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0174,S1-1522,doi,Mapping Seasonal Agricultural Land Use Types Using Deep Learning on Sentinel-2 Image Time Series,2021,si,excluir,E4,excluir,E3,False,False,regla,True
+L0176,S1-1255,doi,EMET: An emergence-based thermal phenological framework for near real-time crop type mapping,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0177,S1-2010,doi,A hybrid commodity price-forecasting model applied to the sugar-alcohol sector,2011,no,incluir,,incluir,,True,True,regla,True
+L0178,S1-0614,doi,ENHANCING SMART AGRICULTURE USING INTERNET OF THINGS AND TRANSFORMER MODEL,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0179,S1-1234,doi,River system sediment flow modeling using artificial neural networks,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0180,S1-2081,doi,A Hybrid Neural Network and H-P Filter Model for Short-Term Vegetable Price Forecasting,2014,no,incluir,,incluir,,True,True,regla,True
+L0181,S1-0140,doi,A robust regional soil moisture estimation method based on spatiotemporal two-stage data-driven models,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0182,S1-0841,doi,Harnessing artificial intelligence for food security in a changing climate,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0183,S1-1433,doi,Spatial Simulation and Prediction of Air Temperature Based on CNN-LSTM,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0184,S1-1856,doi,Time Series Forecasting of Price of Agricultural Products Using Hybrid Methods,2021,si,incluir,,incluir,,True,True,regla,True
+L0185,S1-2104,doi,Application of artificial neural networks to frost detection in central Chile using the next day minimum air temperature forecast,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L0186,S1-1877,doi,RETRACTED: Application of Improved LSTM Algorithm in Macroeconomic Forecasting (Retracted Article),2021,si,excluir,E1,excluir,E1,False,False,regla,True
+L0187,S1-1437,doi,Machine learning models to predict daily actual evapotranspiration of citrus orchards under regulated deficit irrigation,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0190,S1-1378,doi,A deep learning framework for crop mapping with reconstructed Sentinel-2 time series images,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L0192,S1-1656,doi,"RETRACTED: Application of ARIMA and SVM mixed model in agricultural management under the background of intellectual agriculture (Retracted article. See DEC, 2022)",2019,si,excluir,E1,excluir,E1,False,False,regla,True
+L0193,S1-1128,doi,A Study on Agricultural Commodity Price Prediction Model Based on Secondary Decomposition and Long Short-Term Memory Network,2024,si,incluir,,incluir,,True,True,regla,True
+L0194,S1-0664,doi,Deep learning classification of winter wheat from Sentinel optical-radar image time series in smallholder farming areas,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0195,S1-1090,doi,Monitoring soil erosion in support of achieving SDGs: A special focus on rainfall variation and farming systems vulnerability,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0196,S1-1563,doi,Forecasting Biocapacity and Ecological Footprint at a Worldwide Level to 2030 Using Neural Networks,2022,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0197,S1-1261,doi,Regional NDVI Attribution Analysis and Trend Prediction Based on the Informer Model: A Case Study of the Maowusu Sandland,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0198,S1-0098,doi,Machine learning-based forecasting of cassava production for smart agricultural planning in India,2026,si,incluir,,incluir,,True,True,regla,True
+L0199,S1-1228,doi,An automatic crop yield prediction framework designed with two-stage classifiers: a meta-heuristic approach,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0200,S1-0648,titulo,AI-Driven NAS-GBM Model for Precision Agriculture: Enhancing Crop Yield Prediction Accuracy,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0202,S1-0520,doi,Improving the accuracy of soil texture determination using pH and electro conductivity values with ultrasound penetration-based digital soil texture analyzer,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0203,S1-1221,doi,Multivariate time series convolutional neural networks for long-term agricultural drought prediction under global warming,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0204,S1-1134,doi,"Fine-scale characterization of irrigated and rainfed croplands at national scale using multi-source data, random forest, and deep learning algorithms",2023,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0205,S1-1938,doi,Integration of ANFIS with PCA and DWT for daily suspended sediment concentration prediction,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0206,S1-1546,doi,Detecting functional field units from satellite images in smallholder farming systems using a deep learning based computer vision approach: A case study from Bangladesh,2020,si,excluir,E4,excluir,E3,False,False,regla,True
+L0208,S1-0759,doi,SPI-Informed Drought Forecasts Integrating Advanced Signal Decomposition and Machine Learning Models,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0209,S1-1610,doi,Blockchain-Based Neural Network Model for Agricultural Product Cold Chain Coordination,2022,si,excluir,E4,excluir,E4,False,False,regla,True
+L0210,S1-0704,doi,Novel Encoder-Decoder Architecture with Attention Mechanisms for Satellite-Based Environmental Forecasting in Smart City Applications,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0211,S1-0968,doi,Employing sentinel-2 time-series and noisy data quality control enhance crop classification in arid environments: A comparison of machine learning and deep learning methods,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0212,S1-1087,doi,Multi-Parameter Prediction of Solar Greenhouse Environment Based on Multi-Source Data Fusion and Deep Learning,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0213,S1-0917,doi,Comprehensive forecasting of geospatial changes in soil fertility in Cherkasy region using CLUE-S and ANN models,2025,si,excluir,E2,excluir,E2,False,False,regla,True
+L0214,S1-2019,doi,Soil Water Simulation and Predication Using Stochastic Models Based on LS-SVM for Red Soil Region of China,2011,no,excluir,E3,excluir,E3,False,False,regla,True
+L0215,S1-1745,doi,Estimation and forecasting of soybean yield using artificial neural networks,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0216,S1-1494,doi,An Animal Migration Forecast Model With Weather Radar and Meteorological Data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0217,S1-2000,doi,Spatio-temporal analysis and forecasting of drought in the plains of northwestern Algeria using the standardized precipitation index,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0218,S1-1163,doi,Integration of Deep Learning and Sparrow Search Algorithms to Optimize Greenhouse Microclimate Prediction for Seedling Environment Suitability,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0220,S1-0712,titulo,"FORECAST USING LSTM-CNN MODEL (AREA, PRODUCTION AND YIELD RATE) OF TEA IN INDIA",2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0221,S1-0919,doi,Transforming Agricultural Productivity with AI-Driven Forecasting: Innovations in Food Security and Supply Chain Optimization,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0223,S1-1357,doi,Neural network framework for predicting groundnut price volatility in India,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0224,S1-2078,doi,Application of experimental design for the optimization of artificial neural network-based water quality model: a case study of dissolved oxygen prediction,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L0225,S1-0981,doi,Deep learning-driven rainfall prediction leveraging hybrid child drawing development optimization and time series data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0226,S1-1810,doi,Optimal forecast combination based on ensemble empirical mode decomposition for agricultural commodity futures prices,2020,si,incluir,,incluir,,True,True,regla,True
+L0227,S1-1141,doi,Deep spatial-temporal graph modeling for efficient NDVI forecasting,2023,si,excluir,E5,excluir,E3,False,False,regla,True
+L0228,S1-1431,doi,Smallholder maize yield estimation using satellite data and machine learning in Ethiopia,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0229,S1-0143,doi,Robust Resilience Optimisation of Rural Integrated Energy Systems Based on Data-Mechanism Hybrid-Driven Prediction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0231,S1-1105,doi,Spatio-temporal modeling of climate change impacts on drought forecast using Generative Adversarial Network: A case study in Africa,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0232,S1-0770,doi,Combined application of life cycle assessment and neural network model for modeling energy and environmental emissions in sugar beet production,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0233,S1-0337,doi,Integrated vision and tactile-based soft robotic system for automated fruit classification and handling in storage environments,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0234,S1-1620,doi,A Deep Learning Model to Predict Evapotranspiration and Relative Humidity for Moisture Control in Tomato Greenhouses,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0236,S1-1807,doi,Long term and short term forecasting of horticultural produce based on the LSTM network model,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0238,S1-1667,doi,Using a Self-Organizing Map to Explore Local Weather Features for Smart Urban Agriculture in Northern Taiwan,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0240,S1-0600,doi,Banana Shelf Life Prediction Method based on Novel Causal Convolution Lightweight Transformer Network,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0241,S1-1746,doi,"Machine learning in modelling land-use and land cover-change (LULCC): Current status, challenges and prospects",2022,si,excluir,E1,excluir,E1,False,False,regla,True
+L0242,S1-1093,doi,Enhancing agricultural product trade efficiency through machine learning predictions and multi-objective optimization of financial strategies,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0244,S1-1650,doi,Spatial and transient modelling of land use/land cover (LULC) dynamics in a Sahelian landscape under semi-arid climate in northern Burkina Faso,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0246,S1-0422,doi,Enhanced soil moisture forecasting using Tabu Search algorithm-optimised attention-based CNN-LSTM model with remote sensing data integration,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0247,S1-2122,doi,Land cover classification of VHR airborne images for citrus grove identification,2011,no,excluir,E4,excluir,E3,False,False,regla,True
+L0248,S1-1405,doi,GSA-based support vector neural network: a machine learning approach for crop prediction to provision sustainable farming,2023,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0249,S1-1991,doi,Soybean Futures Price Prediction Model Based on EEMD-NAGU,2023,si,incluir,,incluir,,True,True,regla,True
+L0250,S1-1719,doi,A Hybrid Model for China's Soybean Spot Price Prediction by Integrating CEEMDAN with Fuzzy Entropy Clustering and CNN-GRU-Attention,2022,si,incluir,,incluir,,True,True,regla,True
+L0251,S1-0038,doi,Optimizing crop selection for sustainable agriculture: a compound ensemble approach integrating machine learning and IoT-based sensors,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0252,S1-0376,doi,From data to harvest: artificial intelligence and machine learning technologies revolutionizing agrophotovoltaic systems,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0253,S1-0914,doi,High-Resolution Mapping of Maize in Mountainous Terrain Using Machine Learning and Multi-Source Remote Sensing Data,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0254,S1-2166,doi,PREDICTION OF INSTITUTIONAL SECTOR DEVELOPMENT AND ANALYSIS OF ENTERPRISES ACTIVE IN AGRICULTURE,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0256,S1-1637,doi,Forecasting spot prices of agricultural commodities in India: Application of deep-learning models,2021,si,incluir,,incluir,,True,True,regla,True
+L0257,S1-1023,doi,Predicting Food Consumption to Reduce the Risk of Food Insecurity in Kazakhstan,2024,si,incluir,,incluir,,True,True,regla,True
+L0258,S1-1564,doi,Deep long short-term memory based model for agricultural price forecasting,2022,si,incluir,,incluir,,True,True,regla,True
+L0259,S1-1231,doi,Improved feature ranking fusion process with Hybrid model for crop yield prediction,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0260,S1-0167,doi,A hybrid deep learning framework for multi-scale drought forecasting in semi-arid regions,2027,no,excluir,E3,excluir,E3,False,False,regla,True
+L0261,S1-1441,doi,Attention Mechanism-Combined LSTM for Grain Yield Prediction in China Using Multi-Source Satellite Imagery,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0263,S1-1604,doi,Deep Learning Sensor Fusion in Plant Water Stress Assessment: A Comprehensive Review,2021,si,excluir,E1,excluir,E1,False,False,regla,True
+L0264,S1-0519,doi,Spatial-temporal cross-view contrast for self-supervised crop yield prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0265,S1-0242,doi,"Integrating Crop Types, Yield Products, and Price Forecasting with Explainable AI for Agricultural APIs",2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0266,S1-0740,doi,Comparative Performance Analysis of ARIMA and Time Delay Neural Networks for Cauliflower Price Forecasting in North India,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0267,S1-2188,doi,Time-delay neural networks for time series prediction: an application to the monthly wholesale price of oilseeds in India,2014,no,incluir,,incluir,,True,True,regla,True
+L0268,S1-1710,doi,Regional soil moisture prediction system based on Long Short-Term Memory network,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0269,S1-0768,doi,A Hybrid Machine Learning Techniques and Statistical Model for Forecasting the Export Value of Durian,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0270,S1-1306,doi,Advanced evapotranspiration forecasting in Central Italy: Stacked MLP-RF algorithm and correlated Nystrom views with feature selection strategies,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0271,S1-1458,doi,Q-Learning-Based Pesticide Contamination Prediction in Vegetables and Fruits,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0272,S1-0801,doi,Hybrid deep learning model for vegetable price forecasting based on principal component analysis and attention mechanism,2024,si,incluir,,incluir,,True,True,regla,True
+L0274,S1-0299,doi,"Benchmarking classical, ensemble, and deep learning models for soil temperature prediction: A multi-criteria evaluation approach, Türkiye",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0275,S1-1007,doi,Spectral temporal graph neural network for multivariate agricultural price forecasting,2024,si,incluir,,incluir,,True,True,regla,True
+L0276,S1-1129,doi,Optimized Deep Learning Methods for Crop Yield Prediction,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0277,S1-1135,doi,Spatio-Temporal Enhanced Contrastive and Contextual Learning for Weather Forecasting,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0278,S1-0030,doi,Climate-responsive crop forecasting: an EEMD-LSTM fusion approach for improved strategic crop yield simulation,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0279,S1-1887,doi,AgroML: An Open-Source Repository to Forecast Reference Evapotranspiration in Different Geo-Climatic Conditions Using Machine Learning and Transformer-Based Models,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0280,S1-1349,doi,Target-Aware Yield Prediction (TAYP) Model Used to Improve Agriculture Crop Productivity,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0282,S1-0945,doi,Nationwide wheat yield forecasting using deep learning models: A full-factorial analysis of early-stage prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0283,S1-2008,doi,Survey of different data-intelligent modeling strategies for forecasting air temperature using geographic information as model predictors,2018,si,excluir,E1,excluir,E1,False,False,regla,True
+L0284,S1-1370,titulo,Agricultural Price Forecasting Based on Variational Mode Decomposition and Time-Delay Neural Network,2023,si,incluir,,incluir,,True,True,regla,True
+L0285,S1-0939,doi,NARX Model for Potato Price Prediction Utilising Multimarket Information,2025,si,incluir,,incluir,,True,True,regla,True
+L0287,S1-0358,doi,AgriFusion-TFT: a temporal fusion transformer-based framework for integrated soil moisture forecasting and crop yield prediction with adaptive optimization,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0288,S1-0307,doi,Hybrid deep ensemble learning for crop disease prediction and climate-resilient disaster management in smart agriculture,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0289,S1-0735,doi,Forecasting the Global Price of Corn Using Neural Network and Hybrid Approach,2025,si,incluir,,incluir,,True,True,regla,True
+L0290,S1-1340,doi,A Global Forecasting Approach to Large-Scale Crop Production Prediction with Time Series Transformers,2023,si,incluir,,incluir,,True,True,regla,True
+L0291,S1-0753,doi,A novel hybrid neural network-based volatility forecasting of agricultural commodity prices: empirical evidence from India,2025,si,incluir,,incluir,,True,True,regla,True
+L0292,S1-0641,doi,A novel data-driven model for explainable hog price forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0293,S1-1006,doi,Logistics Transportation Vehicle Supply Forecasting Based on Improved Informer Modeling,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0294,S1-0733,doi,Attention mechanism-based multi-scale spatiotemporal fusion for precipitation nowcasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0297,S1-1729,doi,Explainable AI in drought forecasting,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0298,S1-1224,doi,Modelling monthly rainfall of India through transformer-based deep learning architecture,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0300,S1-0713,doi,Design and Development of Gorilla Optimized Deep Resilient Architecture for Prediction of Agro-Climatic Changes to Increase the Crop-Yield Production,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0302,S1-1691,doi,"Using time series vector features for annual cultivated land mapping: A trial in northern Henan, China",2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L0304,S1-1530,doi,Developing a hybrid forecasting system for agricultural commodity prices (case study: Thailand rice free on board price),2022,si,incluir,,incluir,,True,True,regla,True
+L0305,S1-1764,doi,Transformative computing for products sales forecast based on SCIM,2021,si,incluir,,incluir,,True,True,fallo_claude,True
+L0307,S1-0565,doi,Vegetable Yield Prediction and Fertilizer Recommendation Using Optimized PINN and Independent Shearlet Based DBN Approach,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0308,S1-0956,doi,Enhancing the accuracy and generalizability of reference evapotranspiration forecasting in California using deep global learning,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0309,S1-0446,doi,Global agricultural carbon emission efficiency: Using machine learning techniques to reveal driving factors and forecast future trends,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0310,S1-0557,doi,Forecasting fish prices with an artificial neural network model during the tuna fraud,2024,si,incluir,,incluir,,True,True,regla,True
+L0311,S1-0095,doi,Hybrid bio-inspired optimization and Q-learning framework for deep learning crop yield prediction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0312,S1-0772,titulo,Comparison of Agricultural Crop Type Classifications with Different Machine Learning Algorithms by Generating Ground Truth Data from Farmer Declaration Parcels,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0313,S1-0918,doi,"Applications, challenges and perspectives for monitoring agricultural dynamics in the Brazilian savanna with multispectral remote sensing",2025,si,excluir,E3,excluir,E1,False,False,regla,True
+L0314,S1-0515,doi,Comparative evaluation of hybrid and individual models for predicting soybean yellow mosaic virus incidence,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0315,S1-1106,doi,Hidden Markov guided Deep Learning models for forecasting highly volatile agricultural commodity prices,2024,si,incluir,,incluir,,True,True,regla,True
+L0316,S1-0256,doi,Modeling Climate Variability Impacts on Agricultural Productivity Using Integrated Regression and Transformer-Based Deep Learning,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0318,S1-1241,doi,SCE-LSTM: Sparse Critical Event-Driven LSTM Model with Selective Memorization for Agricultural Time-Series Prediction,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0320,S1-0091,doi,Design and evaluation of bayesian optimized hybrid deep learning model for forecasting crop yields using climate dynamics,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0321,S1-0983,doi,Crop yield prediction using machine learning: An extensive and systematic literature review,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0322,S1-1547,doi,Crop biomass estimation using multi regression analysis and neural networks from multitemporal L-band polarimetric synthetic aperture radar data,2019,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0323,S1-0888,doi,RNN and GNN based prediction of agricultural prices with multivariate time series and its short-term fluctuations smoothing effect,2025,si,incluir,,incluir,,True,True,regla,True
+L0327,S1-2044,doi,Integration of artificial intelligence methods and life cycle assessment to predict energy output and environmental impacts of paddy production,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L0330,S1-0524,doi,Combining graph neural network and convolutional LSTM network for multistep soil moisture spatiotemporal prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0332,S1-1857,doi,Modeling Hourly Soil Temperature Using Deep BiLSTM Neural Network,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0333,S1-1820,doi,"Spatial Forecasting of the Landscape in Rapidly Urbanizing Hill Stations of South Asia: A Case Study of Nuwara Eliya, Sri Lanka (1996-2037)",2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0335,S1-1695,doi,Comparing Prophet and Deep Learning to ARIMA in Forecasting Wholesale Food Prices,2021,si,incluir,,incluir,,True,True,regla,True
+L0336,S1-1941,doi,Comparative performance of wavelet-based neural network approaches,2019,si,incluir,,incluir,,True,True,fallo_claude,True
+L0337,S1-0125,doi,"A hybrid framework for integrating IoT, AI and blockchain towards sustainable smart agriculture",2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0338,S1-1668,doi,"Commodity price forecasting via neural networks for coffee, corn, cotton, oats, soybeans, soybean oil, sugar, and wheat",2022,si,incluir,,incluir,,True,True,regla,True
+L0339,S1-1477,doi,"Memory based neural network for cumin price forecasting in Gujarat, India",2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0344,S1-0447,doi,Spatial Associations Between Shallow Cropland Soil Organic Carbon and the Agro-Ecological Environment in the Plateau Lake Basin: A Dual-Perspective Assessment,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0345,S1-1196,doi,Research on Provincial-Level Soil Moisture Prediction Based on Extreme Gradient Boosting Model,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0346,S1-0403,doi,A new method of off-site inverse carbon accounting and its application in agriculture carbon measurement,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0347,S1-1481,doi,Using the MSFNet Model to Explore the Temporal and Spatial Evolution of Crop Planting Area and Increase Its Contribution to the Application of UAV Remote Sensing,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0348,S1-0478,doi,A hybrid Prophet-LSTM-BPNN framework for seasonal drought prediction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0349,S1-0988,doi,Hybrid modeling approaches for agricultural commodity prices using CEEMDAN and time delay neural networks,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0350,S1-1245,doi,"Using machine learning to enhance agricultural productivity in Turkey: insights on the importance of soil moisture, temperature and precipitation patterns",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0351,S1-0820,doi,Global spatiotemporal variation analysis and AI prediction of terrestrial high-temperature droughts,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0352,S1-0539,doi,Implementing augmented deep Machine learning for effective shallow water table management and forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0353,S1-0351,doi,Optimizing agricultural price forecasting: a hybrid time series approach with Bayesian model averaging,2026,si,incluir,,incluir,,True,True,regla,True
+L0354,S1-1499,titulo,"Price Forecasting of TOP (Tomato, Onion and Potato) Commodities using Hidden Markov-based Deep Learning Approach",2024,si,incluir,,incluir,,True,True,regla,True
+L0355,S1-0619,doi,Soil Porosity Detection Method Based on Ultrasound and Multi-Scale Feature Extraction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0356,S1-1066,doi,Edible oil wholesale price forecasts via the neural network,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0357,S1-1574,doi,Simulating and predicting soil water dynamics using three models for the Taihu Lake region of China,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0359,S1-1111,doi,Feature Importance Ranking of Random Forest-Based End-to-End Learning Algorithm,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0360,S1-1496,doi,Preservation of fruits through drying-A comprehensive review of experiments and modeling approaches,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0362,S1-0348,doi,Using AI-powered modelling for drought forecasting in the Democratic People's Republic of Korea,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0365,S1-0976,doi,Can Deep Learning Models Enhance the Accuracy of Agricultural Price Forecasting? Insights From India,2025,si,incluir,,incluir,,True,True,regla,True
+L0367,S1-1075,doi,Enhancing Rice Production Prediction in Indonesia Using Advanced Machine Learning Models,2024,si,incluir,,incluir,,True,True,regla,True
+L0369,S1-1799,doi,"Forecasting agricultural commodities prices using deep learning-based models: basic LSTM, bi-LSTM, stacked LSTM, CNN LSTM, and convolutional LSTM",2022,si,incluir,,incluir,,True,True,regla,True
+L0370,S1-1297,doi,A deep learning approach for deriving winter wheat phenology from optical and SAR time series at field level,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0371,S1-1957,doi,Analysis of the policy guarantee mechanism of rural infrastructure based on deep learning,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0372,S1-0644,doi,Forecasting air pollution with deep learning with a focus on impact of urban traffic on PM10 and noise pollution,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0373,S1-1330,doi,"Identification of cotton and corn plant areas by employing deep transformer encoder approach and different time series satellite images: A case study in Diyarbakir, Turkey",2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L0374,S1-0824,doi,Transforming Pest Management with Artificial Intelligence Technologies: The Future of Crop Protection,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0376,S1-1675,doi,EDLaaS:Fully Homomorphic Encryption over Neural Network Graphs for Vision and Private Strawberry Yield Forecasting,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0377,S1-1031,doi,Machine Learning and Hybrid Model Building Mechanism for Forecasting Agricultural Market Behaviour: A Case Study of Vegetable Crops,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0378,S1-0158,doi,A Comprehensive Review for Agricultural Product Prices Forecasting: Architectural Diversity and Open Challenges,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0379,S1-0694,doi,A Deep Learning-Random Forest Hybrid Model for Predicting Historical Temperature Variations Driven by Air Pollution: Methodological Insights from Wuhan,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0380,S1-1830,doi,Artificial bee colony-based combination approach to forecasting agricultural commodity prices,2022,si,incluir,,incluir,,True,True,regla,True
+L0382,S1-1978,doi,POTENTIAL THREATS IN AGRICULTURE AND FOOD SECURITY AREA,2020,si,excluir,E2,excluir,E2,False,False,regla,True
+L0383,S1-0482,doi,Energy market volatility and food price stability: The role of oil and dollar shocks in coffee and wheat markets,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0384,S1-0385,doi,CNN-transformer hybrid deep learning model for agricultural commodities price forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0385,S1-1518,doi,Study on air temperature estimation and its influencing factors in a complex mountainous area,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0387,S1-0769,doi,A Reinforcement Learning-Driven UAV-Based Smart Agriculture System for Extreme Weather Prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0388,S1-0138,doi,Mapping Anti-Hail Net Systems in Apple Orchards Using Multisensor Time Series and Machine Learning,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0390,S1-0107,doi,Unveiling dynamics in agricultural supply chain : A transformer-enhanced framework for commodity price modeling,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0391,S1-1374,doi,Wheat Yield Prediction for Turkey Using Statistical Machine Learning and Deep Learning Methods,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0392,S1-1594,doi,STL-ELM: A Decomposition-Based Hybrid Model for Price Forecasting of Agricultural Commodities,2022,si,incluir,,incluir,,True,True,regla,True
+L0393,S1-1456,doi,Neural network in food analytics,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0394,S1-0318,doi,Machine Learning Algorithm for Estimating Volatile Potato Market Prediction,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0395,S1-1492,doi,"Application of Smart Techniques, Internet of Things and Data Mining for Resource Use Efficient and Sustainable Crop Production",2023,si,excluir,E1,excluir,E1,False,False,regla,True
+L0396,S1-1803,doi,Spatial-Temporal Neural Network for Rice Field Classification from SAR Images,2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L0397,S1-1041,doi,Solution for crop classification in regions with limited labeled samples: deep learning and transfer learning,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0398,S1-1319,doi,An Extreme Learning Machine Approach for Forecasting the Wholesale Price Index of Food Products in India,2023,si,incluir,,incluir,,True,True,regla,True
+L0399,S1-0725,doi,Early yield estimation in wheat using open access global datasets and artificial intelligence,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0400,S1-1307,doi,A novel transformer-based neural network under model interpretability for improving wheat yield estimation using remotely sensed multi-variables,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0401,S1-0214,doi,Corn price forecasts in the shadow of the Russian-Ukrainian conflict,2026,si,incluir,,incluir,,True,True,regla,True
+L0402,S1-1821,doi,Short-Term Forecasting of Agriculture Commodities in Context of Indian Market for Sustainable Agriculture by Using the Artificial Neural Network,2021,si,incluir,,incluir,,True,True,fallo_claude,True
+L0403,S1-1657,doi,Exploring the dynamics of arrivals and prices volatility in onion (Allium cepa) using advanced time series techniques,2023,si,incluir,,incluir,,True,True,regla,True
+L0405,S1-0379,doi,Long Short-Term Memory (LSTM)-based prediction of heatwave trends in northwestern Nigeria,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0406,S1-1157,doi,"Trend analysis and forecasting of meteorological variables in the lower Thoubal river watershed, India using non-parametrical approach and machine learning models",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0407,S1-1929,doi,Wavelets Based Artificial Neural Network Technique for Forecasting Agricultural Prices,2022,si,incluir,,incluir,,True,True,regla,True
+L0408,S1-1730,doi,ENHANCING CROP YIELD PREDICTION IN PRECISION AGRICULTURE THROUGH SUSTAINABLE BIG DATA ANALYTICS AND DEEP LEARNING TECHNIQUES,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0409,S1-1866,doi,Research on soil moisture prediction model based on deep learning,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0411,S1-1619,doi,Deep Semantic Segmentation of Center Pivot Irrigation Systems from Remotely Sensed Data,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0412,S1-1029,doi,"Sub-seasonal soil moisture anomaly forecasting using combinations of deep learning, based on the reanalysis soil moisture records",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0413,S1-0462,doi,Corn protein classification and detection method based on near infrared spectral features combined with TCN model,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0414,S1-0333,doi,Forecasting for food price inflation using machine learning methodology: Expansion on FRED-MD,2026,si,incluir,,incluir,,True,True,regla,True
+L0415,S1-1482,doi,Forecasting cauliflower prices in Nepal: a comparative analysis using seasonal time series and nonlinear models,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0416,S1-0469,doi,Soil temperature forecasting based on time series analysis with transformer models,2026,si,excluir,E2,excluir,E3,False,False,regla,True
+L0418,S1-0734,doi,Research on Ginger Price Prediction Model Based on Deep Learning,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0419,S1-0718,doi,Agricultural futures prices combination forecasting with whole-process interpretable method,2025,si,incluir,,incluir,,True,True,regla,True
+L0420,S1-1734,doi,Forecasting Agricultural Commodity Prices Using Dual Input Attention LSTM,2022,si,incluir,,incluir,,True,True,regla,True
+L0421,S1-0736,doi,"Impact of key risk, green and behavioral factors on agricultural commodity price forecasting amid volatile markets: a deep learning approach",2025,si,incluir,,incluir,,True,True,regla,True
+L0422,S1-0536,doi,An intelligent plant watering decision support system for drought monitoring & analysis based on AIoT and an LSTM time-series framework,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0423,S1-1346,doi,"Deep learning, irrigation enhancement, and agricultural economics for ensuring food security in emerging economies",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0424,S1-0633,doi,Accurate crop yield prediction via temporal convolutional network and variational autoencoder,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0425,S1-0509,doi,Meteorological drought severity forecasting utilizing blended modelling,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0426,S1-1972,doi,STL-ATTLSTM: Vegetable Price Forecasting Using STL and Attention Mechanism-Based LSTM,2020,si,incluir,,incluir,,True,True,regla,True
+L0427,S1-0951,doi,Unsupervised news analysis for enhanced high-frequency food insecurity assessment,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0428,S1-0953,doi,Spatial-temporal analysis and trend prediction of regional crop disease based on electronic medical records,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0429,S1-0677,doi,Potato Consumption Forecasting Based on a Hybrid Stacked Deep Learning Model,2025,si,incluir,,incluir,,True,True,regla,True
+L0430,S1-1288,titulo,Empirical Mode Decomposition Based Ensemble Hybrid Machine Learning Models for Agricultural Commodity Price Forecasting,2023,si,incluir,,incluir,,True,True,regla,True
+L0431,S1-0016,doi,FuzzyML: fuzzy based machine learning models for predicting agricultural prices,2026,si,incluir,,incluir,,True,True,regla,True
+L0432,S1-0937,doi,GOA-optimized deep learning for soybean yield estimation using multi-source remote sensing data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0433,S1-0883,doi,Robust Hybrid Deep Learning for Potato Price Forecasting in Agricultural Management,2025,si,incluir,,incluir,,True,True,regla,True
+L0434,S1-1173,doi,Deep-Learning-Based Flying Animals Migration Prediction With Weather Radar Network,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0435,S1-0284,doi,Per-tree citrus count regression from single-view images via lightweight deep learning,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0436,S1-0159,doi,Comparative Assessment of Machine Learning and Statistical Models for Agricultural Drought Forecasting and Driver Attribution in the North China Plain,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0437,S1-0756,doi,Modeling freshwater yield: deep learning applications in seawater greenhouses in Iran,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0438,S1-1780,doi,Modeling and Forecasting of Rice Prices in India during the COVID-19 Lockdown Using Machine Learning Approaches,2022,si,incluir,,incluir,,True,True,regla,True
+L0439,S1-1186,doi,Advancing Agricultural Predictions: A Deep Learning Approach to Estimating Bulb Weight Using Neural Prophet Model,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0441,S1-0324,doi,"Vulnerability assessment and scenario simulation of regional agricultural systems based on the ""Exposure-Sensitivity-Adaptation"" framework-taking Sichuan Province as an example",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0442,S1-0870,doi,Implementation of circular blockchain-based approach for food crops supply chain with bitcoin prediction using deep learning,2023,si,excluir,E3,excluir,E1,False,False,regla,True
+L0443,S1-0188,doi,Price Volatility and Prediction of Rapeseed as a Market Commodity,2026,si,incluir,,incluir,,True,True,regla,True
+L0445,S1-1011,doi,"Recurrent neural network architecture for forecasting banana prices in Gujarat, India",2023,si,incluir,,incluir,,True,True,regla,True
+L0446,S1-1253,doi,Predicting agricultural and meteorological droughts using Holt Winter Conventional 2D-Long Short-Term Memory (HW-Conv2DLSTM),2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0447,S1-1392,doi,Agroclimatic and Phytosanitary Events and Emerging Technologies for Their Identification in Avocado Crops: A Systematic Literature Review,2023,si,excluir,E1,excluir,E1,False,False,regla,True
+L0448,S1-1005,titulo,Wavelet-ARIMA-TDNN Model for Agricultural Commodity Price Forecasting,2024,si,incluir,,incluir,,True,True,regla,True
+L0449,S1-0459,doi,Time-series analysis and forecasting of milk production across Asian livestock using BiLSTM and CNN models,2026,si,incluir,,incluir,,True,True,regla,True
+L0450,S1-0303,doi,Explainable Machine Learning for Streamflow Forecasting: Application to the Bosna River Basin,2026,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0451,S1-0163,titulo,FTFT: A Spatio-Temporal Feature-Enhanced Transformer for Gridded Temperature Bias Correction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0452,S1-0754,doi,Predicting rice yield and impact of climate change on rice production using machine learning models,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0453,S1-0205,doi,"A Decomposition-Based Hybrid Prophet-LSTM Framework for SPEI-12 Drought Forecasting in Kano State, Nigeria",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0454,S1-0894,doi,A genetic algorithm optimized hybrid model for agricultural price forecasting based on VMD and LSTM network,2025,si,incluir,,incluir,,True,True,regla,True
+L0455,S1-1721,doi,A hybrid neural network-based technique to improve the flow forecasting of physical and data-driven models: Methodology and case studies in Andean watersheds,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0456,S1-0199,doi,Machine learning for soil moisture analysis: a survey and emerging perspectives,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0458,S1-0356,doi,Extreme learning machine based sub-seasonal forecasting of Indian Monsoon rainfall over core monsoon zone,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0459,S1-0974,doi,Geospatial Robust Wheat Yield Prediction Using Machine Learning and Integrated Crop Growth Model and Time-Series Satellite Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0460,S1-0906,doi,Data-driven analysis of climate impact on tomato and apple prices using machine learning,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0461,S1-0453,doi,Machine learning and time series integration for agricultural water footprints and scarcity index estimation in Northern Nigeria,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0462,S1-1934,doi,Two-Stage Spatiotemporal Time Series Modelling Approach for Rice Yield Prediction & Advanced Agroecosystem Management,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0464,S1-1325,doi,Advancements in end-to-end isolated Kannada ASR system by combining robust noise elimination technique and TDNN,2023,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0465,S1-0696,doi,A Meteorology-Driven Transformer Network to Predict Soil Moisture for Agriculture Drought Forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0466,S1-1854,titulo,Optimizing Crop Yield Prediction in Precision Agriculture with Hyperspectral Imaging-Unmixing and Deep Learning,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0467,S1-0116,doi,A Hybrid Deep Learning-Fuzzy-Genetic Framework for Climate-Resilient Agricultural Investment and Resource Allocation Under Carbon Market Uncertainty,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0468,S1-0605,doi,Multivariate Time Series Models for Soil Nutrient and Yield Prediction in Site Specific Integrated Nutrient Management,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0469,S1-0569,doi,An Artificial Intelligence-Powered Environmental Control System for Resilient and Efficient Greenhouse Farming,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0470,S1-0386,doi,Early apple moldy core classification via multi-modal sensing and SE-ResNet18,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0471,S1-2133,doi,Estimating crop yield from multi-temporal satellite data using multivariate regression and neural network techniques,2007,no,excluir,E3,excluir,E3,False,False,regla,True
+L0472,S1-0338,doi,A multimodal geospatial foundation model anticipates crop stress and yield failure across climates and species,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0476,S1-0129,doi,Leveraging Artificial Intelligence for Enhanced Food Security: Innovations in Farm and Warehouse Management,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0477,S1-1588,doi,Spatial-aware SAR-optical time-series deep integration for crop phenology tracking,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0478,S1-0126,doi,AI-Driven News-Enhanced Machine Learning for Short-Term Corn Futures Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0479,S1-0289,doi,Multiscale Visibility Forecasting over Complex Terrain Using High-Temporal-Resolution WRF Fields and a Physics-Informed Spatial Prior,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0480,S1-0417,doi,MCDA: a novel domain adaptation with multiple classifiers for crop mapping,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0481,S1-0282,doi,Study of rainfall forecasting and crop yield prediction under varying climatic conditions: a review of research gaps and advanced solutions,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0483,S1-2107,doi,Integrated Feature Selection of ARIMA with Computational Intelligence Approaches for Food Crop Price Prediction,2018,si,incluir,,incluir,,True,True,regla,True
+L0484,S1-0011,doi,Field-scale potato yield prediction from sentinel-2 time series using lightweight deep learning models,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0485,S1-0568,doi,N-BEATS Deep Learning Architecture for Agricultural Commodity Price Forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0486,S1-1714,doi,Forecasting of monthly precipitation based on ensemble empirical mode decomposition and Bayesian model averaging,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0488,S1-0631,doi,A Novel Framework for Agricultural Futures Price Prediction With BERT-Based Topic Identification and Sentiment Analysis,2025,si,incluir,,incluir,,True,True,regla,True
+L0489,S1-1375,doi,Deep learning technique for forecasting the price of cauliflower,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0490,S1-0784,doi,Utilizing Ensemble Learning Techniques to Enhance Corn Price Prediction: A Case Study on South Dakota,2025,si,incluir,,incluir,,True,True,regla,True
+L0491,S1-0538,doi,An Improved IoT Based Hybrid Predictive Load Forecasting Model for a Greenhouse Integrated With Demand Side Management,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0492,S1-1287,doi,From farm to market: Research progress and application prospects of artificial intelligence in the frozen fruits and vegetables supply chain,2024,si,excluir,E1,excluir,E1,False,False,fallo_claude,True
+L0493,S1-1406,doi,Deep-Transfer-Learning Strategies for Crop Yield Prediction Using Climate Records and Satellite Image Time-Series Data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0494,S1-0672,doi,Machine learning-based cotton yield forecasting under climate change for precision agriculture,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0495,S1-0108,doi,Volatility forecasting of highly perishable vegetable prices using GARCH-augmented deep learning frameworks,2026,si,incluir,,incluir,,True,True,regla,True
+L0496,S1-0367,doi,E-nose-TDGFC-Net: A time-domain graph feature classification network for within-variety multi-origin identification of peanuts,2027,no,excluir,E4,excluir,E3,False,False,regla,True
+L0497,S1-0131,doi,Exploring IoT-enabled machine learning approaches for soil quality monitoring in agriculture: a systematic review,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0498,S1-0790,doi,Deep learning-based semantic segmentation for rice yield estimation by analyzing the dynamic change of panicle coverage,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0500,S1-1819,doi,Performance comparison of wavelets-based machine learning technique for forecasting agricultural commodity prices,2021,si,incluir,,incluir,,True,True,regla,True
+L0501,S1-1455,doi,Analysis of Corn Yield Prediction Potential at Various Growth Phases Using a Process-Based Model and Deep Learning,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0502,S1-1328,doi,"Forecasting of Standardized Precipitation Index Using Hybrid Models: A Case Study of Cape Town, South Africa",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0503,S1-1260,doi,Environmental Prediction Model of Solar Greenhouse Based on Improved Harris Hawks Optimization-CatBoost,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0504,S1-1191,doi,Drought prediction: Insights from the fusion of LSTM and multi-source factors,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0505,S1-0837,doi,An integrated framework for multi-commodity agricultural price forecasting and anomaly detection using attention-boosted models,2025,si,incluir,,incluir,,True,True,regla,True
+L0506,S1-0727,doi,"Optimizing potato yield predictions in Uttar Pradesh, India: a comparative analysis of machine learning models",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0507,S1-0332,doi,Deep learning-enabled cherry price forecasting and real-time system deployment across multi-market supply chains in India,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0508,S1-0021,doi,Development of a prototype system for a rice yield prediction using deep learning,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0509,S1-0418,doi,"Hybrid deep learning-based multivariate forecasting of relative humidity and air temperature: A case study of the Rangpur Division, Bangladesh",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0510,S1-0849,doi,Enhancing agricultural commodity price forecasting with deep learning,2025,si,incluir,,incluir,,True,True,regla,True
+L0512,S1-0260,doi,Improving maize yield prediction performance via a hybrid framework coupling an optimized crop model and deep learning,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0515,S1-0552,doi,"Deep Learning Approaches for Potato Price Forecasting: Comparative Analysis of LSTM, Bi-LSTM, and AM-LSTM Models",2025,si,incluir,,incluir,,True,True,regla,True
+L0516,S1-0489,doi,Effects of meteorological variable combination on gridded precipitation forecasting using a deep learning framework,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0517,S1-0823,doi,"Yield prediction, pest and disease diagnosis, soil fertility mapping, precision irrigation scheduling, and food quality assessment using machine learning and deep learning algorithms",2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0518,S1-0654,doi,Weakly Supervised Framework Considering Multi-Temporal Information for Large-Scale Cropland Mapping With Satellite Imagery,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0519,S1-0392,doi,"Integrating multiple crop models and multi-source data in a knowledge-guided deep learning framework for wheat and maize yield forecasting in the Huang-Huai-Hai Plain, China",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0520,S1-0680,doi,Mapping County-Level Rice Planting Areas by Joint Use of High-Resolution Optical and Time Series SAR Imagery,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0521,S1-0152,doi,An IoT-integrated energy-efficient monitoring and preservation system for perishable crops,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0522,S1-1276,doi,Internet of things enabled deep learning methods using unmanned aerial vehicles enabled integrated farm management,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0523,S1-0978,doi,Large Area Crops Mapping by Phenological Horizon Attention Transformer (PHAT) Method Using MODIS Time-Series Imagery,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0524,S1-0966,doi,Artificial Intelligence Techniques Enabled Soil Moisture Estimation Frameworks Using Remote Sensing Satellite Images: Challenges and Future Directions- Review,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0525,S1-0166,doi,Use of Artificial Intelligence in Controlled Environment Agriculture: A Review,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0526,S1-1356,doi,A graph-based deep learning framework for field scale wheat yield estimation,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0527,S1-1994,titulo,COVID-19: TREND ANALYSIS FOR MARKET ARRIVAL OF GREEN GRAM IN INDIA,2020,si,incluir,,incluir,,True,True,fallo_claude,True
+L0528,S1-1085,doi,Improving agricultural field parcel delineation with a dual branch spatiotemporal fusion network by integrating multimodal satellite data,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0529,S1-0174,doi,Assessing the role of weather in commodity price forecasting: evidence from fine durum wheat,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0530,S1-1643,doi,A New Framework for Winter Wheat Yield Prediction Integrating Deep Learning and Bayesian Optimization,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0531,S1-0514,doi,Computationally Efficient Single Layer Transformer Convolutional Encoder for Accurate Price Prediction of Agriculture Commodities,2025,si,incluir,,incluir,,True,True,regla,True
+L0532,S1-0507,doi,Machine learning approaches for grain seed quality assessment: a comparative study of maize seed samples in Malawi,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0533,S1-0516,doi,STAT-LSTM: A multivariate spatiotemporal feature aggregation model for SPEI-based drought prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0534,S1-1162,doi,Short-term forecasting of vegetable prices based on LSTM model-Evidence from Beijing's vegetable data,2024,si,incluir,,incluir,,True,True,regla,True
+L0535,S1-1541,doi,Intelligent Decision Method of Multi-Agricultural Commodity Model Based on Machine Learning,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0536,S1-1689,doi,Crop type mapping using time-series Sentinel-2 imagery and U-Net in early growth periods in the Hetao irrigation district in China,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0537,S1-0345,doi,An Overview of Remote Sensing of Agricultural Greenhouses: Advances and Perspectives,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0538,S1-0093,doi,Block-Wise Data Synthesis to Achieve 1 Km Resolution Monthly Rainfall Forecast for Mainland China With Small Computing Resources,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0539,S1-0296,doi,DeepProfile: An inverse fusion framework for root zone soil moisture profile estimation,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0540,S1-2056,titulo,ACCURACY OF DIFFERENT PRICE FORECASTING MODELS FOR MAIZE IN NIMBAHERA MARKET OF RAJASTHAN,2016,no,incluir,,incluir,,True,True,regla,True
+L0541,S1-0503,doi,2C-Net: A Novel Spatiotemporal Dual-Channel Network for Soil Organic Matter Prediction Using Multi-Temporal Remote Sensing and Environmental Covariates,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0542,S1-1447,doi,Spatio-temporal multi-level attention crop mapping method using time-series SAR imagery,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L0543,S1-0931,doi,Novel forecasting of white maize futures volatility: a hybrid GARCH-based bi-directional LSTM model,2025,si,incluir,,incluir,,True,True,regla,True
+L0544,S1-0763,doi,"Design of an improved graph-based model integrating LSTM, LoRaWAN, and blockchain for smart agriculture",2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0545,S1-1606,doi,Big Data and Machine Learning With Hyperspectral Information in Agriculture,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0546,S1-0630,doi,Comparative analysis of automatic time-series forecasting approaches for potato wholesale price index in India,2025,si,incluir,,incluir,,True,True,regla,True
+L0547,S1-1271,doi,Drought prediction in Jilin Province based on deep learning and spatio-temporal sequence modeling,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0548,S1-1602,doi,Forecasts of the Amount Purchase Pork Meat by Using Structured and Unstructured Big Data,2020,si,incluir,,incluir,,True,True,fallo_claude,True
+L0550,S1-0927,doi,"Predicting Prices of Staple Crops Using Machine Learning: A Systematic Review of Studies on Wheat, Corn, and Rice",2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0551,S1-1700,doi,Prediction of Continuous Time Series Leaf Area Index Based on Long Short-Term Memory Network : a Case Study of Winter Wheat,2020,si,excluir,E2,excluir,E2,False,False,regla,True
+L0552,S1-0426,doi,An Intelligent Framework for Forecasting and Early Warning of Egg Futures Prices Based on Data Feature Extraction and Hybrid Deep Learning,2026,si,incluir,,incluir,,True,True,regla,True
+L0553,S1-0004,doi,Agricultural commodity price forecasting through a hybrid EMD-SSA double decomposition approach,2026,si,incluir,,incluir,,True,True,regla,True
+L0554,S1-0257,doi,Quantifying agricultural resilience under climate variability: a data-driven climate resilience index for European cereal systems,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0555,S1-0925,doi,Improving agricultural commodity allocation and market regulation: a novel hybrid model based on dual decomposition and enhanced BiLSTM for price prediction,2025,si,incluir,,incluir,,True,True,regla,True
+L0556,S1-1948,doi,Impact of COVID-19 lockdown on prices of potato and onion in metropolitan cities of India,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0557,S1-0962,doi,Bayesian-Optimized Multi-Task Gaussian Process Regression With Composite Kernels for Soybean Oil Futures Forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0558,S1-1091,doi,An ARIMA-LSTM model for predicting volatile agricultural price series with random forest technique,2023,si,incluir,,incluir,,True,True,regla,True
+L0559,S1-1850,doi,"Machine learning techniques for forecasting agricultural prices: A case of brinjal in Odisha, India",2022,si,incluir,,incluir,,True,True,regla,True
+L0560,S1-0764,doi,Sustainable supply chain management using Bi-GRU network optimized by hybrid maritime search and rescue algorithm,2025,si,excluir,E4,excluir,E4,False,False,regla,True
+L0561,S1-0101,doi,"Benchmarking econometric, decomposable additive, and neural network methods for food inflation prediction featuring policy insights",2026,si,incluir,,incluir,,True,True,regla,True
+L0562,S1-1178,doi,Development of an online prediction system for soil organic matter and soil moisture content based on multi-modal fusion,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0564,S1-0365,doi,AgroDualNet: a dual deep learning-based crop disease forecasting and fruit ripening detection,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0565,S1-1963,doi,Real-time detection of rice phenology through convolutional neural network using handheld camera images,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0567,S1-0915,doi,Next-Generation Drought Forecasting: Hybrid AI Models for Climate Resilience,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0568,S1-0678,doi,Optimisation-based weighted ensemble algorithm for predicting prices of spices,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0569,S1-0575,doi,Comparative Analysis Using a Wavelet-enhanced Time Series Approach for Potato Price Modelling,2025,si,incluir,,incluir,,True,True,regla,True
+L0570,S1-1166,doi,Fully automated learning and predict price of aquatic products in Taiwan wholesale markets using multiple machine learning and deep learning methods,2024,si,incluir,,incluir,,True,True,regla,True
+L0571,S1-0834,doi,A Hybrid Model Integrating Variational Mode Decomposition and Intelligent Optimization for Vegetable Price Prediction,2025,si,incluir,,incluir,,True,True,regla,True
+L0572,S1-1418,doi,Machine learning for soybean yield forecasting in Brazil,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0574,S1-0773,doi,Meta-transformer: leveraging metaheuristic algorithms for agricultural commodity price forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0575,S1-0413,doi,"An advanced wide-and-deep learning framework for soybean price forecasting using market, weather, trade, and supply data☆",2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0577,S1-1226,doi,Soil Moisture and Heat Level Prediction for Plant Health Monitoring Using Deep Learning with Gannet Namib Beetle Optimization in IoT,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0578,S1-1212,doi,Model pruning enables localized and efficient federated learning for yield forecasting and data sharing,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0579,S1-1607,doi,Dynamic Maize Yield Predictions Using Machine Learning on Multi-Source Data,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0580,S1-1616,doi,Optimal forecast combination based on PSO-CS approach for daily agricultural future prices forecasting,2023,si,incluir,,incluir,,True,True,regla,True
+L0581,S1-1210,doi,Early Identification of Crop Type for Smallholder Farming Systems Using Deep Learning on Time-Series Sentinel-2 Imagery,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L0582,S1-1083,doi,Agricultural commodity futures prices prediction based on a new hybrid forecasting model combining quadratic decomposition technology and LSTM model,2024,si,incluir,,incluir,,True,True,regla,True
+L0583,S1-0304,doi,Attention-Based Deep Learning Hybrid Model for Cash Crop Price Forecasting: Evidence from Global Futures Markets with Implications for West Africa,2026,si,incluir,,incluir,,True,True,regla,True
+L0584,S1-1329,doi,Effects of data time lag in a decision-making system using machine learning for pork price prediction,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0587,S1-0825,doi,Exploring current trends in agricultural commodities forecasting methods through text mining: Developments in statistical and artificial intelligence methods,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0588,S1-0279,doi,Does media reports on swine diseases improve the prediction accuracy of pork Price fluctuations? Evidence from China,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0591,S1-0383,doi,A Trajectory-Regularized Physics-Informed Hybrid Framework for Specialty Fresh Food Commodity Price Forecasting and Market Stability Monitoring,2026,si,incluir,,incluir,,True,True,regla,True
+L0592,S1-0380,doi,An Empirical Evaluation of BiLSTM-Attention for Chinese Soybean Futures Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0593,S1-0512,doi,WVTF: A Transformer-Based Model Toward Improving Wheat Yield Estimation Under Mode Decomposition Technique,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0594,S1-0081,doi,Dynamic forecasting of beef freshness using multi-step time series analysis of electronic nose signals,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0595,S1-1486,doi,Frontiers: News Event-Driven Forecasting of Commodity Prices,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0597,S1-0585,doi,A Vegetable-Price Forecasting Method Based on Mixture of Experts,2025,si,incluir,,incluir,,True,True,regla,True
+L0598,S1-1852,doi,Assessment of Landsat Based Deep-Learning Membership Analysis for Development of from-to Change Time Series in the Prairie Region of Canada from 1984 to 2018,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0599,S1-1697,titulo,FORECASTING AGRICULTURAL COMMODITY PRICE USING DIFFERENT MODELS: A CASE STUDY OF WIDELY CONSUMED GRAINS IN NIGERIA,2022,si,incluir,,incluir,,True,True,regla,True
+L0600,S1-1237,doi,"Modeling of algal blooms: Advances, applications and prospects",2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0601,S1-0247,doi,The Impact of Occupancy Dynamics on Indoor CO2 Forecasting: A Cross-Scenario Evaluation,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0602,S1-0040,doi,Food Price Prediction in Nigeria: A Comparative Analysis of Linear Regression and Machine Learning Models to Analyze Subsector Price Interdependencies,2026,si,incluir,,incluir,,True,True,regla,True
+L0604,S1-1875,doi,Scalable Crop Yield Prediction with Sentinel-2 Time Series and Temporal Convolutional Network,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0605,S1-0156,doi,Enhancing the Accuracy of Multi-Horizon Potato Price Forecasts through Decomposition-based PatchTST Modelling,2026,si,incluir,,incluir,,True,True,regla,True
+L0606,S1-0559,doi,A study on short-term vegetable price prediction based on the CNN-LSTM-Attention model,2025,si,incluir,,incluir,,True,True,regla,True
+L0607,S1-0334,doi,AI-Driven Trajectory Shape Modeling for Agricultural Price Forecasting in Southeast Asia,2026,si,incluir,,incluir,,True,True,regla,True
+L0608,S1-1155,doi,Soil Data Cube and Artificial Intelligence Techniques for Generating National-Scale Topsoil Thematic Maps: A Case Study in Lithuanian Croplands,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0609,S1-1872,doi,"Ensemble approach based on bagging, boosting and stacking for short-term prediction in agribusiness time series",2020,si,incluir,,incluir,,True,True,fallo_claude,True
+L0610,S1-1927,doi,Assessing the expansion of saline lands through vegetation and wetland loss using remote sensing and GIS,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0611,S1-1150,doi,Region-Farm Crop Planning Through Double Deep Q-Learning Toward Sustainable Agriculture,2024,si,excluir,E4,excluir,E3,False,False,fallo_claude,True
+L0613,S1-0119,doi,From Feature Selection to Forecasting: A Two-Stage Hybrid Framework for Food Price Prediction Using Economic Indicators in Türkiye,2026,si,incluir,,incluir,,True,True,regla,True
+L0614,S1-0498,doi,Frequency-Domain Generative Price Diffusion for Potato Time Series Forecasting in Agricultural Management,2026,si,incluir,,incluir,,True,True,regla,True
+L0615,S1-0286,doi,"Temporal feature engineering for agricultural commodity price forecasting in Nigeria: evaluating machine learning, deep learning and time-series approaches",2026,si,incluir,,incluir,,True,True,regla,True
+L0616,S1-0322,doi,A hybrid SARIMAX-Exponential Smoothing framework for New Zealand food price forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0617,S1-0297,doi,Forecasting Wholesale Prices of Canchan potatoes using artificial intelligence models with data from the Ministry of Agrarian Development and Irrigation of Peru (2020-2025),2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0618,S1-1238,doi,Exogenous variable driven deep learning models for improved price forecasting of TOP crops in India,2024,si,incluir,,incluir,,True,True,regla,True
+L0619,S1-0187,doi,Temperature shocks and food inflation: Multicountry evidence from visual time-series transformers and attention-based feature selection,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0620,S1-0248,doi,Optimal quantum reservoir computing for market forecasting: An application to fight food price crises,2026,si,incluir,,incluir,,True,True,regla,True
+L0621,S1-0580,doi,A Deep Learning-Based Prediction and Forecasting of Tomato Prices for the Cape Town Fresh Produce Market: A Model Comparative Analysis,2025,si,incluir,,incluir,,True,True,regla,True
+L0622,S1-0567,doi,Carbon price prediction based on multidimensional association rules and optimized multi-factor LSTM model,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0623,S1-1412,doi,Anticipating food price crises by reservoir computing,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0624,S1-1053,doi,Prediction of Agricultural Commodity Prices using Big Data Framework,2024,si,incluir,,incluir,,True,True,regla,True
+L0625,S1-0731,doi,"Hybrid forecasting of agricultural commodity prices: Integrating machine learning, time series, and stochastic simulation models",2025,si,incluir,,incluir,,True,True,regla,True
+L0626,S1-0382,doi,MarketDNA: Discrete Market-State Tokenization for Multi-Centre Potato Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0627,S1-0377,doi,Regime-Aware Causal Spectral Graph Learning for Regional Potato Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0628,S1-0041,doi,Early crop type classification and mapping combining remote sensing and ancillary data,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0629,S1-1965,doi,Cotton farming industry development and policy finance support for demand estimation in Aksu,2023,si,excluir,E5,excluir,E3,False,False,regla,True
+L0630,S1-0885,doi,A novel agricultural commodity price prediction model integrating deep learning and enhanced swarm intelligence algorithm,2025,si,incluir,,incluir,,True,True,regla,True
+L0631,S1-1159,doi,AgTech: Volatility Prediction for Agricultural Commodity Exchange Trading Applied Deep Learning,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0632,S1-0420,doi,Symmetry Breaking in Agricultural Commodity Price Forecasting: An Econometrically Grounded Deep Learning Framework,2026,si,incluir,,incluir,,True,True,regla,True
+L0633,S1-0500,doi,Short-Term Agricultural Commodity Price Forecasting: A Metaheuristic-Optimized LSTM-Attention Framework,2026,si,incluir,,incluir,,True,True,regla,True
+L0634,S1-0391,doi,MarketFM: A Self-Supervised Foundation Model for Regional Potato Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0635,S1-0059,doi,Explainable Ensemble Forecasting of Multi-Commodity Agricultural Futures Prices via Reinforcement Learning and Chaotic Evolution Optimization,2026,si,incluir,,incluir,,True,True,regla,True
+L0636,S1-1920,doi,Incorporating Deep Learning and News Topic Modeling for Forecasting Pork Prices: The Case of South Korea,2020,si,incluir,,incluir,,True,True,regla,True
+L0637,S1-0686,doi,Integrating structured and unstructured data for livestock price forecasting: a sustainability study from South Korea,2025,si,incluir,,incluir,,True,True,regla,True
+L0638,S1-0432,doi,Mapping land uses following tropical deforestation with location-aware deep learning,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0639,S1-0243,doi,Drift-Aware Conformal Prediction for Reliable Potato Price Forecasting under Nonstationary Markets,2026,si,incluir,,incluir,,True,True,regla,True
+L0640,S1-0361,doi,Adaptive hedging under climate and market asymmetries: a comparative deep learning and AutoGluon forecasting approach to U.S. and Chinese agricultural futures,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0641,S1-0262,doi,Sentiment-informed forecast-driven portfolio optimization with alternative risk measures and strategic commodity diversification,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L0642,S1-1661,doi,TimeSen2Crop: A Million Labeled Samples Dataset of Sentinel 2 Image Time Series for Crop-Type Classification,2021,si,excluir,E4,excluir,E3,False,False,regla,True
+L0643,S1-1269,doi,Comprehensive commodity price forecasting framework using text mining methods,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0644,S1-0278,doi,A Hybrid Deep Learning Model for Wheat Price Prediction: LSTM-Autoencoder Ensemble Approach with SHAP-Based Interpretability,2026,si,incluir,,incluir,,True,True,regla,True
+L0645,S1-0449,doi,Causal Poly-Spectral Transport Loss for Potato Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0647,S1-0603,doi,PatchTST-DME: Frequency-Aware Transformer for Potato Price Forecasting in Agricultural Management,2025,si,incluir,,incluir,,True,True,regla,True
+L0648,S1-1493,doi,Multi-Scale Price Forecasting Based on Data Augmentation,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0649,S1-1576,doi,Long short-term memory based real-time monitoring of potato slice drying using image chromatic features,2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L0650,S1-0168,doi,Integrating Weather and Potato Price Market Data into AI-Driven Hybrid Models for Climate-Smart Agricultural Forecasting,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0651,S1-0145,doi,GPF-EVMoLE: An ETS-Driven Variable Selection and Mixture-of-Experts Framework for Multi-Step Garlic Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0652,S1-0384,doi,"Do Complex Forecasting Models Beat Simple Benchmarks? A Small-Sample Case Study of Wheat, Corn, and Soybean Prices",2026,si,incluir,,incluir,,True,True,regla,True
+L0653,S1-0842,doi,Hybrid TCN-transformer model for predicting sustainable food supply and ensuring resilience,2025,si,incluir,,incluir,,True,True,regla,True
+L0654,S1-0096,doi,Life cycle carbon accounting and waste valorisation in litchi supply chains for climate-resilient food systems,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0655,S1-1151,doi,Comparison of deep learning models for milk production forecasting at national scale,2024,si,incluir,,incluir,,True,True,regla,True
+L0656,S1-0371,doi,Spatiotemporal self-attention network ST-GranNet for granary temperature prediction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0657,S1-0450,doi,"Responsible scaling of deep learning for sustainable apple disease prediction: an ensemble learning approach using LSTM, transformer, and temporal fusion transformer",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0658,S1-0470,doi,A circular tiered hybrid life cycle assessment and forecasting framework for carbon management in horticultural supply chains,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0659,S1-1179,doi,A deep learning approach using natural language processing and time-series forecasting towards enhanced food safety,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0660,S1-1062,doi,"Premonition Net, a multi-timeline transformer network architecture towards strawberry tabletop yield forecasting",2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0661,S1-1543,doi,Computer vision enables short- and long-term analysis of Lophelia pertusa polyp behaviour and colour from an underwater observatory,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0662,S1-0480,doi,AI-driven smart packaging: enhancing sustainability and cybersecurity in food supply chains,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0663,S1-1625,doi,Paddy Rice Mapping in Thailand Using Time-Series Sentinel-1 Data and Deep Learning Model,2021,si,excluir,E4,excluir,E3,False,False,regla,True
+L0664,S1-0099,doi,Use of Artificial Intelligence in post-harvest losses management: a current insight,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L0665,S1-0688,doi,Modeling Global Warming from Agricultural CO2 Emissions: From Worldwide Patterns to the Case of Iran,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0666,S1-1017,doi,An Innovative Smart and Sustainable Low-Cost Irrigation System for Anomaly Detection Using Deep Learning,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0667,S1-1491,doi,Global warming's grip on agriculture: Strategies for sustainable production amidst climate change using regression based prediction,2024,si,excluir,E4,excluir,E3,False,False,fallo_claude,True
+L0669,S1-1121,doi,Potato Production Forecasting Based on Balance Dynamic Biruni Earth Radius Algorithm for Long Short-Term Memory Models,2024,si,incluir,,incluir,,True,True,regla,True
+L0670,S1-1259,doi,Mitigating the disturbances of events on tourism demand forecasting,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0672,S1-0882,doi,"Leveraging artificial intelligence and advanced food processing techniques for enhanced food safety, quality, and security: a comprehensive review",2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0673,S1-2170,doi,Forecasting Model of Agricultural Products Prices in Wholesale Markets Based on Combined BP Neural Network -Time Series Model,2009,no,incluir,,incluir,,True,True,regla,True
+L0674,S1-2062,doi,Prediction model of agricultural product's price based on the improved BP neural network,2012,no,incluir,,incluir,,True,True,regla,True
+L0675,S1-1940,doi,Forecasting of Vegetable Prices using STL-LSTM Method,2019,si,incluir,,incluir,,True,True,regla,True
+L0676,S1-1628,titulo,Research on the Price Prediction of Agricultural Products Based on GSAA-BP Neural Network,2022,si,incluir,,incluir,,True,True,regla,True
+L0677,S1-2125,doi,Time Series Prediction of Agricultural Products Price Based on Time Alignment of Recurrent Neural Networks,2018,si,incluir,,incluir,,True,True,regla,True
+L0678,S1-0544,doi,Predicting Agricultural Commodity Stock Prices: A Comparison of Statistical Methods and Machine Learning Algorithms,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0679,S1-1263,doi,Research on Food Price Prediction Based on BP Neural Network Optimized by Immune Algorithm-Particle Swarm Optimization Hybrid Algorithm,2024,si,incluir,,incluir,,True,True,regla,True
+L0680,S1-0079,doi,Forecasting Agricultural Commodity Prices using LSTM–GRU Ensemble Networks: Evidence from Indian Crop Markets,2026,si,incluir,,incluir,,True,True,regla,True
+L0681,S1-0592,doi,Intelligent Deep Learning Framework for Real-Time Agricultural Price Prediction using NBEATS-X,2025,si,incluir,,incluir,,True,True,regla,True
+L0682,S1-1282,doi,Demand Forecast of Cold Chain Logistics of Fresh Agricultural Products Based on Deep Learning,2024,si,incluir,,incluir,,True,True,regla,True
+L0683,S1-0397,doi,Machine Learning-Based Agricultural Product Price Fluctuation Prediction and Supply Chain Risk Mitigation Strategies,2026,si,incluir,,incluir,,True,True,regla,True
+L0684,S1-0547,doi,AI-Enhanced Price Forecasting and Hedging Strategies for Agricultural Commodities,2025,si,incluir,,incluir,,True,True,regla,True
+L0685,S1-0913,doi,Deep Learning with LSTM for Agricultural Commodity Price Prediction in Indonesia: From Data Collection to Visual Forecasting,2025,si,incluir,,incluir,,True,True,regla,True
+L0686,S1-1587,doi,The Research on Agricultural Product Price Forecasting Service Based on Combination Model,2020,si,incluir,,incluir,,True,True,regla,True
+L0687,S1-1542,doi,Research of LSTM-RNN Model and Its Application Evaluation on Agricultural Products Circulation,2021,si,excluir,E3,excluir,E4,False,False,regla,True
+L0689,S1-2012,doi,Price forecasting for agricultural products based on BP and RBF Neural Network,2012,no,incluir,,incluir,,True,True,regla,True
+L0690,S1-0787,doi,"Forecasting the Future: Exploring the Effectiveness of SARIMA and LSTM Models for Vegetable Price Prediction in Karachi, Pakistan",2025,si,incluir,,incluir,,True,True,regla,True
+L0692,S1-1559,doi,Price Prediction of Agricultural Products Based on Wavelet Analysis-LSTM,2019,si,incluir,,incluir,,True,True,regla,True
+L0693,S1-1699,doi,Machine Learning for Agricultural Price Prediction: A Case of Coffee Commodity in Vietnam Market,2023,si,incluir,,incluir,,True,True,regla,True
+L0694,S1-1694,doi,Machine Learning Approach for the Prediction of Consumer Food Price Index,2021,si,incluir,,incluir,,True,True,regla,True
+L0696,S1-0655,doi,Precision Price Forecasting for Agricultural Commodities Using AI-Driven Temporal Models,2025,si,incluir,,incluir,,True,True,regla,True
+L0697,S1-2120,doi,Research on automatic classification of agricultural products information based on neural network,2009,no,excluir,E4,excluir,E4,False,False,regla,True
+L0699,S1-0977,doi,Market Intelligence System for Agricultural Commodity Price Forecasting Using Deep Learning,2025,si,incluir,,incluir,,True,True,regla,True
+L0700,S1-1394,doi,Forecasting Severe Weather Impacts on Agricultural Supply Chains Using Multi-Variate Time Series Machine Learning Models,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0701,S1-2173,doi,Agricultural Strategic Commodity Price Forecasting Using Artificial Neural Network,2018,si,incluir,,incluir,,True,True,regla,True
+L0702,S1-2101,doi,Radial basis function model for vegetable price prediction,2013,no,incluir,,incluir,,True,True,regla,True
+L0703,S1-1123,doi,Forecasting Price Prediction for Vegetables and Fruits Using Recurrent Neural Network,2024,si,incluir,,incluir,,True,True,regla,True
+L0705,S1-1817,doi,Exploiting Multivariate LSTM Models with Multistep Price Forecasting for Agricultural Produce in Sri Lankan Context,2020,si,incluir,,incluir,,True,True,regla,True
+L0706,S1-2058,doi,Vegetable price prediction using data mining classification technique,2012,no,incluir,,incluir,,True,True,regla,True
+L0707,S1-0844,doi,"Strategic Food Commodity Price Forecasting Using LSTM and SARIMAX: A Case Study of Bandung City and Bogor Regency, Indonesia",2025,si,incluir,,incluir,,True,True,regla,True
+L0708,S1-0201,doi,Bi-Directional LSTM for Forecasting Agricultural Commodity Prices Using Government Open Data,2026,si,incluir,,incluir,,True,True,regla,True
+L0709,S1-0438,doi,GRU-Based Time-Series Forecasting of Agricultural Commodity Prices Using Market and Climate Data,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0712,S1-0058,doi,Forecasting Food Prices with Transformer Models Using the Informer Approach on WFP Data,2026,si,incluir,,incluir,,True,True,regla,True
+L0713,S1-0588,doi,"Hybrid Statistical–Deep Learning Framework for Modeling Food Price Volatility Using ARIMA, LSTM, and Transformer Networks",2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0714,S1-0281,doi,TCN-Enhanced Ensemble Framework for Short-Term Olericulture Price Forecasting,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0715,S1-2161,doi,Effect of Magnitude Differences in the Raw Data on Price Forecasting Using RBF Neural Network,2012,no,incluir,,incluir,,True,True,fallo_claude,True
+L0716,S1-1380,doi,Deep Learning for Predicting Food Commodity Prices in Traditional Markets,2024,si,incluir,,incluir,,True,True,regla,True
+L0719,S1-0457,doi,A Hybrid Attention-Based Framework for Multivariate Agricultural Price Forecasting and Robust Anomaly Detection,2026,si,incluir,,incluir,,True,True,regla,True
+L0721,S1-1489,doi,EMD-TCN-TimeGAN: A Data Augmentation Model for Enhancing the Accuracy of Agricultural Product Price Prediction,2024,si,incluir,,incluir,,True,True,regla,True
+L0722,S1-1386,doi,Predicting Wheat Yield Using Sequential and Deep Convolutional Neural Networks,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0725,S1-2011,doi,Vegetable Price Prediction Based on PSO-BP Neural Network,2015,no,incluir,,incluir,,True,True,regla,True
+L0728,S1-2100,doi,Developing neural networks to forecast agricultural commodity prices,1992,no,incluir,,incluir,,True,True,regla,True
+L0729,S1-1848,doi,Gum Rosin Price Forecasting Using A Hybrid ARIMA — LSTM Model,2022,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0731,S1-1424,doi,Forecasting Vegetable Price Prediction Using GC-Attention Based- LSTM Approach,2023,si,incluir,,incluir,,True,True,regla,True
+L0732,S1-2087,doi,Neural Networks for Food Export Gain Forecasting,2018,si,incluir,,incluir,,True,True,regla,True
+L0733,S1-1630,doi,A Neuro Fuzzy System Based Inflation Prediction of Agricultural Commodities,2020,si,incluir,,incluir,,True,True,regla,True
+L0735,S1-0803,doi,Fair Price Prediction of Vegetables for Farmers Using Machine Learning,2025,si,incluir,,incluir,,True,True,regla,True
+L0736,S1-0775,doi,Federated Learning-Powered Hybrid Model for Crop Prediction: Combining Graph Neural Networks with RNNs,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0737,S1-1389,doi,Crop Yield Prediction based on Attention-LSTM Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0739,S1-2051,doi,Developing crop price forecasting service using open data from Taiwan markets,2015,no,incluir,,incluir,,True,True,regla,True
+L0741,S1-1285,doi,Evaluation of Prediction Accuracy in ARIMA and LSTM Algorithms for Agricultural Commodity Prices,2024,si,incluir,,incluir,,True,True,regla,True
+L0744,S1-1495,doi,A Comparison of Predictive Models for Rice Imports in Iraq: Artificial Neural Networks vs. Traditional Techniques,2023,si,incluir,,incluir,,True,True,regla,True
+L0747,S1-0942,doi,Development of AI-ML Based Models for Predicting Prices of Agri-Horticultural Commodities,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0749,S1-1148,doi,Time Series Forecasting of Agricultural Products Sale Using Deep Learning,2023,si,incluir,,incluir,,True,True,regla,True
+L0750,S1-2179,doi,Forecasting Agricultural Production via Generalized Regression Neural Network,2008,no,incluir,,incluir,,True,True,regla,True
+L0751,S1-1909,doi,Machine Learning based Prediction of GDP using FAO Agricultural Data Set for Hungary,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0752,S1-1371,doi,An Artificial Neural Network Model to Forecast Grain Crops in North-Kazakstan Agricultural Experimental Station,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0754,S1-1339,doi,Predictive Analytics for Agricultural Futures: Modelling and Forecasting Net Exports of Commodities,2024,si,incluir,,incluir,,True,True,regla,True
+L0755,S1-1484,doi,AI-Driven Soil Moisture Forecasting for Enhanced Precision Agriculture,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0758,S1-0852,doi,Neuromorphic Sensing and Temporal Neural Networks: A Novel Approach for Early Detection of Plant Diseases,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0759,S1-1671,doi,Multivariate Time Series Forecasting Based Cloud Computing For Consumer Price Index Using Deep Learning Algorithms,2020,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0760,S1-0831,doi,Weather Temperature Time Series Analysis and Forecasting in the Mississippi Delta,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0761,S1-1421,doi,A Review of Machine Learning Applications in Predicting Agricultural Commodity Prices,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0762,S1-0675,doi,Deep Learning-Based Price Prediction of Red Bird’s Eye Chili: An LSTM Approach with Hyperparameter Variation,2025,si,incluir,,incluir,,True,True,regla,True
+L0763,S1-0521,doi,A Machine Learning Approach to Short-Term Price Forecasting of Agricultural Crops in India,2025,si,incluir,,incluir,,True,True,regla,True
+L0765,S1-1262,doi,Predicting Rainfall Using an Artificial Neural Network-Based Model,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0767,S1-0716,doi,On the Forecasting of Market Prices for Agricultural Commodities,2025,si,incluir,,incluir,,True,True,regla,True
+L0768,S1-1161,doi,"Comparison of Training Function, Adaption Learning Function, and Transfer Function of Hidden Layers in Artificial Neural Network in Weather Prediction",2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0769,S1-1140,doi,Harvesting Insights: Predicting Vegetable Prices with Hybrid CLA-Conv BiGRU Techniques,2024,si,incluir,,incluir,,True,True,regla,True
+L0770,S1-0800,doi,A Hybrid Approach for Crop Prediction Using Bi-Directional LSTM-RNN,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0773,S1-0044,doi,Deep Learning Based Vegetable Price Forecasting for Nepalese Markets: An STL Attention LSTM Approach,2026,si,incluir,,incluir,,True,True,regla,True
+L0775,S1-1550,doi,Data Analysis and Soybean Price Intelligent Prediction Model Based on LSTM Neural Network,2021,si,incluir,,incluir,,True,True,regla,True
+L0777,S1-1701,doi,Temperature Prediction Based on Integrated Deep Learning and Attention Mechanism,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0778,S1-1117,doi,A Novel Approach for Crop Yield Prediction based on Hybrid Deep Learning Approach,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0780,S1-1742,doi,Traceability system using IoT and forecasting model for food supply chain,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0782,S1-1373,doi,Demand Forecasting for Daily Retail Orders in Fresh Food Market,2023,si,incluir,,incluir,,True,True,regla,True
+L0787,S1-0326,doi,Intelligent Agricultural Product Quality Monitoring System Leveraging Sensor Network Data,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0789,S1-1959,doi,Improved Time Series Prediction Using LSTM Neural Network for Smart Agriculture Application,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0790,S1-2187,doi,Wavelet network model for reference crop evapotranspiration forecasting,2007,no,excluir,E3,excluir,E3,False,False,regla,True
+L0792,S1-1081,doi,Fine-Grained Agricultural Facility Power Forecasting Based on Empirical Mode Decomposition,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0797,S1-0744,doi,Computational Intelligence and Image Processing in Quality Evaluation of Agricultural Products,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0804,S1-1201,doi,Management of Intelligent Detection and Growth Cycle Prediction Model for Fruit and Vegetable Growth Based on Deep Learning,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0807,S1-0928,doi,Digital Twin for Predictive Modelling in Smart Farming Based on Ensemble Neural Network Algorithm,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0808,S1-0862,doi,Deep Learning for Precise Crop Yield Prediction: A Comprehensive Data-Driven Agricultural Review,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0810,S1-1892,doi,Sequence to Sequence Deep Learning Architecture for Forecasting Temperature and Humidity inside Closed Space,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0811,S1-1905,doi,An Ensemble of CNN-LSTMs for Temperatures Forecasting from Bangladesh Weather Dataset,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0812,S1-1183,doi,Comparative Study of ARIMAX and BP Neural Network Models in the Prediction of Spodoptera Frugiperda Occurrence,2023,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0814,S1-1012,doi,Agro Gen-Next,2023,si,incluir,,incluir,,True,True,fallo_claude,True
+L0815,S1-1749,doi,"Comparison of ARIMA and LSTM in Forecasting the Retail Prices of Vegetables in Colombo, Sri Lanka",2022,si,incluir,,incluir,,True,True,regla,True
+L0818,S1-0409,doi,Federated Blockchain and Hybrid Deep Learning Framework FB-HDL for Secure and Transparent Agricultural Trading,2026,si,excluir,E4,excluir,E4,False,False,regla,True
+L0821,S1-1635,doi,Prediction of Microclimate Parameters for Application in Precision Agriculture,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0823,S1-0412,doi,A Smart Agricultural Analytics and E-Commerce Framework for Daily Commodity Price Prediction Using Hybrid Arima-Lstm With Improved Timegan,2026,si,incluir,,incluir,,True,True,regla,True
+L0827,S1-0359,doi,A Prediction Model to Forecast Ragi Price in Southern Parts of India Using Time Series and Machine Learning Algorithm,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0828,S1-1036,doi,Design of agricultural irrigation monitoring system based on IOT cloud platform,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0830,S1-0854,doi,Evaluation of Hybrid Deep Learning Models for Forecasting Chicken Egg Prices in Indonesia,2025,si,incluir,,incluir,,True,True,regla,True
+L0833,S1-0584,doi,"AI-Powered Yield Prediction: Comparing Hybrid, CNN, and LSTM Architectures in Intelligent Farming",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0836,S1-1737,doi,Pork Price Forecast Based on the Comparison of KPCA-ARIMA-LSTM and DBN Multi-Model,2021,si,incluir,,incluir,,True,True,regla,True
+L0837,S1-1323,doi,Deep Learning Based Crop Yield Prediction and Disease Identification,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0839,S1-2196,doi,Analysis on RBF Neural Networks of Prediction to Weak Electrical Signals,2008,no,excluir,E3,excluir,E3,False,False,regla,True
+L0840,S1-1867,doi,Convlstm Neural Network for Rice Field Classification from Sentinel-1A Sar Images,2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L0841,S1-2189,doi,Prediction to the Weak Electrical Signal in Chrysanthemum by RBF Neural Networks,2007,no,excluir,E3,excluir,E3,False,False,regla,True
+L0847,S1-2063,doi,Weak electrical signals of the jasmine processed by RBF neural networks forecast,2010,no,excluir,E3,excluir,E3,False,False,regla,True
+L0849,S1-0405,doi,Krishimitra: A Vision for Predicting Agricultural Commodity Prices in India: Using Single-Layer Transformer Convolutional Encoder (STCE),2026,si,incluir,,incluir,,True,True,regla,True
+L0850,S1-0973,doi,A Study on Supply Chain Management Prediction Based on Machine Learning and Deep Learning Approach,2025,si,excluir,E1,excluir,E3,False,False,fallo_claude,True
+L0852,S1-0613,doi,LSTM and XGBoost Hybrid Model for Forecasting Agricultural Productivity and Economic Viability in Intercropping Systems,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0854,S1-1025,doi,Multi-Scale Classification of Sentinel-2 Images for Land Cover Mapping Using Two-Branch Convolutional Neural Network,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0855,S1-0393,doi,Hybrid Deep Learning-Based Drought Prediction Model Using CNN-LSTM and Comparative Analysis with Machine Learning Models,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0857,S1-0566,doi,"Harnessing 3D-CNN, GRU, and Attention Mechanisms for Next-Generation Crop Yield Forecasting",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0858,S1-2024,doi,Forecast of RBF Neural Networks to Weak Electrical Signals in Plant,2009,no,excluir,E3,excluir,E3,False,False,regla,True
+L0859,S1-1687,doi,Multi-Objective Ensemble Model for Short-Term Price Forecasting in Corn Price Time Series,2019,si,incluir,,incluir,,True,True,regla,True
+L0860,S1-1013,doi,Research on Maize Yield Prediction Model Based on CNN-LSTM-PSO,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0861,S1-2071,titulo,RBF neural networks prediction on weak electrical signals in Catharanthus roseus,2008,no,excluir,E3,excluir,E3,False,False,regla,True
+L0863,S1-1067,doi,Methodology and Technology of Using Neural Networks in Agriculture,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0864,S1-0811,doi,Understanding the Trends in Indian CPI and Inflation: Forecasting the Future Values Using Machine Learning Model,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0865,S1-0531,doi,A Comparative Study for Effectiveness of Different Artificial Intelligence Models for Thai Lettuce Price Prediction,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0866,S1-1124,doi,Research on Salt Pool Ion Concentration Prediction Model Based on LSTM and Attention Mechanism,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0868,S1-1197,doi,Forecasting Malaysian Palm Oil Futures Using Random Forest and LSTM Networks: Enhanced Predictive Modeling with Climate-Based Parameters,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L0870,S1-1715,doi,Meta-Learning Based Adaptive Crop Price Prediction for Agriculture Application,2021,si,incluir,,incluir,,True,True,regla,True
+L0871,S1-1422,doi,Design of IoT and Machine Learning based Model for Crop Prediction and Fruit Ripeness Detection,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L0872,S1-0705,doi,Optimizer Exploration on Long Short-Term Memory Architecture for Dry Bean Soybean Price Movement Prediction,2025,si,incluir,,incluir,,True,True,regla,True
+L0873,S1-1774,doi,A backpropagation neural network algorithm in agricultural product prices prediction,2021,si,incluir,,incluir,,True,True,regla,True
+L0877,S1-1114,doi,Analysing Various Models for Onion Seed Germination Prediction Using Machine Learning,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0878,S1-0553,doi,"Integrating CNN2D, BiGRU, and Self-Attention for Robust Demand Forecasting in Perishable Supply Chains",2025,si,incluir,,incluir,,True,True,regla,True
+L0881,S1-1966,doi,On Building Real Time Intelligent Agricultural Commodity Trading Models,2022,si,incluir,,incluir,,True,True,fallo_claude,True
+L0884,S1-0799,doi,Region-based Crop Yield Prediction using a Transformer-CNN Hybrid Model for Agricultural Forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0888,S1-0922,doi,Cotton Crop Mapping in Western Bahia Using RNN and Transformer Models on Planet NICFI Spectrotemporal Time Series,2025,si,excluir,E4,excluir,E3,False,False,regla,True
+L0891,S1-0525,doi,Application of Deep Learning in Meteorological Observation Datas Prediction: A Comprehensive Review,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L0894,S1-1906,doi,Crop Yield Estimation Using Multi-Source Satellite Image Series and Deep Learning,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L0895,S1-1894,doi,Systematic Literature Review on Crop Yield Prediction using Machine & Deep Learning Algorithm,2022,si,excluir,E1,excluir,E1,False,False,regla,True
+L0898,S1-1778,doi,Study on Machine-Learning Algorithms in Crop Yield Predictions specific to Indian Agricultural Contexts,2021,si,excluir,E3,excluir,E3,False,False,regla,True
+L0899,S1-2172,doi,RBF neural networks analysis on electrical signal in Chrysanthemum coronarium,2010,no,excluir,E3,excluir,E3,False,False,regla,True
+L0901,S1-0611,doi,Optimizing Cotton Yield Forecasting With Deep Learning and Multispectral Remote Sensing,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0902,S1-0898,doi,Price Forecasting for Vegetables using SARIMA-LSTM and Multitask Learning,2025,si,incluir,,incluir,,True,True,regla,True
+L0904,S1-1372,doi,Synergy of High-Resolution Optical and Time Series SAR Data for Extracting Crop Planting Structure,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0905,S1-1895,doi,Machine Learning Based Predictive Analytics For Agriculture Inventory Management System,2022,si,incluir,,incluir,,True,True,regla,True
+L0906,S1-0864,doi,Robust Forecasting Framework for Agricultural Markets Using LSTM and ARIMA Hybridization,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0907,S1-1333,doi,Implementing and Analyzing RNN for Predicting Nutrient Requirements in Agricultural Products,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0909,S1-0828,doi,Research on Soil Moisture Retrieval Methods Based on Remote Sensing Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0910,S1-2168,doi,Neural networks prediction of electrical signals at xylem in Osmanthus fragrans,2010,no,excluir,E3,excluir,E3,False,False,regla,True
+L0911,S1-1693,doi,Efficient Deep Learning Algorithm for Diagnosing the Flora Diseases,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0912,S1-0684,doi,AgriTraceNet: A Deep Learning and Blockchain Synergy for Intelligent Food Quality Verification,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0914,S1-0639,doi,Neural Network-based Predictive Models for Accurate Crop Yield Forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0915,S1-1363,doi,A random forest-based machine learning algorithm for predicting onion whole sale price,2024,si,incluir,,incluir,,True,True,regla,True
+L0916,S1-0944,doi,Crop Yield Prediction using Hybrid Deep Learning and Geo-Spatial Data Integration,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0917,S1-0378,doi,DeepRTMTransfer: A Deep Learning Framework Combining PROSAIL and SCOPE Inverted Time-Series Traits for Grain Protein Content Estimation Under Multiple Environmental Stresses,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0918,S1-1459,doi,Predicting Crops Based on Soil and Environmental Characteristics Using ARIMA and LSTM Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0920,S1-0404,doi,Data Driven Crop Recommendation and Yield Prediction for Enhanced Fertilizer Efficiency and Seasonal Planning,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0923,S1-0078,doi,A Robust Deep Learning Architecture for Weather Prediction using CNN–BiLSTM with Attention,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0925,S1-1474,doi,A Machine Learning-based Agricultural Yield Forecasting System for Predicting Crop/Plant Yield before Planting the Crops/Plants,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0926,S1-1919,doi,Study on Rainfall Prediction of Yibin City Based on GRU and XGBoost,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L0927,S1-1402,doi,Disclosing the Potential of Deep Learning in Cassava Leaf Disease Analysis by using CNN and Neural Networks Approach,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0929,S1-0310,doi,Integrating LSTM Forecasting with NLP Chatbots for Fair Agricultural Markets,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L0931,S1-0415,doi,Research on Forecasting the Demand Scale of Key Materials for Power Grids Based on LSTM,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0935,S1-0930,doi,DL Powered Seasonal Crop Recommendation Using Weather Prediction and Soil Analysis for Sustainable Agriculture in the Cauvery Delta Region,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0937,S1-1315,doi,Proposed Agricultural Internet of Things (AIoT) Based Intelligent System of Disease Forecaster for Agri-Domain,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0938,S1-1215,doi,Analysis of Neural Network Algorithm in Comparison to Multiple Linear Regression and Random Forest Algorithm,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0939,S1-0083,doi,ShelfNet: Dynamic Shelf-Life Modeling for Fruits and Vegetables using LSTM and IoT Sensors,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0941,S1-0838,doi,Integrated Deep Learning Framework for Precision Crop Yield Prediction Using Satellite Imagery and Real-Time Environmental Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0943,S1-1352,doi,Development of a Neural Network System for Predicting Topsoil Moisture Using Remote Sensing and Rainfall Forecast Data,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0944,S1-1685,doi,Effect of Kernel in Support Vector Regression Method to Predict Surabaya Consumer Price Index Trend,2021,si,excluir,E5,excluir,E3,False,False,fallo_claude,True
+L0945,S1-0681,doi,A Hybrid Transformer Framework for Crop Yield Forecasting Using Multispectral and Climatic Time-Series Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0946,S1-2095,doi,Research on the prediction method of grain yield basing on the BP network in Jilin province,2013,no,excluir,E3,excluir,E4,False,False,regla,True
+L0950,S1-1131,doi,A Deep Learning Data Fusion Approach for Modeling Land use in Smallholder Agriculture Systems,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0951,S1-0690,doi,"Intelligent Forecasting of Agricultural Markets using Ensemble of ARIMA, Prophet, LSTM, and GARCH",2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L0954,S1-1376,doi,Research on the Application of Big Data Technology in the Simulation Design of Mathematical Models for Agricultural Economic Analysis,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0958,S1-0997,doi,CNN-LSTM Model for Cotton Yield Prediction Using Remote Sensing Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0960,S1-0819,doi,Deep Stacking Ensemble with Stacked LSTM and SVR for Analysis and Forecasting: A Case Study of Rice Price in East Java,2025,si,incluir,,incluir,,True,True,regla,True
+L0961,S1-1703,doi,Deep Learning with Long Short-Term Memory Networks for Air Temperature Predictions,2019,si,excluir,E3,excluir,E3,False,False,regla,True
+L0962,S1-1040,doi,A dynamic short-range animal migration forecast model based on weather radar network,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L0963,S1-1415,doi,Crop Yield Prediction Using AI: A Review,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L0966,S1-1074,doi,A Deep Learning Approach Based on Lstm Network for Agriculture Sensor Missing Data Prediction,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L0967,S1-0865,doi,AI-Powered Demand Forecasting to Reduce Overproduction and Food Waste in the Agri-Food Supply Chain,2025,si,incluir,,incluir,,True,True,regla,True
+L0968,S1-0572,doi,Soil Moisture Prediction Based on RoPE and Physical Condition Constraints Using Transformer for Precision Agriculture,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0970,S1-0671,doi,Predicting Retail Rice Prices Using Machine Learning,2025,si,incluir,,incluir,,True,True,regla,True
+L0972,S1-0400,doi,Stochastic Modelling for Tomato Price Forecasting,2026,si,incluir,,incluir,,True,True,regla,True
+L0974,S1-0743,doi,Enhanced Crop Yield Predictions Amid Climate Change to Improve Agriculture With SwinTrans-Att Based Model,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0975,S1-0545,doi,LSTM-RNN: An Ensemble Machine Learning Approach for Crop Prediction based on Soil and Weather Properties,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0976,S1-0958,doi,Android-Based Plant Leaf Disease Prediction Using CNN MobileNet Model,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0978,S1-0052,doi,Crop Disease Detection in Bangladesh Using ConvNeXt-Tiny and Conventional CNN with Grad-CAM Interpretability,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L0979,S1-1399,doi,STL-BiLSTM-Based Segmental Prediction Model for Wheat NDVI,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L0989,S1-0625,doi,An Extensive Analysis of Deep Learning for Plant Disease Prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0993,S1-0926,doi,Predicting Agricultural Productivity in Bangladesh using Economic and Environmental Indicators,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0994,S1-0905,doi,Hybrid Machine Learning Approaches for Agronomic Price Prediction Using Multi-Source Data,2025,si,incluir,,incluir,,True,True,regla,True
+L0995,S1-1534,doi,Toward Big Data Manipulation for Grape Harvest Time Prediction by Intervals’ Numbers Techniques,2020,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L0996,S1-0732,doi,Integrating Artificial Neural Network-PROSAIL With Sentinel-2 to Monitor Crop Traits Dynamics and Nitrogen Status,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L0998,S1-2093,doi,Metaheuristic Algorithms Based Crop Classification,2018,si,excluir,E4,excluir,E3,False,False,regla,True
+L1000,S1-1168,doi,Sustainable farming solutions: ai-based crop suitability prediction for agriculture,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1001,S1-0653,doi,Ordinary Differential Equation-Based Approach for Early Detection of Infected Rice Seeds from Daily Temperature Time Series,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1002,S1-1014,doi,Research on Root Zone Soil Moisture Prediction Based on AGConvSED-BiGRU,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1003,S1-1266,doi,Predictive Analytics in Agriculture: Machine Learning for Farm Suitability Evaluation,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1007,S1-0643,titulo,Crop Yield Prediction Using Machine Learning,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1010,S1-0261,doi,Research on the Application of Big Data Deep Learning in Traceability and Risk Assessment in Clean Label Certified Food Supply Chains,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1011,S1-0816,doi,Optimizing Farming Solutions: Leveraging IoT for Optimal Commodity Storage and AI for Price Analysis,2025,si,incluir,,incluir,,True,True,fallo_claude,True
+L1013,S1-0840,doi,Long-Term Prediction of Ozone Concentration Based on GAT-xLSTM,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1014,S1-0999,doi,"Hybrid Rainfall Prediction: Combining Thornthwaite Method, ANN, and Model Interpretability with Lime and Shap",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1015,S1-1849,doi,Fuzzy-based Deep Reinforcement Learning for Frost Forecasting in IoT Edge-enabled Agriculture,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1016,S1-1859,doi,An Optimal Bidirectional Gated Recurrent Neural Network Model for Crop Yield Prediction,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1017,S1-1188,doi,Machine Learning-based Rainfall Prediction on Indian Agriculture Land,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1018,S1-0616,doi,Crop Price Prediction and Plant Disease Detection System,2025,si,excluir,E5,excluir,E5,False,False,fallo_claude,True
+L1019,S1-0043,doi,CROPSIGHT: Smart Crop Delivery with AI-Based Price and Quality Intelligence,2026,si,excluir,E4,excluir,E5,False,False,fallo_claude,True
+L1022,S1-1755,doi,Deep Learning Based Yield Prediction Model To Predict The Yield of Paddy In Cauvery Delta Region,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1024,S1-1488,doi,Plant Disease Identification Tracking and Forecasting Using Machine Learning,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1026,S1-1341,doi,Machine Learning Algorithm for Predicting Soil Classification using Smart Agriculture,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1030,S1-0982,doi,Integrated Deep Neural Networks and Ensemble Models for Accurate Soil Moisture Prediction and Fertilizer Guidance,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1031,S1-0622,doi,Early Fusion of Discrete Wavelet Transform Features and Convolutional Neural Networks for Precise Detection of Apple Plant Diseases,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1032,S1-0822,doi,Prediction of Fertility of a Soil Using ANN: A Computational Intelligence Approach,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1033,S1-0595,doi,Balancing Pesticides Production and Environmental Agricultural Farming,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1034,S1-1344,doi,"Precipitation Prediction Based on ICEEMDAN-VMD and CNN-BiLSTM-AT Models: A Case Study in Lanzhou, Gansu",2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1036,S1-0689,doi,Forecasting CO2 Emissions in the Agricultural Sector: A Comprehensive Analysis Using Statistical and Machine Learning Models,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1037,S1-1187,doi,Deep Learning for Farmland Assessment and Developing an Automatic Crop Recommendation System Using GCN,2024,si,excluir,E4,excluir,E3,False,False,regla,True
+L1038,S1-1779,doi,Enhancing Fresh Produce Yield Forecasting Using Vegetation Indices from Satellite Images,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1039,S1-1404,doi,Rice Yield Monitoring Using Satellite Data and AI for Food Security and Sustainable Landscapes in Myanmar,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1040,S1-0965,doi,Role of Machine Learning Techniques in Agriculture to Enhance Crop Production,2025,si,excluir,E1,excluir,E3,False,False,fallo_claude,True
+L1041,S1-0190,doi,Explainable AI-Based Crop Price Prediction Model for Robust Stakeholder Decision-Making,2026,si,incluir,,incluir,,True,True,regla,True
+L1042,S1-1248,doi,Enhancing Sustainable Agriculture Through Smart Architecture: An Adaptive Neuro-Fuzzy Inference System with XGBoost Model,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1043,S1-0476,doi,Wheat Yield Prediction Using Advanced Deep Learning Algorithms,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1047,S1-2055,doi,Processing on Information Fusion of Weak Electrical Signals in Plants,2010,no,excluir,E3,excluir,E3,False,False,regla,True
+L1049,S1-0813,doi,Crop Recommendation System with Weather Prediction to Enhance Agricultural Productivity in Indonesia,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1053,S1-0037,doi,"Cropshield-Net: A Deep Learning Framework for Early-Stage Crop Disease Detection and Prevention Aligned with UN Sustainable Development Goals 2, 13, and 15",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1054,S1-1265,doi,Exploring Crop Yield Prediction with Remote Sensing Imagery and AI,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1055,S1-1811,doi,Prediction of perishable goods deliveries by GRU neural networks for reduction of logistics costs,2021,si,incluir,,incluir,,True,True,fallo_claude,True
+L1056,S1-0940,doi,Advancing Agricultural Sustainability: Machine Learning-Driven Insights for Optimized Crop Yield Forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1059,S1-0381,doi,An Efficient GPU-Based Crop Quality Forecasting Framework Using ResNet-101 and RFXGBoost,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1060,S1-0111,doi,AI-Enhanced Deep Learning for Leaf Disease Classification and Pesticide Recommendation: An Ample Review and Framework,2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L1064,S1-1662,doi,Maturity recognition of citrus fruits by Yolov4 neural network,2021,si,excluir,E4,excluir,E3,False,False,regla,True
+L1068,S1-0857,doi,"California Crop Yield Benchmark: Combining Satellite Image, Climate, Evapotranspiration, and Soil Data Layers for County-Level Yield Forecasting of Over 70 Crops",2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1071,S1-1052,doi,Plant Detection and Counting using Yolo based Technique,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L1075,S1-2001,doi,Winter Wheat Yield Estimation with Ground Based Spectral Information,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L1077,S1-1379,doi,Crop Yield Prediction Using Spatio Temporal CNN and Multimodal Remote Sensing,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1078,S1-1932,doi,Review on Crop Yield Prediction with Deep Learning and Machine Learning Algorithms,2022,si,excluir,E1,excluir,E1,False,False,regla,True
+L1080,S1-1680,doi,Rainfall Prediction for Enhancing Crop-Yield based on Machine Learning Techniques,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1086,S1-0556,doi,Weather Prediction for Agricultural Application Using Deep Learning Model,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1089,S1-0102,doi,Using ENSO Climate Anomalies and Socio-Economic Indicators to Predict Geopolitical Instability: A Comparative Machine Learning Method,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1091,S1-1154,doi,Novel hybrid classifier synergizing 3D_2D CNN with Support Vector Machine to enhance Hyperspectral image classification,2023,si,excluir,E4,excluir,E3,False,False,regla,True
+L1092,S1-0360,doi,Multi-Modal Deep Learning for Early Detection of Human and Plant Diseases using Image and Sensor Data,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1095,S1-0510,doi,A Comprehensive Analysis of Machine Learning Techniques for Crop Yield Prediction Using Remote Sensing Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1098,S1-0529,doi,"AGRIConnect: Bridging Crop Price Prediction, Guidance and Market Access",2025,si,incluir,,incluir,,True,True,regla,True
+L1100,S1-0484,doi,Next-Generation Hybrid AI Models for Crop Yield Prediction with Explainable Insights and Real-Time Adaptive Capabilities,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1103,S1-1624,doi,Crop Yield Prediction based on Feature Selection and Machine Learners: A Review,2022,si,excluir,E1,excluir,E1,False,False,regla,True
+L1109,S1-0582,doi,Crop Yield Prediction with Suitable Fertilization Using Deep Learning,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1111,S1-0590,doi,Decision Support System for Crop Management using Convolutional Neural Network,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1120,S1-1615,doi,Decision-Making Platform for SMART Plantation Agriculture Using Machine Learning and Image Processing,2022,si,excluir,E4,excluir,E3,False,False,regla,True
+L1121,S1-0839,doi,AI for Sustainable Agriculture: Optimizing Crop Selection and Yield Forecasting in Climate-Adverse Regions,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1123,S1-0717,doi,Wheat Yield Prediction: The Case Study Of Ahmedabad District Using Multi-Source Data And Deep Learning,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1125,S1-0522,doi,Integrating Country Clustering with Hybrid Graph-Spectral Forecasting of Agri-Food $\text{CO}_{2}$ Emissions: A Bangladesh Case Study,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1128,S1-2147,doi,Automation of biotechnological objects,2016,no,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1132,S1-1420,doi,Precision Agriculture: Deep and Machine Learning Approaches for Crop Disease Predictions,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1133,S1-1236,doi,"Enhancing Crop Productivity: Integrated Solutions for Crop Yield, Crop Recommendation, and Crop Disease Management",2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1135,S1-1249,doi,Forecasting of Tomato prices and yield based on season and weather using LSTM and Arima algorithms,2024,si,incluir,,incluir,,True,True,fallo_claude,True
+L1138,S1-0505,doi,A Comparative Analysis of Membership Functions for Optimizing ANFIS-Based Oyster Mushroom Production Forecasting,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1141,S1-1629,doi,Multi-source Meteorological Observation Data Quality Control Algorithm Based on Data Mining,2020,si,excluir,E3,excluir,E3,False,False,regla,True
+L1142,S1-0368,doi,An Evaluation of Soil Temperature Predictions Based on the Long Short-Term Memory Model and Remote Sensing Data,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1145,S1-1750,doi,Cascaded Downscaling–Calibration Networks for Satellite Precipitation Estimation,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1146,S1-0060,doi,Anomaly-Attention Augmented Long Short-Term Memory Framework for Pest Prediction System,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1151,S1-0869,doi,Deep Reinforcement Learning-Based Precision Irrigation for Ideal Water Use in Arid Areas,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1154,S1-1200,doi,Indian French Bean Varieties: CNN vs. Decision Trees Model Analysis,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1155,S1-0910,doi,IoT-Enabled Smart Farming for Real-Time Weather Forecasting and Crop Health Monitoring Using Hybrid GRU-CNN Models,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1160,S1-1034,doi,Optimizing Water Irrigation in Agriculture: Harnessing Bi-GRU Networks for Smart and Sustainable Crop Management,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1163,S1-1127,doi,Performance Improvement of Regional Agricultural Forecasts with PECNET and State-Space Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1169,S1-0632,doi,Temperature Prediction Using Bidirectional LSTM With Attention Mechanism,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1172,S1-1174,doi,Enabling Water Management System for Agriculture Using a Low Cost Approach,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1174,S1-0198,doi,"A Unified AI-Powered Agricultural Support System: Crop Prediction, Weather Analysis, and Farmer-Centric Advisory Services",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1176,S1-0534,doi,Agriassist - Smart Agriculture Chatbot,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1177,S1-1748,doi,Transfer Learning Techniques For Improving The Quality Of Prediction In Crop Yield,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1179,S1-1804,doi,DeepFarm: AI-Driven Management of Farm Production using Explainable Causality,2022,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1182,S1-1470,doi,IBM-NASA Geo-Spatial Model Prithvi 100M for Predicting Agricultural Machinery Demand,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1185,S1-0048,doi,Smart IoT-Enabled Precision Irrigation System with AI-Driven Predictions,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1186,S1-0008,doi,Integrated IoT and Deep Learning Architecture for Real-Time Crop Stress Detection and Irrigation Optimization,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1188,S1-1283,doi,Temperature Variation Modelling in Mushroom Growing Hall with IAN-Bidirectional GRU Model,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1193,S1-1321,doi,Incorporating Meteorological Data and Pesticide Information to Forecast Crop Yields Using Machine Learning,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1195,S1-1252,doi,A Study on the Design of a Melon Fruit Size Prediction System Using GDD and Integrated Solar Radiation,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1197,S1-0208,doi,Research on Anomaly Detection Model Based on Time Series,2026,si,excluir,E4,excluir,E4,False,False,regla,True
+L1199,S1-0366,doi,A Deep Learning-Driven IoT-Cloud Framework for Real-Time Irrigation Monitoring and Automation,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1206,S1-1893,doi,Monocot Crop Yield Prediction using Sentinal-2 Satellite Data,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1209,S1-0934,doi,Leveraging ResNeXt50 and LSTM for Enhanced Plant Disease Detection,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1211,S1-1914,doi,"Drone-based Detection and Geo-Mapping of Wastes, Weeds and Diseases in Plants using Deep Learning",2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1213,S1-0626,doi,Design and Development of Agro-Climatic Conditions using Machine and Deep Learning Algorithms,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1215,S1-0933,doi,AI-Driven Dynamic Water Resource Prediction and Optimization Algorithms for Precision Irrigation,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1221,S1-0792,doi,AI-Powered Precision Agriculture: Integrating Smart Systems for Sustainable Yield Forecasting and Climate Resilience,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1222,S1-1609,doi,Deep Reinforcement Learning with Modified Reward Function for Crop Yield Prediction,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1224,S1-0231,doi,Crop Yield Prediction Using Data Light Sensors Data with Linear Regression and LSTM Crop Yield Prediction on Smart Farming Sensor Data,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1225,S1-1723,doi,Prediction of Wheat Yield in Henan Province Based on xDeepFM Algorithm,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1227,S1-0739,doi,Optimizing Fertilizer Application in Precision Agriculture Using Deep Learning and Soil Sensor Data,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1228,S1-0149,doi,Hybrid Crop Recommendation System Integrating Soil–Climate Suitability and Market-Aware Overproduction/Shortage Detection,2026,si,excluir,E3,excluir,E4,False,False,regla,True
+L1231,S1-1553,doi,An Empirical Study of Crop Yield Prediction Using Reinforcement Learning,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1232,S1-0646,doi,Integrating Global and Local Explainability in Machine Learning and Deep Learning for Drought Forecasting of Bangladesh,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1234,S1-1706,doi,Correlation Analysis of Vegetation Drought and Influencing Factors and a Preliminary Prediction Model Based on Convolutional LSTM,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1239,S1-0042,doi,"Edge-AI Driven Smart Crop Protection and Management: Integrating Vision Transformers, Graph Neural Networks, and Federated Learning for Real-Time, Sustainable, and Scalable Precision Agriculture",2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1245,S1-1589,doi,The Role of Innovative Data Mining Approaches for Analyzing and Estimating the Crop Yield in Agriculture Among Emerging Nations,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1249,S1-0062,doi,A Crop-Wise Hybrid Ensemble Learning Framework for Accurate and Explainable Crop Yield Prediction,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1251,S1-0615,doi,Optimizing Agriculture in Arid and Semi-Arid Region Using Remote Sensing: A review,2025,si,excluir,E1,excluir,E1,False,False,regla,True
+L1252,S1-0362,doi,Next-Generation Food Supply Chain Technologies: A Systematic Mapping Study,2026,si,excluir,E4,excluir,E1,False,False,regla,True
+L1253,S1-0535,doi,Agrohydrological Crop Yield Prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1256,S1-1164,doi,Fruit Weight Prediction and Cost Estimation Using YOLOv9-based Deep Learning,2024,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1258,S1-0992,doi,Smart Crop Disease Prediction and Management System Using AI,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1259,S1-0067,doi,AgriBiomex: An Intelligent Nano-Bioanalytic Framework for Agricultural Hazard Surveillance and Intestinal Ecosystem Forecasting,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1262,S1-0903,doi,Agripredict: Enhancing Crop Yield Prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1269,S1-0065,doi,Comparative Analysis of Data Mining Algorithms for Daily Rice Price Prediction in Jakarta Using Weather Data,2026,si,incluir,,incluir,,True,True,fallo_claude,True
+L1279,S1-1305,doi,Cassava Leaf Disease Classification Using Pre-Trained EfficientN Et Model,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1280,S1-1469,doi,Shetigram - Building a Digital Bridge Between Farmers and Consumers,2024,si,excluir,E5,excluir,E5,False,False,fallo_claude,True
+L1282,S1-0771,doi,Foundations of Agricultural AI,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1285,S1-0133,doi,"Comprehensive Review on Satellite-Based Crop Monitoring and Weed Detection Techniques, Challenges and Future Trends for Smart Agriculture",2026,si,excluir,E1,excluir,E1,False,False,regla,True
+L1288,S1-1516,doi,Study on Temporal and Spatial Adaptability of Crop Classification Models,2019,si,excluir,E4,excluir,E3,False,False,regla,True
+L1297,S1-0952,doi,Quantum Machine Learning for Crop Disease Prediction and Forecasting,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1303,S1-0196,doi,Machine Learning Based Plant Illness Identification System Bolstering Agricultural Productivity Using Texture Analysis,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L1304,S1-0647,doi,Daily Weather Forecasting and Classification for Citrus Crop Management Using LSTM and Random Forest,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1306,S1-2114,doi,Spatial Prediction of Soil Moisture Content in Winter Wheat Based on Machine Learning Model,2018,si,excluir,E3,excluir,E3,False,False,regla,True
+L1308,S1-0798,doi,A deep learning - driven convolutional neural network framework for automated detection and classification of tomato leaf diseases to enhance precision agriculture and crop health monitoring,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1312,S1-0929,doi,Automated Fruits and Vegetables Detection: Enhancing Food Quality and Supply Chain Monitoring,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1313,S1-2049,doi,Analysis of the Expansion of the Panama Canal using simulation modeling and artificial intelligence,2014,no,excluir,E3,excluir,E3,False,False,regla,True
+L1315,S1-0920,doi,Reviewing Advances in Image‐Based Plant Disease Detection,2025,si,excluir,E3,excluir,E1,False,False,regla,True
+L1316,S1-1056,doi,Advanced Soil Fertility Analysis and Crop Recommendation using Machine Learning,2023,si,excluir,E3,excluir,E3,False,False,regla,True
+L1317,S1-1078,doi,Advancing Farming Practices: Machine Learning Algorithms for Optimal Crop Selection,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1326,S1-0778,doi,IoT-Enabled Framework for Smart Agriculture: Enhancing Crop Production with Environmental Sensors and Machine Learning,2025,si,excluir,E3,excluir,E3,False,False,fallo_claude,True
+L1333,S1-1070,doi,Optimizing Crop Yields With Multilayer Perceptrons: A Data-Driven Approach,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1337,S1-0115,doi,Research on the Whole-Process Solution of Intelligent Monitoring and Artificial Hail-Suppression,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1338,S1-0878,doi,An AIoT Architecture for Localized Weather Prediction Using CNN-LSTM and LoRaWAN to Support Fertilization Scheduling in Agriculture,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1339,S1-0546,doi,Dynamic Shelf Life Prediction of Fruits and Vegetables During Cold Chain Transport,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1341,S1-0797,doi,AI-Driven Agriculture System for Crop Recommendation and Farmer Decision-Making Support,2025,si,excluir,E4,excluir,E5,False,False,regla,True
+L1342,S1-0169,doi,Space Habitat Monitoring and Smart Food Allocation with Multi-Agent Proximal Policy Optimization,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L1346,S1-0364,doi,Crop Recommendation Survival Analysis Using Machine Learning for Productivity Enhancement,2026,si,excluir,E4,excluir,E3,False,False,regla,True
+L1347,S1-0853,doi,Application of Intelligence in Agricultural with crop yield prediction,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1349,S1-1428,doi,SimVP-MM: multi-source fusion for intelligent short-term precipitation forecasting,2024,si,excluir,E3,excluir,E3,False,False,regla,True
+L1350,S1-0793,doi,IoT-based Precision Agriculture System using LoRa with Enhanced Soil Fertility Prediction and Automated Irrigation,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1352,S1-0434,doi,GPU-Powered Crop Quality Forecasting: Integrating CUDA-YOLO Detection with RF-XGBoost Classification,2026,si,excluir,E3,excluir,E3,False,False,regla,True
+L1356,S1-0884,doi,Predictive Plant Irrigation Management System Using Machine Learning,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1358,S1-1843,doi,An Efficient Machine Learning Technique for Crop Yield Prediction,2022,si,excluir,E3,excluir,E3,False,False,regla,True
+L1364,S1-0578,doi,Machine Learning-Based Early Warning System for Food Security Threats in Transitional Bioeconomies,2025,si,excluir,E3,excluir,E3,False,False,regla,True
+L1366,S1-1104,doi,AI-Based Agriculture Application for Crop Recommendation and Guidance System for Farmers,2024,si,excluir,E4,excluir,E5,False,False,regla,True
+L1369,S1-1444,doi,Towards Machine Learning Techniques for Prediction of Crop Yields: A Review,2024,si,excluir,E1,excluir,E1,False,False,regla,True
+L1370,S1-1525,doi,Artificial Intelligence Innovations: Inception of new horizons in food processing sector,2023,si,excluir,E3,excluir,E3,False,False,regla,True
