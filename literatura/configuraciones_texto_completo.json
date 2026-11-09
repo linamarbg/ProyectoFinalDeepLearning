@@ -1,0 +1,356 @@
+{
+ "LSTM": {
+  "n_estudios": 63,
+  "ids": [
+   "S1-0049",
+   "S1-0066",
+   "S1-0101",
+   "S1-0108",
+   "S1-0187",
+   "S1-0214",
+   "S1-0215",
+   "S1-0216",
+   "S1-0223",
+   "S1-0243",
+   "S1-0267",
+   "S1-0277",
+   "S1-0297",
+   "S1-0332",
+   "S1-0334",
+   "S1-0351",
+   "S1-0377",
+   "S1-0383",
+   "S1-0385",
+   "S1-0391",
+   "S1-0459",
+   "S1-0498",
+   "S1-0552",
+   "S1-0559",
+   "S1-0568",
+   "S1-0610",
+   "S1-0677",
+   "S1-0678",
+   "S1-0712",
+   "S1-0718",
+   "S1-0762",
+   "S1-0837",
+   "S1-0842",
+   "S1-0849",
+   "S1-0859",
+   "S1-0863",
+   "S1-0883",
+   "S1-0885",
+   "S1-0888",
+   "S1-0893",
+   "S1-1004",
+   "S1-1007",
+   "S1-1043",
+   "S1-1066",
+   "S1-1106",
+   "S1-1151",
+   "S1-1162",
+   "S1-1166",
+   "S1-1181",
+   "S1-1207",
+   "S1-1238",
+   "S1-1291",
+   "S1-1351",
+   "S1-1396",
+   "S1-1412",
+   "S1-1564",
+   "S1-1616",
+   "S1-1807",
+   "S1-1830",
+   "S1-1879",
+   "A1-01",
+   "A1-06",
+   "A1-14"
+  ],
+  "optimizador": {
+   "Adam": 47,
+   "SGD": 7,
+   "RMSprop": 3,
+   "Levenberg-Marquardt": 2
+  },
+  "perdida": {
+   "MSE": 17,
+   "MAE": 5,
+   "Huber": 5
+  },
+  "regularizacion": {
+   "dropout": 25,
+   "early stopping": 27,
+   "L2/weight decay": 5
+  },
+  "activacion": {
+   "ReLU": 23,
+   "tanh": 32,
+   "sigmoid": 30
+  },
+  "busqueda": {
+   "grid search": 16,
+   "random search": 7,
+   "bayesiana/Optuna": 16,
+   "metaheurística": 24
+  },
+  "epocas": {
+   "n": 65,
+   "mediana": 100,
+   "moda": 50,
+   "min": 10,
+   "max": 1000
+  },
+  "tamano_lote": {
+   "n": 72,
+   "mediana": 50.0,
+   "moda": 32,
+   "min": 1,
+   "max": 500
+  },
+  "unidades": {
+   "n": 60,
+   "mediana": 50.0,
+   "moda": 64,
+   "min": 2,
+   "max": 512
+  },
+  "capas": {
+   "n": 8,
+   "mediana": 2.0,
+   "moda": 2,
+   "min": 2,
+   "max": 4
+  },
+  "ventana": {
+   "n": 25,
+   "mediana": 7,
+   "moda": 3,
+   "min": 1,
+   "max": 156
+  },
+  "tasa_aprendizaje": {
+   "n": 44,
+   "mediana": 0.001,
+   "moda": 0.001,
+   "min": 0.0001,
+   "max": 0.5
+  }
+ },
+ "MLP/ANN": {
+  "n_estudios": 38,
+  "ids": [
+   "S1-0049",
+   "S1-0101",
+   "S1-0108",
+   "S1-0161",
+   "S1-0179",
+   "S1-0188",
+   "S1-0216",
+   "S1-0223",
+   "S1-0413",
+   "S1-0421",
+   "S1-0610",
+   "S1-0678",
+   "S1-0718",
+   "S1-0762",
+   "S1-0837",
+   "S1-0842",
+   "S1-0849",
+   "S1-0863",
+   "S1-0885",
+   "S1-0893",
+   "S1-1066",
+   "S1-1076",
+   "S1-1106",
+   "S1-1151",
+   "S1-1162",
+   "S1-1166",
+   "S1-1181",
+   "S1-1238",
+   "S1-1616",
+   "S1-1764",
+   "S1-1791",
+   "S1-1807",
+   "S1-1858",
+   "S1-1876",
+   "S1-2141",
+   "A1-01",
+   "A1-09",
+   "A1-14"
+  ],
+  "optimizador": {
+   "Adam": 19,
+   "SGD": 6,
+   "RMSprop": 1,
+   "Levenberg-Marquardt": 2
+  },
+  "perdida": {
+   "MSE": 8,
+   "MAE": 3,
+   "Huber": 1
+  },
+  "regularizacion": {
+   "dropout": 14,
+   "early stopping": 10,
+   "L2/weight decay": 8
+  },
+  "activacion": {
+   "ReLU": 13,
+   "tanh": 18,
+   "sigmoid": 18
+  },
+  "busqueda": {
+   "grid search": 9,
+   "random search": 3,
+   "bayesiana/Optuna": 4,
+   "metaheurística": 18
+  },
+  "epocas": {
+   "n": 19,
+   "mediana": 50,
+   "moda": 50,
+   "min": 10,
+   "max": 500
+  },
+  "tamano_lote": {
+   "n": 17,
+   "mediana": 32,
+   "moda": 32,
+   "min": 1,
+   "max": 500
+  },
+  "unidades": {
+   "n": 46,
+   "mediana": 12.0,
+   "moda": 10,
+   "min": 2,
+   "max": 128
+  },
+  "capas": {
+   "n": 11,
+   "mediana": 3,
+   "moda": 3,
+   "min": 2,
+   "max": 4
+  },
+  "ventana": {
+   "n": 13,
+   "mediana": 5,
+   "moda": 5,
+   "min": 1,
+   "max": 156
+  },
+  "tasa_aprendizaje": {
+   "n": 22,
+   "mediana": 0.001,
+   "moda": 0.001,
+   "min": 0.0007,
+   "max": 0.5
+  }
+ },
+ "CNN": {
+  "n_estudios": 31,
+  "ids": [
+   "S1-0066",
+   "S1-0101",
+   "S1-0187",
+   "S1-0215",
+   "S1-0243",
+   "S1-0267",
+   "S1-0334",
+   "S1-0377",
+   "S1-0385",
+   "S1-0391",
+   "S1-0459",
+   "S1-0498",
+   "S1-0559",
+   "S1-0568",
+   "S1-0610",
+   "S1-0677",
+   "S1-0712",
+   "S1-0718",
+   "S1-0859",
+   "S1-0863",
+   "S1-0883",
+   "S1-0885",
+   "S1-1007",
+   "S1-1043",
+   "S1-1151",
+   "S1-1162",
+   "S1-1181",
+   "S1-1207",
+   "S1-1351",
+   "A1-01",
+   "A1-14"
+  ],
+  "optimizador": {
+   "Adam": 25,
+   "SGD": 1,
+   "RMSprop": 1,
+   "Levenberg-Marquardt": 1
+  },
+  "perdida": {
+   "MSE": 11,
+   "MAE": 4,
+   "Huber": 4
+  },
+  "regularizacion": {
+   "dropout": 11,
+   "early stopping": 12,
+   "L2/weight decay": 0
+  },
+  "activacion": {
+   "ReLU": 12,
+   "tanh": 14,
+   "sigmoid": 14
+  },
+  "busqueda": {
+   "grid search": 7,
+   "random search": 4,
+   "bayesiana/Optuna": 6,
+   "metaheurística": 9
+  },
+  "epocas": {
+   "n": 32,
+   "mediana": 50.0,
+   "moda": 50,
+   "min": 10,
+   "max": 500
+  },
+  "tamano_lote": {
+   "n": 45,
+   "mediana": 72,
+   "moda": 32,
+   "min": 1,
+   "max": 500
+  },
+  "unidades": {
+   "n": 27,
+   "mediana": 32,
+   "moda": 64,
+   "min": 2,
+   "max": 512
+  },
+  "capas": {
+   "n": 3,
+   "mediana": 2,
+   "moda": 2,
+   "min": 2,
+   "max": 4
+  },
+  "ventana": {
+   "n": 13,
+   "mediana": 4,
+   "moda": 4,
+   "min": 1,
+   "max": 96
+  },
+  "tasa_aprendizaje": {
+   "n": 22,
+   "mediana": 0.001,
+   "moda": 0.001,
+   "min": 0.00085,
+   "max": 0.2
+  }
+ }
+}
