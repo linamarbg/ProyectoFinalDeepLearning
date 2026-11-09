@@ -1,6 +1,6 @@
 id_lina,id_camilo,decision_resuelta,criterio_resuelto,base,razon
 L0002,S1-1505,incluir,,criterios,"GNN pronostica series de precios agrícolas; la regla lo sacó por la palabra healthcare"
-L0012,S1-1586,incluir,,criterios,"LSTM para precio mayorista. Scopus da idioma coreano y WoS inglés; se verifica en el texto completo y sale por E2 si no está en inglés o español"
+L0012,S1-1586,excluir,E2,criterios,"LSTM para precio mayorista, pero el texto completo en la página de la revista está en coreano, como dice Scopus; WoS lo registra como inglés"
 L0015,S1-1427,incluir,,criterios,"CEEMD-LSTM pronostica el precio diario de la manzana; la regla lo sacó por la palabra auction"
 L0016,S1-1008,excluir,E4,criterios,"CNN clasifica fluctuaciones en normales o anormales; no pronostica valores futuros"
 L0065,S1-0112,incluir,,criterios,"Selecciona con una CNN el modelo para pronosticar precios agrícolas; en el texto completo se verifica qué redes pronostican"

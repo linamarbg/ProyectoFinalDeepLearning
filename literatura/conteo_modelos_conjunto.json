@@ -1,0 +1,184 @@
+{
+  "estudios_de_la_extraccion_de_camilo": 430,
+  "estudios_extraidos_aqui": 60,
+  "estudios": 490,
+  "fuente_extraccion": {
+    "resumen": 400,
+    "texto completo": 90
+  },
+  "niveles": {
+    "B": 263,
+    "A": 172,
+    "C": 55
+  },
+  "sin_familia_identificada": 41,
+  "familias_todos": {
+    "n": 490,
+    "LSTM": 271,
+    "MLP/ANN": 142,
+    "CNN": 74,
+    "GRU": 61,
+    "Transformer": 61,
+    "RNN simple/Elman": 56,
+    "TDNN/NAR": 25,
+    "TCN": 19,
+    "ELM": 17,
+    "N-BEATS/N-HiTS": 11,
+    "GNN": 10,
+    "RBF": 7,
+    "Autoencoder/GAN": 7,
+    "ANFIS": 3,
+    "Reservorio": 1,
+    "DeepAR": 1,
+    "DBN": 1
+  },
+  "top3_todos": [
+    "LSTM",
+    "MLP/ANN",
+    "CNN"
+  ],
+  "familias_nivel_A": {
+    "n": 172,
+    "LSTM": 131,
+    "CNN": 66,
+    "MLP/ANN": 60,
+    "GRU": 55,
+    "RNN simple/Elman": 42,
+    "Transformer": 40,
+    "TCN": 19,
+    "ELM": 13,
+    "TDNN/NAR": 11,
+    "N-BEATS/N-HiTS": 9,
+    "GNN": 8,
+    "Autoencoder/GAN": 7,
+    "ANFIS": 2,
+    "RBF": 1,
+    "DeepAR": 1,
+    "DBN": 1
+  },
+  "top3_nivel_A": [
+    "LSTM",
+    "CNN",
+    "MLP/ANN"
+  ],
+  "familias_texto_completo": {
+    "n": 90,
+    "LSTM": 63,
+    "MLP/ANN": 37,
+    "CNN": 32,
+    "Transformer": 26,
+    "RNN simple/Elman": 20,
+    "GRU": 20,
+    "TDNN/NAR": 9,
+    "N-BEATS/N-HiTS": 9,
+    "ELM": 8,
+    "TCN": 7,
+    "GNN": 6,
+    "RBF": 2,
+    "DeepAR": 1
+  },
+  "top3_texto_completo": [
+    "LSTM",
+    "MLP/ANN",
+    "CNN"
+  ],
+  "texto_completo": {
+    "n": 90,
+    "referencias_no_neuronales": {
+      "ARIMA/SARIMA": 43,
+      "SVR/SVM": 24,
+      "Random Forest": 17,
+      "XGBoost/LightGBM": 15,
+      "Ingenua/persistencia": 13,
+      "GARCH": 9,
+      "Regresión lineal": 8,
+      "Suavizamiento/ETS": 6,
+      "Prophet": 3
+    },
+    "metricas": {
+      "RMSE": 71,
+      "MAE": 66,
+      "MAPE": 57,
+      "DM": 23,
+      "R2": 21,
+      "sMAPE": 5,
+      "MASE": 5
+    },
+    "frecuencia": {
+      "diaria": 50,
+      "mensual": 18,
+      "semanal": 17,
+      "anual": 5
+    },
+    "usa_ingenua": {
+      "no": 77,
+      "sí": 13
+    }
+  },
+  "solo_extraccion_de_camilo": {
+    "familias_todos": {
+      "n": 430,
+      "LSTM": 243,
+      "MLP/ANN": 129,
+      "CNN": 67,
+      "Transformer": 58,
+      "GRU": 54,
+      "RNN simple/Elman": 49,
+      "TDNN/NAR": 24,
+      "TCN": 17,
+      "ELM": 14,
+      "N-BEATS/N-HiTS": 11,
+      "GNN": 8,
+      "RBF": 7,
+      "Autoencoder/GAN": 5,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_todos": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ]
+  },
+  "solo_estudios_extraidos_aqui": {
+    "familias_todos": {
+      "n": 60,
+      "LSTM": 28,
+      "MLP/ANN": 13,
+      "RNN simple/Elman": 7,
+      "CNN": 7,
+      "GRU": 7,
+      "ELM": 3,
+      "Transformer": 3,
+      "GNN": 2,
+      "TCN": 2,
+      "Autoencoder/GAN": 2,
+      "TDNN/NAR": 1
+    },
+    "top3_todos": [
+      "LSTM",
+      "MLP/ANN",
+      "RNN simple/Elman"
+    ]
+  },
+  "acceso_a_texto_completo_en_niveles_A_y_C": {
+    "no se intentó: IEEE respondió con un control antibots en la primera prueba": 26,
+    "el DOI no resuelve": 1,
+    "el proxy no abrió la página de Emerald": 1,
+    "leído en MDPI": 1,
+    "Oxford respondió con una verificación de seguridad": 1,
+    "leído en arXiv (ar5iv)": 1,
+    "solo hay PDF; no se descargó": 1
+  },
+  "calibracion_del_detector": {
+    "estudios": 384,
+    "coinciden": 489,
+    "solo_detector": 15,
+    "solo_camilo": 14,
+    "precision": 0.9702,
+    "exhaustividad": 0.9722,
+    "nivel_igual": 0.9505
+  }
+}

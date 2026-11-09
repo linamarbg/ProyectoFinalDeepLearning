@@ -92,10 +92,10 @@ El 2026-11-08 Camilo respondió que sí a los tres puntos que Lina le planteó p
 De los 39 desacuerdos, 5 quedaron fuera por el filtro. Los otros 34 los resolvió Claude el 2026-11-08, después de leer el resumen completo, con los criterios I1 a I4 y E1 a E5 y las reglas de fallo de `protocolo_tamizaje_camilo.md`. Cada fallo y su razón están en `resolucion_desacuerdos.csv`, y no se modificó `tamizaje_lina.csv`.
 
 - **Base del fallo.** 20 con los criterios y 14 con las reglas de Camilo: productos no alimentarios 2, servicios de comida 4, producción 5 y plataformas 3. El correo a Camilo proponía usar las reglas de algodón, restaurantes y plataformas; la de producción se añadió aquí, y Camilo no ha revisado estos fallos.
-- **Resultado.** 21 pasan a incluir y 13 a excluir. Prevaleció la decisión de Camilo en 29 y la del lado de Lina en 5.
+- **Resultado.** 20 pasan a incluir y 14 a excluir. Prevaleció la decisión de Camilo en 30 y la del lado de Lina en 4.
 - **Errores del lado de Lina.** De los 541 estudios comunes dentro del período que las reglas excluyeron, 17 debían incluirse (3,1 %; intervalo de Wilson al 95 %: 2,0 % a 5,0 %). De esos 17, 12 salieron por una palabra del título, como «healthcare», «auction», «power», «weather» o «yield». En L0948 el fallo de Claude dijo que no había redes y el resumen nombra LSTM: el extracto leído no lo mostraba. Sale igual, por la regla de servicios de comida.
 - **Errores del lado de Camilo.** L0188 y L0295 salieron por el título sin leer el resumen, y uno pronostica producción nacional y el otro futuros agrícolas.
-- **Metadatos en conflicto.** L0012 tiene idioma coreano en Scopus e inglés en WoS, y se decide en el texto completo. L0286 es carta en Scopus y artículo en WoS; se incluye porque el resumen describe un estudio empírico.
+- **Metadatos en conflicto.** L0012 tiene idioma coreano en Scopus e inglés en WoS; la página de la revista muestra el texto en coreano, así que sale por E2. L0286 es carta en Scopus y artículo en WoS; se incluye porque el resumen describe un estudio empírico.
 
 ## Conjunto final de las cuatro bases
 
@@ -108,13 +108,47 @@ Las cifras salen de `tamizaje_conjunto_conteos.json` y el detalle por estudio de
 | Únicos | 2.661 |
 | Fuera de 2018-2026 | -195 |
 | Evaluados dentro del período | 2.466 |
-| Excluidos: E1 179, E2 101, E3 1.556, E4 88, E5 51 | -1.975 |
-| **Incluidos** | **491** |
+| Excluidos: E1 179, E2 102, E3 1.556, E4 88, E5 51 | -1.976 |
+| **Incluidos** | **490** |
 
-De los 491, 278 los incluyeron ambos tamizajes, 135 solo aparecen en Scopus o arXiv, 57 solo en WoS o IEEE Xplore y 21 salen de resolver desacuerdos. Por tipo: 282 de revistas y otros, 202 de congresos y 7 preprints de arXiv. Si ambos excluyen con criterios distintos, se conserva el de Camilo, porque viene de lectura humana.
+De los 490, 278 los incluyeron ambos tamizajes, 135 solo aparecen en Scopus o arXiv, 57 solo en WoS o IEEE Xplore y 20 salen de resolver desacuerdos. Por tipo: 281 de revistas y otros, 202 de congresos y 7 preprints de arXiv. Si ambos excluyen con criterios distintos, se conserva el de Camilo, porque viene de lectura humana.
+
+## Extracción y conteo de modelos
+
+Se hizo el 2026-11-08 con `contar_modelos_conjunto.py`, siguiendo el método de `protocolo_tamizaje_camilo.md`. Las cifras están en `conteo_modelos_conjunto.json`. De los 490 incluidos, 430 ya estaban en la extracción de Camilo y se conservan tal cual; los otros 60 se extrajeron aquí y están en `extraccion_lina.csv`.
+
+**Detector.** Camilo no publicó el suyo, así que Claude lo reescribió y lo comparó con sus extracciones hechas desde el resumen. En 384 estudios coinciden en 489 familias, con 15 que solo halla el detector y 14 que solo halló Camilo (precisión y exhaustividad de 97 %), y asignan el mismo nivel en el 95 %. En los 60 estudios, las palabras clave de IEEE y WoS solo añaden 4 menciones de LSTM.
+
+**Acceso a los textos.** De los 60, 28 son de nivel B y se extraen del resumen, como en el protocolo. Los 32 de niveles A y C debían leerse en texto completo:
+
+| Resultado | Estudios |
+| --- | --- |
+| Leídos (L0724 en arXiv, L0440 en MDPI) | 2 |
+| IEEE Xplore respondió con un control antibots en la primera prueba; no se reintentó ni se probaron los demás | 26 |
+| Oxford respondió con una verificación de seguridad (L0511) | 1 |
+| El proxy no abrió Emerald (L0328) | 1 |
+| El DOI no resuelve (L0029) | 1 |
+| Solo hay PDF y no se descargó (L0286) | 1 |
+
+Los 30 no leídos se extrajeron desde el resumen y así constan en `fuente_extraccion` y `acceso`. Los textos no se guardaron: en los dos leídos solo se registraron los campos extraídos.
+
+| Corte | Estudios | 1.º | 2.º | 3.º | 4.º |
+| --- | --- | --- | --- | --- | --- |
+| Todos | 490 | LSTM (271) | MLP/ANN (142) | CNN (74) | GRU y Transformer (61) |
+| Nivel A | 172 | LSTM (131) | CNN (66) | MLP/ANN (60) | GRU (55) |
+| Texto completo | 90 | LSTM (63) | MLP/ANN (37) | CNN (32) | Transformer (26) |
+
+Las tres familias son las mismas en los tres cortes, que es el criterio de robustez fijado en el protocolo. El orden sí cambia: en el nivel A, CNN pasa a MLP/ANN, y MLP/ANN supera a GRU por solo 5 estudios.
+
+Cómo leer este resultado:
+
+- 400 de los 490 estudios se extrajeron desde el resumen, y 41 no nombran ninguna familia concreta.
+- El detector no distingue el modelo propuesto de las referencias: cuenta las familias que el estudio usa o compara.
+- Los 90 textos completos son 88 de Camilo y 2 de aquí, y coinciden en número con los 90 de su protocolo solo por casualidad. Entre ellos, las referencias no neuronales más usadas son ARIMA/SARIMA (43) y SVR/SVM (24), 13 incluyen una referencia ingenua y 23 aplican la prueba de Diebold-Mariano.
 
 ## Lo que falta
 
 1. **Confirmar los 34 fallos.** Lina y Camilo deben revisar `resolucion_desacuerdos.csv`, y el informe debe decir quién los confirmó.
 2. **Exclusiones que nadie leyó.** 321 registros solo están en WoS o IEEE Xplore y los excluyeron las reglas. Con la tasa medida, se habrían perdido entre 6 y 16 estudios.
-3. **Texto completo.** 61 incluidos no están en la extracción de Camilo: los 57 que solo aparecen en WoS o IEEE Xplore y 4 de los desacuerdos (L0012, L0188, L0286 y L0295). El conteo de modelos de Camilo debe rehacerse sobre los 491, porque incluye estudios que ya salieron: los 49 fuera del período y L0948.
+3. **Textos sin leer.** Quedan 30 de niveles A y C extraídos solo desde el resumen. Una persona con acceso institucional podría abrirlos; importan sobre todo los de nivel C, que por ahora no aportan ninguna familia.
+4. **Selección.** Con este conteo, `modelos_seleccionados.md` debe fijar las tres familias y justificar sus sesgos inductivos, de común acuerdo.
