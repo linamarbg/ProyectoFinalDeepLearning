@@ -21,6 +21,12 @@ Las predicciones siguen el formato de DECISIONES.md: `<modelo>_s<semilla>.parque
 `semana_t1`, `y_real` y `y_pred`. Todas las corridas deben predecir las mismas filas, y el script lo
 verifica antes de calcular.
 
+**Escala del MASE.** Por defecto es el MAE de la persistencia en todo el entrenamiento: 0,3463.
+Para la prueba final coincide con la de `src/correr.py`; el 2026-11-08 ambas dieron 0,346341 sobre
+las mismas 622.244 filas. En validación, `src/` usa una escala por pliegue, calculada con las filas
+que entrenan cada bloque. Para reproducir sus cifras, pásala con `--escala-mase <valor>`; está en
+el registro de cada corrida, en `resultados/corridas/`.
+
 ## Diseño de la inferencia
 
 **Entre semillas.** Cada semilla es un par para todos los modelos. Con esos pares se calculan:
