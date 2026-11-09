@@ -60,6 +60,8 @@ def main() -> None:
     ap.add_argument("--costo", type=Path, default=None)
     ap.add_argument("--salida", type=Path, default=AQUI / "resultados")
     ap.add_argument("--referencias", default="")
+    ap.add_argument("--escala-mase", type=float, default=None,
+                    help="escala del MASE; por defecto, persistencia en todo el entrenamiento (la de la prueba)")
     a = ap.parse_args()
     a.salida.mkdir(parents=True, exist_ok=True)
     guardar = lambda nombre, obj: (a.salida / nombre).write_text(  # noqa: E731
@@ -68,13 +70,13 @@ def main() -> None:
     df = K.leer_predicciones(a.predicciones)
     refs = [r for r in a.referencias.split(",") if r]
     redes = sorted(set(df["modelo"]) - set(refs))
-    escala = escala_mase_entrenamiento()
+    escala = a.escala_mase if a.escala_mase is not None else escala_mase_entrenamiento()
     met = K.metricas_por_corrida(df, escala)
     met.to_csv(a.salida / "metricas_por_corrida.csv", index=False)
     costo = pd.read_csv(a.costo) if a.costo else None
     tabla = K.tabla_comparativa(met, costo)
     tabla.to_csv(a.salida / "tabla_comparativa.csv", index=False)
-    print(f"escala MASE (persistencia en entrenamiento): {escala:.4f}")
+    print(f"escala MASE ({'indicada' if a.escala_mase is not None else 'persistencia en entrenamiento'}): {escala:.4f}")
     print(tabla[["modelo", "corridas", "mae_media", "mae_de", "mae_ic_inf", "mae_ic_sup", "rmse_media", "mase_media",
                  "auc_interrupcion_media"]].round(4).to_string(index=False))
 
