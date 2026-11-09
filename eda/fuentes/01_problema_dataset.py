@@ -141,14 +141,41 @@ for frac in (0.01, 0.02, 0.05):
 # * Los microdatos de uso público del DANE son de acceso gratuito, y sus condiciones generales de uso
 #   exigen citar al DANE como fuente
 #   ([términos y condiciones del DANE](https://www.dane.gov.co/index.php/terminos-y-condiciones)).
-#   **Pendiente:** verificar en el catálogo ANDA la licencia específica de SIPSA-A, en particular si
-#   permite redistribuir el panel derivado que hoy publica el repositorio del proyecto anterior.
+# * La ficha de SIPSA-A 2018-2025 en el catálogo ANDA
+#   ([DANE-DIMPE-SIPSA-A-2018-2025](https://microdatos.dane.gov.co/index.php/catalog/697), consultada
+#   el 2026-11-08) fija tres condiciones. El acceso a los microdatos anonimizados es gratuito. Todo
+#   uso debe citar "Fuente: Departamento Administrativo Nacional de Estadística: www.dane.gov.co". Y
+#   la copia o reproducción de los datos en medios electrónicos que los pongan a disposición de
+#   múltiples usuarios requiere el visto bueno escrito del DANE.
 # * El panel de corredores se construyó en el curso de Machine Learning a partir de los registros
-#   consolidados de 2018 a 2025, y lo descarga `src/descargar_datos.py`. La DIVIPOLA (municipios y
-#   coordenadas) viene de datos.gov.co.
+#   consolidados de 2018 a 2025, y lo descarga `src/descargar_datos.py` desde el repositorio público
+#   de ese curso. La DIVIPOLA (municipios y coordenadas) viene de datos.gov.co.
+# * **Riesgo por resolver.** Publicar el panel en un repositorio abierto puede caer en la restricción
+#   de reproducción. El panel agrega los registros por corredor y semana, pero sigue siendo una
+#   reproducción derivada de los microdatos. Hay dos salidas: pedir al DANE el visto bueno escrito, o
+#   dejar de publicar el panel y distribuir solo el código que lo construye a partir de los
+#   microdatos que cada usuario descarga del catálogo. La decisión es de Lina y Camilo.
 #
-# **Uso previo en la literatura.** Pendiente de la búsqueda en Scopus y arXiv (`literatura/`). La
-# sección se completa con el tamizaje que decida Camilo.
+# **Uso previo en la literatura.** Ninguno de los 480 estudios que pasaron el tamizaje de Scopus y
+# arXiv (`literatura/tamizaje_camilo.csv`) menciona Colombia, SIPSA ni el DANE en el título, el
+# resumen o las palabras clave, y ninguno de los 90 textos completos leídos menciona SIPSA. Las
+# búsquedas específicas del 2026-11-08 (`literatura/registros/busquedas.csv`, S2, S3, C1 a C4, R1 y
+# R2) confirman el vacío:
+#
+# * En Scopus, "SIPSA" devuelve 9 documentos y ninguno trata del sistema del DANE: la sigla coincide
+#   con adhesivos de silicona y con una sociedad italiana de psicología. La búsqueda de mercados
+#   mayoristas colombianos devuelve 11, todos descriptivos o de otros temas.
+# * En SciELO, SIPSA no aparece en ningún registro.
+# * En Redalyc, el nombre completo del sistema aparece en el texto de 8 artículos. Cuatro analizan
+#   precios o abastecimiento mayorista con econometría (integración espacial, eficiencia débil,
+#   desempeño de las organizaciones que abastecen a Bogotá y mercado del aguacate). Ninguno usa
+#   aprendizaje profundo ni pronostica el abastecimiento por corredor.
+#
+# Por eso, hasta donde muestran estas búsquedas, este trabajo sería el primero en pronosticar el
+# abastecimiento de SIPSA-A con redes neuronales. Esto es ausencia de evidencia en los campos
+# buscados, no prueba de que no exista. La comparabilidad con la literatura se apoya en el tipo de
+# problema: series agroalimentarias semanales evaluadas con MAE, RMSE y MASE frente a referencias
+# ingenuas.
 
 # %% [markdown]
 # ## 1.5 Descripción técnica
