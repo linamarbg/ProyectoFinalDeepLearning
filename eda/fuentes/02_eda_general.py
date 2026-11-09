@@ -474,13 +474,20 @@ R["desplazamiento"] = desp
 #   que el de un origen de la validación dentro del entrenamiento (0,727), así que la validación de
 #   origen móvil es representativa. Las filas de una misma semana comparten choques nacionales, como
 #   el de mayo de 2021. Por eso la semana es el bloque en la inferencia, tal como fija DECISIONES.md.
+#
+# **Uso de 2025 que se declara.** Esta comparación y la de la sección 2.1.4 miran la distribución del
+# objetivo en la prueba: el PSI de `y_reg` (0,004), su media, mediana, fracción de ceros e
+# interrupción, y la prueba KS. Se calcularon para documentar la consistencia entre particiones, como
+# pide el enunciado. Ninguna decisión de preprocesamiento, de ventana o de modelos usa estas cifras;
+# todas salen de análisis hechos solo con el entrenamiento. Aun así, los autores conocen esas cifras de
+# 2025, y por eso se declaran en el preregistro.
 
 # %% [markdown]
 # ## 2.1.4 Partición
 #
 # La partición la fija DECISIONES.md. Aquí se documentan sus proporciones, se verifica que el objetivo
-# sea comparable entre bloques y se congela la prueba con su huella SHA-256. La huella se calcula
-# sobre `fila`, `mercado`, `cod_mpio`, `semana_t1` y `y_reg`, ordenadas por `fila`.
+# sea comparable entre bloques y se verifica que la prueba coincide con el hash oficial del
+# preregistro, calculado con el método de `src/congelar_prueba.py`.
 
 # %%
 part = p.groupby("particion").agg(filas=(C.OBJ, "size"), semanas=("semana_t1", "nunique"),
@@ -504,12 +511,17 @@ print(f"KS de y_reg entre entrenamiento y prueba: D = {ks.statistic:.4f}, p = {k
 
 import hashlib
 h_panel = hashlib.sha256(C.PANEL.read_bytes()).hexdigest()
-huellas = {"panel_sha256": h_panel, "prueba_sha256": C.huella(te), "entrenamiento_sha256": C.huella(tr),
+h_prueba, n_prueba = C.hash_prueba_oficial()
+assert h_prueba == C.HASH_PRUEBA_PREREGISTRO, "la prueba no coincide con preregistro/hash_prueba.json"
+assert n_prueba == len(te)
+huellas = {"panel_sha256": h_panel, "prueba_sha256": h_prueba, "prueba_metodo": C.METODO_HASH_PRUEBA,
+           "prueba_fuente": "preregistro/hash_prueba.json (oficial)",
            "filas_prueba": int(len(te)), "filas_entrenamiento": int(len(tr)),
            "fin_entrenamiento": str(C.FIN_TRAIN.date()), "inicio_prueba": str(C.INICIO_TEST.date()),
            "fin_prueba": str(C.FIN_TEST.date()),
-           "columnas_huella": ["fila", "mercado", "cod_mpio", "semana_t1", C.OBJ],
-           "metodo": "sha256 de pandas.util.hash_pandas_object(index=False) sobre las columnas, ordenadas por fila"}
+           "auxiliar_prueba_sha256": C.huella(te), "auxiliar_entrenamiento_sha256": C.huella(tr),
+           "auxiliar_metodo": ("huella auxiliar del EDA: sha256 de pandas.util.hash_pandas_object(index=False) "
+                               "sobre fila, mercado, cod_mpio, semana_t1 y y_reg, ordenadas por fila")}
 print({k: v for k, v in huellas.items()})
 C.guardar("huellas", huellas)
 R["particion"] = {"tabla": part.reset_index().to_dict("records"), "hueco_semanas": int(hueco_sem),
@@ -541,9 +553,12 @@ R["particion"] = {"tabla": part.reset_index().to_dict("records"), "hueco_semanas
 # la prueba (1,6 % de sus filas) no aparece en el entrenamiento, así que los modelos necesitan una
 # categoría "desconocido" en los *embeddings*.
 #
-# **Congelamiento.** La huella SHA-256 de la prueba queda en `eda/resultados/huellas.json`, junto con
-# la del panel y la del entrenamiento. Antes de evaluar en la prueba, el código de `src/` debe
-# recalcularla con `comun.huella` y compararla.
+# **Congelamiento.** El hash oficial de la prueba es el de `preregistro/hash_prueba.json`, que cubre
+# todas las columnas crudas de las filas de 2025. Este cuaderno lo recalcula con el mismo método
+# (`comun.hash_prueba_oficial`) y verifica que coincide. `eda/resultados/huellas.json` guarda ese hash
+# junto con el del panel. También conserva, marcada como auxiliar, la huella que el EDA usaba antes:
+# solo cubre las columnas clave y el objetivo, y no reemplaza al hash oficial. Antes de evaluar,
+# `src/congelar_prueba.py` verifica el hash oficial.
 
 # %%
 ruta = C.guardar("general_resultados", R)

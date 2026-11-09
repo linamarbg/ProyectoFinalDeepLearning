@@ -1,18 +1,14 @@
 {
  "panel_sha256": "30ead68472fc5718bf4c2a308db8e854a3f1329923c6f55adb6194da6b54b93d",
- "prueba_sha256": "8dd0f82f500663f911082955ca7257eb850d77ac88481f3ac2c03216e28c1262",
- "entrenamiento_sha256": "d5a085cb0e35d784b4c89866da606e30de56c7a9172c90157a2e6d50e3721811",
+ "prueba_sha256": "988ab7ac22cbfc0e4bac4b0c600959a860e640029748014048abe9a852c78753",
+ "prueba_metodo": "sha256 del CSV de las filas de prueba del panel crudo, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+ "prueba_fuente": "preregistro/hash_prueba.json (oficial)",
  "filas_prueba": 103466,
  "filas_entrenamiento": 622244,
  "fin_entrenamiento": "2024-10-21",
  "inicio_prueba": "2025-01-06",
  "fin_prueba": "2025-12-29",
- "columnas_huella": [
-  "fila",
-  "mercado",
-  "cod_mpio",
-  "semana_t1",
-  "y_reg"
- ],
- "metodo": "sha256 de pandas.util.hash_pandas_object(index=False) sobre las columnas, ordenadas por fila"
+ "auxiliar_prueba_sha256": "8dd0f82f500663f911082955ca7257eb850d77ac88481f3ac2c03216e28c1262",
+ "auxiliar_entrenamiento_sha256": "d5a085cb0e35d784b4c89866da606e30de56c7a9172c90157a2e6d50e3721811",
+ "auxiliar_metodo": "huella auxiliar del EDA: sha256 de pandas.util.hash_pandas_object(index=False) sobre fila, mercado, cod_mpio, semana_t1 y y_reg, ordenadas por fila"
 }

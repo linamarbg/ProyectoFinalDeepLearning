@@ -215,5 +215,6 @@ print("huella de la prueba:", huellas["prueba_sha256"])
 # varianza, la dependencia dentro de cada corredor pesa más que su nivel propio.
 #
 # **Versión y trazabilidad.** El panel tiene SHA-256 `30ead684…b54b93d`, el mismo que verifica
-# `src/descargar_datos.py`. La prueba de 2025 queda congelada con la huella `8dd0f82f…28c1262`
+# `src/descargar_datos.py`. La prueba de 2025 queda congelada con el hash oficial `988ab7ac…2c78753`
+# (`preregistro/hash_prueba.json`), que el cuaderno 02 recalcula y verifica
 # (`eda/resultados/huellas.json`).

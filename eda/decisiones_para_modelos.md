@@ -149,11 +149,20 @@ mediana de las filas de ajuste de cada origen y lleva un indicador de ausencia.
 - El 6,4 % de los corredores de la prueba (1,6 % de sus filas) no aparece en el entrenamiento.
 - Los *embeddings* de mercado y municipio necesitan un índice reservado para valores desconocidos.
 
-### Huella de la prueba
+### Hash de la prueba
 
-- Está en `eda/resultados/huellas.json`.
-- Antes de evaluar, `src/` debe recalcularla con `comun.huella(prueba)`, que es el SHA-256 de `fila`,
-  `mercado`, `cod_mpio`, `semana_t1` y `y_reg` ordenadas por `fila`.
+- El oficial es el de `preregistro/hash_prueba.json` (`988ab7ac…2c78753`), calculado por
+  `src/congelar_prueba.py` sobre todas las columnas crudas de las filas de 2025.
+- El cuaderno 02 lo recalcula con `comun.hash_prueba_oficial` y verifica que coincide.
+- La huella que el EDA usaba antes queda en `eda/resultados/huellas.json` como auxiliar. No
+  reemplaza al hash oficial.
+
+### Uso de 2025 en el EDA
+
+- La comparación entre particiones miró el objetivo de la prueba: PSI de `y_reg` (0,004), media,
+  mediana, ceros, interrupción y KS.
+- Ninguna decisión de esta lista usa esas cifras, pero los autores las conocen. Se declaran en el
+  preregistro.
 
 ### Validación de origen móvil
 

@@ -60,8 +60,35 @@ def cargar() -> pd.DataFrame:
     return p
 
 
+# Hash oficial de la prueba: el de preregistro/hash_prueba.json (rama lina/pipeline, 2026-11-07).
+HASH_PRUEBA_PREREGISTRO = "988ab7ac22cbfc0e4bac4b0c600959a860e640029748014048abe9a852c78753"
+METODO_HASH_PRUEBA = ("sha256 del CSV de las filas de prueba del panel crudo, orden semana_t1, mercado, "
+                      "cod_mpio; fechas %Y-%m-%d; decimales %.10g")
+
+
+def hash_prueba_oficial() -> tuple[str, int]:
+    """Hash de la prueba con el método de src/congelar_prueba.py, sobre el panel crudo.
+
+    Reproduce `hash_prueba()` de Lina: lee solo las filas de 2025, las ordena por semana_t1,
+    mercado y cod_mpio, ordena las columnas y escribe el CSV con fechas %Y-%m-%d y decimales %.10g.
+    No muestra ni resume los valores de la prueba.
+    """
+    filtros = [("semana_t1", ">=", INICIO_TEST), ("semana_t1", "<=", FIN_TEST)]
+    t = pd.read_parquet(PANEL, filters=filtros)
+    t = t.sort_values(["semana_t1", "mercado", "cod_mpio"], kind="mergesort")
+    t = t[sorted(t.columns)]
+    for c in t.columns:
+        if pd.api.types.is_datetime64_any_dtype(t[c]):
+            t[c] = t[c].dt.strftime("%Y-%m-%d")
+    texto = t.to_csv(index=False, float_format="%.10g", lineterminator="\n")
+    return hashlib.sha256(texto.encode("utf-8")).hexdigest(), len(t)
+
+
 def huella(df: pd.DataFrame) -> str:
-    """SHA-256 de las columnas que identifican cada fila y su objetivo, en orden de `fila`."""
+    """Huella auxiliar del EDA: SHA-256 de las columnas clave y el objetivo, en orden de `fila`.
+
+    No es el hash oficial de la prueba; ese es `hash_prueba_oficial()`.
+    """
     clave = df.sort_values("fila")[["fila", "mercado", "cod_mpio", "semana_t1", OBJ]].reset_index(drop=True)
     return hashlib.sha256(pd.util.hash_pandas_object(clave, index=False).to_numpy().tobytes()).hexdigest()
 
