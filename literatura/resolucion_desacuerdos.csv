@@ -27,7 +27,7 @@ L0668,S1-0135,incluir,,regla_4_plataformas,"Plataforma cuyo resumen dice que la 
 L0764,S1-0843,incluir,,criterios,"LSTM para precio del cardamomo; la regla lo sacó por la palabra weather"
 L0796,S1-0020,incluir,,criterios,"LSTM para precio y producción de pepino; la regla lo sacó por la palabra yield"
 L0853,S1-0144,incluir,,regla_3_produccion,"Cambiado el 2026-11-10. La red de grafos (GraphSAGE) pronostica la producción de 31 distritos, que la regla 3 admite; el precio lo pronostica gradient boosting. Antes salía por E5. Lo propuso la revisión de Camilo, él lo confirmó leyendo título y resumen, y Lina aceptó incluirlo. Falta confirmar en el texto completo que el pronóstico es temporal: IEEE no abrió"
-L0869,S1-0858,excluir,E3,regla_3_produccion,"Producción estimada con clima y suelo, sin serie agregada"
+L0869,S1-0858,excluir,E4,regla_3_produccion,"Cambiado el 2026-11-10. Estima la producción con clima, suelo y mercado sin un horizonte de pronóstico, y la regla 3 manda a E4 la producción estimada con insumos del mismo período. Antes salía por E3, que la regla reserva para una sola finca o el rendimiento por hectárea. Lo propuso la revisión de Camilo y Lina lo aceptó"
 L0880,S1-1185,incluir,,regla_2_servicios_comida,"LSTM para ventas de verduras frescas en supermercado, que la regla 2 admite"
 L0948,S1-0184,excluir,E3,regla_2_servicios_comida,"Demanda de comidas (datos de Genpact) para hoteles. Sí usa LSTM, así que el motivo E5 del lado de Lina era incorrecto, pero la regla 2 lo excluye"
 L0959,S1-0969,excluir,E5,regla_4_plataformas,"Plataforma; el resumen no dice con qué modelo pronostica el precio"
