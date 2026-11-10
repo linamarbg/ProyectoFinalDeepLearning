@@ -7,8 +7,9 @@ Los estudios incluidos en `tamizaje_conjunto.csv` que no están en la extracció
 con el método de su protocolo. El nivel sale de cuántas familias nombran el título, el resumen y las
 palabras clave: A, dos o más; B, una; C, ninguna. Los textos completos leídos están en `TEXTO_COMPLETO`.
 
-Camilo no publicó su detector, así que `FAMILIAS` lo reescribe. El resultado incluye la coincidencia
-con sus extracciones hechas desde el resumen. Los textos de los artículos no se guardan.
+El 2026-11-08 el detector de Camilo no estaba publicado, así que `FAMILIAS` lo reescribe. El resultado
+incluye la coincidencia con sus extracciones hechas desde el resumen, que produjo una herramienta de
+IA: es la coincidencia entre dos detectores automáticos. Los textos de los artículos no se guardan.
 
 Escribe `extraccion_lina.csv` y `conteo_modelos_conjunto.json`.
 """

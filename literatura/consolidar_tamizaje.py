@@ -58,7 +58,8 @@ def consolidar(lina: pd.DataFrame, camilo: pd.DataFrame, resolucion: pd.DataFram
     """Devuelve el conjunto de estudios únicos y la tabla de estudios comunes.
 
     En un estudio común manda el año de Camilo (Scopus). Si ambos excluyen, se conserva el criterio
-    de Camilo, porque viene de lectura humana. Un `dudoso` de Camilo pasa como incluido.
+    de Camilo por convención: eso solo cambia el reparto de las exclusiones por criterio. Ninguno de
+    los dos tamizajes es lectura humana registro por registro. Un `dudoso` de Camilo pasa como incluido.
     """
     base = camilo[camilo["criterio"] != "E6"].set_index("id_registro", drop=False)
     comun = emparejar(lina, camilo)
