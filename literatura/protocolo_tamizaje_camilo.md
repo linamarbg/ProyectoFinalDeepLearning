@@ -3,6 +3,34 @@
 Fijado el 2026-11-07, antes de leer los títulos. Aplica a `registros/scopus_2026-11-07_S1.csv` y
 `registros/arxiv_2026-11-07_A1.xml`. Las decisiones quedan en `tamizaje_camilo.csv`.
 
+## Uso de inteligencia artificial
+
+Todo lo que describe este protocolo lo hizo una herramienta de IA a pedido de Camilo:
+Claude (Anthropic), usado en la aplicación Claude Code entre el 2026-11-07 y el 2026-11-09. La
+sesión del 2026-11-09 reporta el modelo Claude Opus 5.5; Camilo debe confirmar ese dato antes del
+informe. La herramienta hizo lo siguiente:
+
+- redactó los criterios I1 a I4 y E1 a E6, las reglas de fallo y este texto;
+- hizo las búsquedas en Scopus y arXiv desde el navegador de Camilo;
+- leyó los títulos y los resúmenes y decidió cada registro;
+- hizo las dos auditorías por muestra y falló los 79 dudosos;
+- abrió los textos completos con la sesión institucional de Camilo en Uninorte, después de que él
+  iniciara sesión y diera los permisos del navegador;
+- escribió y corrió los scripts de extracción.
+
+Camilo pidió cada paso y recibió los resultados, pero no leyó los registros uno por uno ni revisó
+cada decisión. Donde el texto dice «se leyeron», «se excluyó» o «revisar uno por uno», quien lo hizo
+fue la herramienta. Los criterios se fijaron antes de leer los registros, y cada decisión quedó con
+su criterio y su nota en `tamizaje_camilo.csv`, de modo que cualquiera la puede auditar.
+
+Texto propuesto para el informe:
+
+> El tamizaje de título y resumen de los registros de Scopus y arXiv, el fallo de los casos dudosos
+> y la extracción de los modelos los realizó una herramienta de inteligencia artificial (Claude, de
+> Anthropic) a pedido de Camilo Molina, con criterios escritos antes de leer los registros y dos
+> auditorías por muestra de las exclusiones. Ninguna de esas decisiones se basa en la lectura humana
+> de cada registro.
+
 ## Pregunta que alimenta
 
 ¿Qué modelos de redes neuronales se usan como referencia para pronosticar series de tiempo
@@ -134,8 +162,8 @@ extraídos.
 **Método.** Un script cuenta en cada texto las familias de redes, las referencias no neuronales, las
 métricas, la frecuencia de los datos y el horizonte. Para no contar los modelos que el artículo solo
 cita en su revisión de literatura, el conteo empieza en la sección de resultados o experimentos y
-exige al menos dos menciones. Ese ajuste salió de verificar a mano una muestra de 8 textos (semilla
-42). Antes del ajuste, S1-1564 aparecía con MLP, ELM, RNN y CNN; después quedan sus referencias
+exige al menos dos menciones. Ese ajuste salió de revisar uno por uno una muestra de 8 textos
+(semilla 42); la revisión la hizo la misma herramienta. Antes del ajuste, S1-1564 aparecía con MLP, ELM, RNN y CNN; después quedan sus referencias
 reales, TDNN y ARIMA. Persisten dos limitaciones:
 
 - el script no distingue el modelo propuesto de las referencias: cuenta las familias que el estudio
@@ -160,3 +188,35 @@ En los 90 textos completos:
 - solo 13 incluyen una referencia ingenua o de persistencia;
 - 24 aplican la prueba de Diebold-Mariano;
 - la mayoría usa datos diarios (49).
+
+## Comparación con el detector de Lina (2026-11-09)
+
+`scripts_camilo/comparar_detectores.py` aplica los dos detectores de familias al mismo texto: título,
+resumen y palabras clave de los 480 estudios. El de Lina se lee de `contar_modelos_conjunto.py` en
+su rama (commit 8035db1). Las cifras están en `comparacion_detectores.json` y el detalle por estudio
+en `comparacion_detectores.csv`.
+
+- **Resultado.** Los dos dan el mismo orden: LSTM, MLP/ANN y CNN. LSTM (240), CNN (56), GRU (55) y
+  Transformer (48) tienen el mismo conteo en ambos. Difieren 47 estudios, y el nivel coincide en el
+  94,6 %.
+- **RNN simple (32 frente a 50).** La expresión de Lina incluye «recurrent neural», que también
+  aparece al describir una LSTM o una GRU («gated recurrent neural network») y en las palabras clave
+  de Scopus. De las 18 diferencias, unas 5 son RNN simples (S1-0251, S1-0670, S1-0736, S1-1357,
+  S1-2015). Mi detector no halla ninguna de las cinco; en tres falla porque `\brnn\b` no acepta el
+  plural «rnns».
+- **MLP/ANN (145 frente a 154).** Lina cuenta «deep neural network», que en 8 de los 9 casos es un
+  término genérico o una palabra clave. El noveno, S1-1947, nombra una «bp network» que mi
+  expresión no reconoce.
+- **Familias que solo tiene Lina.** Autoencoder/GAN (8), ANFIS (3), Reservorio (3) y DBN (2). Mi
+  detector no las busca.
+- **Otros casos.** Lina cuenta DLinear como N-BEATS (2), aunque es un modelo lineal, y BERT como
+  Transformer en S1-0631, donde se usa para identificar temas y no para pronosticar. Mi detector
+  halla TFT en S1-0420 y una red NAR escrita «auto-regressive» en S1-1472, y el de ella no.
+
+Ninguna de estas diferencias toca las tres primeras familias, así que no se rehízo la extracción.
+Para el informe conviene una sola expresión por familia que tome lo correcto de cada lado:
+
+- de Lina: «rnns», «bp network» y las cuatro familias que solo ella busca;
+- de este protocolo: TFT, «auto-regressive» y quitar «recurrent neural» y «deep neural network»
+  como sinónimos de RNN y MLP;
+- de ninguno: DLinear, que no es una red de la familia N-BEATS.
