@@ -220,3 +220,35 @@ Para el informe conviene una sola expresión por familia que tome lo correcto de
 - de este protocolo: TFT, «auto-regressive» y quitar «recurrent neural» y «deep neural network»
   como sinónimos de RNN y MLP;
 - de ninguno: DLinear, que no es una red de la familia N-BEATS.
+
+## Revisión de los 34 fallos de desacuerdo (2026-11-09)
+
+Lina dejó en `resolucion_desacuerdos.csv` el fallo de los 34 desacuerdos entre los dos tamizajes.
+A pedido de Camilo, la herramienta de la sección «Uso de inteligencia artificial» los revisó con el
+título, el resumen completo de Scopus, los criterios y las cinco reglas de fallo. Es una segunda
+revisión automática: no reemplaza la confirmación humana que pide el protocolo de Lina. El juicio
+de cada caso está en `revision_fallos_desacuerdos.csv`, y no se modificó el archivo de Lina.
+
+| Juicio | Casos |
+| --- | --- |
+| De acuerdo | 27 |
+| De acuerdo con reserva | 5 |
+| Cambia el criterio | 1 |
+| En desacuerdo | 1 |
+
+- **En desacuerdo: L0853 (S1-0144).** El fallo lo excluye por E5 porque el precio lo pronostica un
+  gradient boosting. Pero la red de grafos (GraphSAGE) pronostica la producción de 31 distritos con
+  17 años de datos, y la regla 3 admite la producción regional como serie de oferta. Se propone
+  incluirlo y confirmar en el texto completo que ese pronóstico es temporal.
+- **Cambia el criterio: L0869 (S1-0858).** Sale igual, pero por E4 y no por E3: estima la
+  producción con clima y suelo del mismo período, que la regla 3 manda a E4.
+- **Verificar en el texto completo.** Tres incluidos dependen de un dato que el resumen no da:
+  - L0065: la CNN clasifica imágenes para elegir el modelo de pronóstico; entra solo si algún
+    candidato es una red.
+  - L0085: «productivity» puede ser rendimiento por hectárea.
+  - L0109: el modelo usa el clima del mismo mes; sin horizonte posterior saldría por E4.
+- **Reservas sin cambio.** En L0364 y L0959 el fallo se sostiene con las reglas, pero el resumen
+  es ambiguo.
+
+Con esta revisión el conjunto pasaría de 490 a 491 estudios; L0853 aporta una GNN. No cambian las
+tres primeras familias.
