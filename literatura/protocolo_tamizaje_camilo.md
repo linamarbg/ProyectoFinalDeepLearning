@@ -225,9 +225,14 @@ Para el informe conviene una sola expresión por familia que tome lo correcto de
 
 Lina dejó en `resolucion_desacuerdos.csv` el fallo de los 34 desacuerdos entre los dos tamizajes.
 A pedido de Camilo, la herramienta de la sección «Uso de inteligencia artificial» los revisó con el
-título, el resumen completo de Scopus, los criterios y las cinco reglas de fallo. Es una segunda
-revisión automática: no reemplaza la confirmación humana que pide el protocolo de Lina. El juicio
-de cada caso está en `revision_fallos_desacuerdos.csv`, y no se modificó el archivo de Lina.
+título, el resumen completo de Scopus, los criterios y las cinco reglas de fallo. El juicio de cada
+caso está en `revision_fallos_desacuerdos.csv`, y no se modificó el archivo de Lina.
+
+**Confirmación humana.** El mismo 2026-11-09, Camilo leyó título y resumen de los 7 casos marcados
+(los dos con cambio y los cinco con reserva) y decidió cada uno. Sus decisiones están en la columna
+`decision_camilo` y coinciden con la revisión en los 7: incluir L0853, L0065, L0085 y L0109, y excluir
+L0869, L0364 y L0959. Camilo informó que también revisó los otros 27, en los que la revisión coincide
+con el fallo de Lina; para esos no quedó una decisión caso por caso.
 
 | Juicio | Casos |
 | --- | --- |
