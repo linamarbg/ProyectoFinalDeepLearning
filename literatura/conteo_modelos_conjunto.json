@@ -180,5 +180,69 @@
     "precision": 0.9702,
     "exhaustividad": 0.9722,
     "nivel_igual": 0.9505
+  },
+  "sensibilidad_sin_filtro_de_años": {
+    "registros_fuera_de_2018_2026": 195,
+    "incluidos_sin_disputa": 52,
+    "incluidos_por_un_solo_tamizaje_sin_fallo": 5,
+    "familias_que_añaden_los_incluidos_sin_disputa": {
+      "MLP/ANN": 40,
+      "RBF": 8,
+      "RNN simple/Elman": 3,
+      "LSTM": 2,
+      "CNN": 2,
+      "TDNN/NAR": 2,
+      "GRU": 1
+    },
+    "familias_todos_sin_filtro": {
+      "n": 542,
+      "LSTM": 273,
+      "MLP/ANN": 182,
+      "CNN": 76,
+      "GRU": 62,
+      "Transformer": 61,
+      "RNN simple/Elman": 59,
+      "TDNN/NAR": 27,
+      "TCN": 19,
+      "ELM": 17,
+      "RBF": 15,
+      "N-BEATS/N-HiTS": 11,
+      "GNN": 10,
+      "Autoencoder/GAN": 7,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_sin_filtro": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ],
+    "familias_todos_sin_filtro_con_los_disputados": {
+      "n": 547,
+      "LSTM": 273,
+      "MLP/ANN": 187,
+      "CNN": 76,
+      "GRU": 62,
+      "Transformer": 62,
+      "RNN simple/Elman": 60,
+      "TDNN/NAR": 27,
+      "TCN": 19,
+      "ELM": 17,
+      "RBF": 15,
+      "N-BEATS/N-HiTS": 11,
+      "GNN": 11,
+      "Autoencoder/GAN": 7,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_sin_filtro_con_los_disputados": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ]
   }
 }

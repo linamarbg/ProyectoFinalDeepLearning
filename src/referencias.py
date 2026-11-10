@@ -19,23 +19,29 @@ Variantes, registradas para que se vea qué se comparó y evaluadas solo en las 
 
 Escribe `resultados/referencias_validacion.csv` y las predicciones de las dos oficiales y de la
 mediana. En la comparación estadística, las tres deben listarse en `--referencias`.
+
+También escribe `resultados/referencias_variabilidad_semanal.csv`: cuánto varía entre semanas la
+diferencia de MAE de cada par y qué diferencia detectaría una prueba pareada por semanas.
 """
 from __future__ import annotations
 
+import itertools
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from config import SALIDA
+from config import FIN_TEST, INICIO_TEST, SALIDA
 from datos import cargar_panel, pliegues_externos
 from metricas import escala_mase, evaluar
+from piloto import diferencia_minima_detectable
 from salidas import actualizar_csv, guardar_predicciones
 from ventanas import fila_rezagada, indices_temporales
 
 ESTACIONALIDAD = 52   # semanas
 SEMILLA_REFERENCIA = 0  # son deterministas; el 0 solo completa el nombre del archivo
+SEMANAS_PRUEBA = (FIN_TEST - INICIO_TEST).days // 7 + 1  # semanas objetivo de la prueba
 
 
 def persistencia(p: pd.DataFrame) -> np.ndarray:
@@ -112,6 +118,35 @@ def evaluar_referencias(p: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(filas)
 
 
+def variabilidad_semanal(predicciones: dict[str, pd.DataFrame], semanas_prueba: int = SEMANAS_PRUEBA) -> pd.DataFrame:
+    """Mide cuánto varía entre semanas la diferencia de MAE de cada par de referencias.
+
+    Con esa desviación calcula la diferencia mínima detectable de una prueba pareada por semanas, para
+    las semanas de la prueba y para todas las de validación. El cálculo supone semanas independientes.
+    `autocorrelacion_1` dice cuánto se incumple: si es positiva, la diferencia detectable real es mayor.
+
+    Parámetros
+    ----------
+    predicciones : nombre de la referencia -> tabla con `semana_t1`, `y_real` y `y_pred`.
+    semanas_prueba : número de semanas del bloque de prueba.
+
+    Devuelve
+    -------
+    Una fila por par, con la diferencia `a - b` del MAE semanal.
+    """
+    mae = pd.DataFrame({nombre: (t["y_real"] - t["y_pred"]).abs().groupby(t["semana_t1"]).mean()
+                        for nombre, t in predicciones.items()})
+    filas = []
+    for a, b in itertools.combinations(mae.columns, 2):
+        d = (mae[a] - mae[b]).dropna()
+        sigma = float(d.std(ddof=1))
+        filas.append({"a": a, "b": b, "semanas": len(d), "dif_media": float(d.mean()), "sigma_semanal": sigma,
+                      "autocorrelacion_1": float(d.autocorr(1)), "semanas_prueba": semanas_prueba,
+                      "mde_semanas_prueba": diferencia_minima_detectable(sigma, semanas_prueba),
+                      "mde_semanas_validacion": diferencia_minima_detectable(sigma, len(d))})
+    return pd.DataFrame(filas)
+
+
 def main(salida: Path = SALIDA) -> int:
     p = cargar_panel()
     tabla = evaluar_referencias(p)
@@ -129,8 +164,15 @@ def main(salida: Path = SALIDA) -> int:
                                     pred[validacion], salida)
         print(f"{nombre}: {len(t)} predicciones en {ruta}")
 
-    with pd.option_context("display.width", 140, "display.max_columns", 20):
+    semanal = variabilidad_semanal({
+        nombre: pd.DataFrame({"semana_t1": t["semana_t1"].to_numpy(), "y_real": t["y_reg"].to_numpy(),
+                              "y_pred": pred[validacion]})
+        for nombre, pred in oficiales.items()})
+    actualizar_csv(Path(salida) / "resultados" / "referencias_variabilidad_semanal.csv", semanal, clave=["a", "b"])
+
+    with pd.option_context("display.width", 160, "display.max_columns", 20):
         print(tabla[tabla["pliegue"] == "todos"].round(4).to_string(index=False))
+        print(semanal.round(4).to_string(index=False))
     return 0
 
 

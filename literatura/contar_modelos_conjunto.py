@@ -11,6 +11,9 @@ El 2026-11-08 el detector de Camilo no estaba publicado, así que `FAMILIAS` lo 
 incluye la coincidencia con sus extracciones hechas desde el resumen, que produjo una herramienta de
 IA: es la coincidencia entre dos detectores automáticos. Los textos de los artículos no se guardan.
 
+El resultado también dice qué familias añadirían los estudios fuera de 2018-2026 si no hubiera filtro
+de años, para comprobar que el filtro no cambia las tres más usadas.
+
 Escribe `extraccion_lina.csv` y `conteo_modelos_conjunto.json`.
 """
 from __future__ import annotations
@@ -24,6 +27,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from consolidar_tamizaje import FUERA
 from preparar_tamizaje_lina import normalizar_titulo
 
 CARPETA = Path(__file__).resolve().parent
@@ -145,6 +149,44 @@ def contar(e: pd.DataFrame) -> dict:
     return salida
 
 
+def sensibilidad_sin_filtro(conjunto: pd.DataFrame, lina: pd.DataFrame, camilo: pd.DataFrame,
+                            claves: dict[str, str], en_periodo: dict[str, int]) -> dict:
+    """Cuenta las familias que añadirían los estudios fuera de 2018-2026 si no hubiera filtro de años.
+
+    Un estudio entra si lo incluyen los dos tamizajes o el único que lo tiene. Los que incluye solo
+    uno de los dos que lo evaluaron no tienen fallo, así que se cuentan aparte, como cota superior.
+    `en_periodo` es el conteo de familias del conjunto filtrado, con su `n`.
+    """
+    fuera = conjunto[conjunto["como_se_decidio"] == FUERA]
+    decision, resumenes = lina.set_index("id_registro")["decision"], lina.set_index("id_registro")["resumen"]
+    de_camilo = camilo.set_index("id_registro")["familias"]
+    conteos, estudios = {"sin_disputa": Counter(), "en_disputa": Counter()}, Counter()
+    for r in fuera.itertuples():
+        pasa_lina, pasa_camilo = decision.get(r.id_lina) == "incluir", r.id_camilo in de_camilo.index
+        if not (pasa_lina or pasa_camilo):
+            continue
+        if pasa_camilo:
+            familias = [f for f in de_camilo[r.id_camilo].split(";") if f]
+        else:
+            familias = familias_en(f"{r.titulo} {resumenes[r.id_lina]} {claves.get(normalizar_titulo(r.titulo), '')}")
+        grupo = "en_disputa" if r.id_lina and r.id_camilo and pasa_lina != pasa_camilo else "sin_disputa"
+        conteos[grupo].update(familias)
+        estudios[grupo] += 1
+
+    def total(*grupos: str) -> dict:
+        suma = Counter({k: v for k, v in en_periodo.items() if k != "n"})
+        for g in grupos:
+            suma.update(conteos[g])
+        return {"n": en_periodo["n"] + sum(estudios[g] for g in grupos), **dict(suma.most_common())}
+
+    sin_filtro, con_disputa = total("sin_disputa"), total("sin_disputa", "en_disputa")
+    return {"registros_fuera_de_2018_2026": len(fuera),
+            "incluidos_sin_disputa": estudios["sin_disputa"], "incluidos_por_un_solo_tamizaje_sin_fallo": estudios["en_disputa"],
+            "familias_que_añaden_los_incluidos_sin_disputa": dict(conteos["sin_disputa"].most_common()),
+            "familias_todos_sin_filtro": sin_filtro, "top3_sin_filtro": list(sin_filtro)[1:4],
+            "familias_todos_sin_filtro_con_los_disputados": con_disputa, "top3_sin_filtro_con_los_disputados": list(con_disputa)[1:4]}
+
+
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--extraccion-camilo", required=True)
@@ -158,19 +200,22 @@ def main() -> int:
     de_camilo = camilo[camilo["id_registro"].isin(incluidos["id_camilo"])]
     faltan = incluidos[~incluidos["id_camilo"].isin(de_camilo["id_registro"])]
 
-    propia = extraer(faltan, lina, palabras_clave())
+    claves = palabras_clave()
+    propia = extraer(faltan, lina, claves)
     propia.sort_values("id_registro").to_csv(CARPETA / "extraccion_lina.csv", index=False, encoding="utf-8")
     columnas = list(camilo.columns)
     if len(de_camilo) + len(propia) != len(incluidos):
         raise RuntimeError("La extracción no cubre todos los estudios incluidos.")
 
     titulos = conjunto.set_index("id_camilo")["titulo"]
+    conteo = contar(pd.concat([de_camilo[columnas], propia[columnas]], ignore_index=True))
     resumen = {"estudios_de_la_extraccion_de_camilo": len(de_camilo), "estudios_extraidos_aqui": len(propia),
-               **contar(pd.concat([de_camilo[columnas], propia[columnas]], ignore_index=True)),
+               **conteo,
                "solo_extraccion_de_camilo": {k: v for k, v in contar(de_camilo).items() if k.startswith(("familias_todos", "top3_todos"))},
                "solo_estudios_extraidos_aqui": {k: v for k, v in contar(propia).items() if k.startswith(("familias_todos", "top3_todos"))},
                "acceso_a_texto_completo_en_niveles_A_y_C": propia.loc[propia["nivel"] != "B", "acceso"].value_counts().to_dict(),
-               "calibracion_del_detector": calibrar(camilo, titulos, scopus)}
+               "calibracion_del_detector": calibrar(camilo, titulos, scopus),
+               "sensibilidad_sin_filtro_de_años": sensibilidad_sin_filtro(conjunto, lina, camilo, claves, conteo["familias_todos"])}
     (CARPETA / "conteo_modelos_conjunto.json").write_text(json.dumps(resumen, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(resumen, indent=2, ensure_ascii=False))
     return 0
