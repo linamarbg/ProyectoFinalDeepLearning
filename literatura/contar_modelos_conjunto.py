@@ -1,7 +1,8 @@
 """Extrae los modelos de los estudios que faltaban y cuenta las familias en el conjunto final.
 
 Uso:
-    python3 literatura/contar_modelos_conjunto.py --extraccion-camilo extraccion_texto_completo.csv --scopus scopus_S1.csv
+    python3 literatura/contar_modelos_conjunto.py --extraccion-camilo extraccion_texto_completo.csv --scopus scopus_S1.csv \
+        --texto-completo-camilo texto_completo_adicional_camilo.csv
 
 Los estudios incluidos en `tamizaje_conjunto.csv` que no están en la extracción de Camilo se procesan
 con el método de su protocolo. El nivel sale de cuántas familias nombran el título, el resumen y las
@@ -10,6 +11,10 @@ palabras clave: A, dos o más; B, una; C, ninguna. Los textos completos leídos 
 El 2026-11-08 el detector de Camilo no estaba publicado, así que `FAMILIAS` lo reescribe. El resultado
 incluye la coincidencia con sus extracciones hechas desde el resumen, que produjo una herramienta de
 IA: es la coincidencia entre dos detectores automáticos. Los textos de los artículos no se guardan.
+
+`--texto-completo-camilo` aplica los textos completos que la herramienta de Camilo obtuvo después,
+para estudios que estaban extraídos desde el resumen. Esas filas reemplazan a las de su extracción o
+a las de `extraccion_lina.csv` solo en el conteo; los dos archivos de extracción no cambian.
 
 El resultado también dice qué familias añadirían los estudios fuera de 2018-2026 si no hubiera filtro
 de años, para comprobar que el filtro no cambia las tres más usadas.
@@ -187,10 +192,42 @@ def sensibilidad_sin_filtro(conjunto: pd.DataFrame, lina: pd.DataFrame, camilo: 
             "familias_todos_sin_filtro_con_los_disputados": con_disputa, "top3_sin_filtro_con_los_disputados": list(con_disputa)[1:4]}
 
 
+CAMPOS_EXTRAIDOS = ["fuente_extraccion", "familias", "referencias_no_neuronales", "metricas", "frecuencia",
+                    "horizonte", "usa_ingenua"]
+
+
+def aplicar_textos_adicionales(de_camilo: pd.DataFrame, propia: pd.DataFrame,
+                               adicional: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame, list[str]]:
+    """Reemplaza la extracción desde el resumen por la del texto completo en los estudios de `adicional`.
+
+    Cada fila reemplaza la de la extracción de Camilo, por `id_camilo`, o si el estudio no está en ella,
+    la de `propia`, por `id_lina`. Solo se aplican las filas leídas en texto completo.
+
+    Raises
+    ------
+    ValueError
+        Si un estudio no está entre los incluidos o ya estaba extraído en texto completo.
+    """
+    de_camilo, propia = de_camilo.copy(), propia.copy()
+    aplicados = []
+    for r in adicional[adicional["fuente_extraccion"] == "texto completo"].itertuples():
+        tabla, fila = de_camilo, de_camilo["id_registro"] == r.id_camilo
+        if not r.id_camilo or not fila.any():
+            tabla, fila = propia, propia["id_registro"] == r.id_lina
+        if fila.sum() != 1:
+            raise ValueError(f"{r.id_lina} no está entre los estudios incluidos.")
+        if (tabla.loc[fila, "fuente_extraccion"] == "texto completo").any():
+            raise ValueError(f"{r.id_lina} ya estaba extraído en texto completo.")
+        tabla.loc[fila, CAMPOS_EXTRAIDOS] = [getattr(r, c) for c in CAMPOS_EXTRAIDOS]
+        aplicados.append(r.id_lina)
+    return de_camilo, propia, aplicados
+
+
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--extraccion-camilo", required=True)
     args.add_argument("--scopus", required=True)
+    args.add_argument("--texto-completo-camilo", help="textos completos adicionales de Camilo")
     a = args.parse_args()
 
     leer = lambda ruta: pd.read_csv(ruta, dtype=str, keep_default_na=False)
@@ -207,9 +244,14 @@ def main() -> int:
     if len(de_camilo) + len(propia) != len(incluidos):
         raise RuntimeError("La extracción no cubre todos los estudios incluidos.")
 
+    aplicados = []
+    if a.texto_completo_camilo:
+        de_camilo, propia, aplicados = aplicar_textos_adicionales(de_camilo, propia, leer(a.texto_completo_camilo))
+
     titulos = conjunto.set_index("id_camilo")["titulo"]
     conteo = contar(pd.concat([de_camilo[columnas], propia[columnas]], ignore_index=True))
     resumen = {"estudios_de_la_extraccion_de_camilo": len(de_camilo), "estudios_extraidos_aqui": len(propia),
+               "textos_completos_adicionales_de_camilo": aplicados,
                **conteo,
                "solo_extraccion_de_camilo": {k: v for k, v in contar(de_camilo).items() if k.startswith(("familias_todos", "top3_todos"))},
                "solo_estudios_extraidos_aqui": {k: v for k, v in contar(propia).items() if k.startswith(("familias_todos", "top3_todos"))},

@@ -23,19 +23,19 @@
     "E2": 102,
     "E3": 1556,
     "E4": 88,
-    "E5": 51
+    "E5": 50
   },
-  "incluidos": 490,
+  "incluidos": 491,
   "incluidos_por_tipo": {
     "otro": 281,
-    "congreso": 202,
+    "congreso": 203,
     "preprint": 7
   },
   "como_se_decidio_los_incluidos": {
     "acuerdo": 278,
     "solo_camilo": 135,
     "solo_lina": 57,
-    "resolucion_desacuerdo": 20
+    "resolucion_desacuerdo": 21
   },
   "por_tamizaje_en_periodo": {
     "lina": {
@@ -68,7 +68,7 @@
     "total": 39,
     "fuera_de_periodo": 5,
     "resueltos": 34,
-    "incluir": 20,
-    "excluir": 14
+    "incluir": 21,
+    "excluir": 13
   }
 }

@@ -35,6 +35,7 @@ L0803,B,resumen,LSTM,,,,,,
 L0819,A,resumen,LSTM;Transformer;TCN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
 L0825,B,resumen,LSTM,,,,,,
 L0851,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0853,B,resumen,GNN,,,,,,
 L0876,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
 L0879,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
 L0883,B,resumen,MLP/ANN,,,,,,
