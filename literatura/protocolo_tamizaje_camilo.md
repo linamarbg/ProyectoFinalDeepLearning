@@ -257,3 +257,34 @@ con el fallo de Lina; para esos no quedó una decisión caso por caso.
 
 Con esta revisión el conjunto pasaría de 490 a 491 estudios; L0853 aporta una GNN. No cambian las
 tres primeras familias.
+
+## Textos completos adicionales (2026-11-09)
+
+Se buscó el texto completo de los cuatro casos de la revisión que dependían de él (L0853, L0065,
+L0085 y L0109) y de los 30 estudios de niveles A y C que la extracción de Lina dejó desde el
+resumen. Se usó el mismo detector, ejecutado dentro de la página del artículo o sobre el PDF de
+acceso abierto; el texto no sale del navegador ni se guarda. Al patrón que marca el inicio de los
+resultados se le añadieron los numerales romanos de IEEE («IV. Results»). El resultado está en
+`texto_completo_adicional_camilo.csv`.
+
+**Obtenidos (6).** L0065 (Scientific Reports), L0085 (Cogent Engineering), L0109 (IEEE Access, de
+acceso abierto), L0511 (copia en el repositorio de Göttingen), L0328 (Emerald) y L0286 (Current
+Science).
+
+**No accesibles (28).**
+- 26 de IEEE: por el proxy de Uninorte, IEEE respondió con una verificación contra bots («Max
+  challenge attempts exceeded»), que no se intentó evitar. Entre ellos está L0853.
+- L0029: su DOI no está registrado (doi.org responde 404).
+- La página de Oxford de L0511 también pidió esa verificación, pero se encontró la copia abierta.
+
+**Verificaciones.** Los tres incluidos que dependían del texto completo se mantienen:
+- L0065: la CNN elige entre seis candidatos, y dos son redes (BPNN y ELM).
+- L0085: la serie es la producción provincial en toneladas, no rendimiento por hectárea.
+- L0109: el clima entra rezagado (t−1) y la validación respeta el orden temporal.
+
+L0853 queda incluido por la revisión, sin confirmar en el texto completo.
+
+**Efecto en el conteo.** En el corte de texto completo del conteo conjunto, los 90 estudios pasan a
+96: LSTM 63 → 65, MLP/ANN 37 → 40 y CNN 32 → 33. El orden no cambia. Hay dos correcciones frente al
+resumen: L0286 no usa una MLP como modelo (la ANN solo aparece en la introducción) y L0511 no usa una
+RNN simple.
