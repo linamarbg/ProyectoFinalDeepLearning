@@ -9,10 +9,10 @@ Las decisiones del proyecto están en [DECISIONES.md](DECISIONES.md). Léelas an
 ## Datos
 
 ```bash
-python3 src/descargar_datos.py
+python3 src/descargar_datos.py --desde CARPETA
 ```
 
-El script descarga los archivos a `datos/`, desde el [repositorio público del proyecto anterior](https://github.com/linamarbg/Entregable3MachineLearningProject), y verifica su SHA-256. La carpeta `datos/` no se sube a git.
+El script copia los archivos a `datos/` desde la carpeta privada de los autores y verifica su SHA-256. Cualquier otra persona puede armarlos desde los microdatos públicos del DANE con `--dane`; los pasos están en [src/armado_panel/README.md](src/armado_panel/README.md). El panel no se publica, y la carpeta `datos/` no se sube a git.
 
 ## Estructura
 

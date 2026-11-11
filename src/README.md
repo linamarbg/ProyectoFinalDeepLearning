@@ -6,7 +6,8 @@ Código común para entrenar y evaluar los modelos. No define ninguna arquitectu
 
 | Archivo | Qué hace |
 | --- | --- |
-| `descargar_datos.py` | Descarga los datos y verifica su SHA-256 |
+| `descargar_datos.py` | Deja los datos en `datos/` y verifica su SHA-256: desde la carpeta privada de Drive o armándolos desde el DANE |
+| `armado_panel/` | Scripts del Entregable 1 que arman el panel desde los microdatos del DANE |
 | `config.py` | Rutas, partición, ventana y lista cerrada de variables de entrada |
 | `datos.py` | Carga el panel y define los pliegues. Por defecto no lee 2025 |
 | `ventanas.py` | Arma los canales por corredor y ajusta las covariables solo en entrenamiento |
@@ -23,9 +24,19 @@ Código común para entrenar y evaluar los modelos. No define ninguna arquitectu
 
 ## Uso
 
+Los autores copian los datos desde su carpeta privada de Drive:
+
 ```bash
-python3 src/descargar_datos.py
+python3 src/descargar_datos.py --desde CARPETA
 ```
+
+Cualquier otra persona los arma desde los microdatos públicos del DANE, con un entorno que tenga `armado_panel/requirements.txt`. Descarga unos 1,8 GB, y el panel sale idéntico al de los autores. Los pasos están en `armado_panel/README.md`.
+
+```bash
+python3 src/descargar_datos.py --dane --python RUTA_AL_PYTHON
+```
+
+El panel armado no se publica: las condiciones del catálogo del DANE piden su visto bueno escrito para poner los datos a disposición de múltiples usuarios.
 
 ```bash
 python3 src/referencias.py
