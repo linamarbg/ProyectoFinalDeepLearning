@@ -1,0 +1,185 @@
+{
+ "fecha": "2026-11-11",
+ "commit_lina": "80a3914",
+ "filas_entrenamiento": 622244,
+ "n_covariables": 33,
+ "cardinalidad_con_categoria_nueva": {
+  "mercado": 33,
+  "depto_origen": 31,
+  "cod_mpio": 913,
+  "grupo_dom": 9
+ },
+ "dim_embedding": {
+  "mercado": 16,
+  "depto_origen": 16,
+  "cod_mpio": 16,
+  "grupo_dom": 5
+ },
+ "oculta_cabeza": 64,
+ "kernel_cnn": 3,
+ "verificado_con_pytorch": "2.15.0",
+ "modelos": {
+  "MLP": {
+   "configuraciones": [
+    {
+     "unidades": 32,
+     "capas": 2,
+     "cuerpo": 6080,
+     "cabeza": 7681,
+     "embeddings": 15677,
+     "total": 29438
+    },
+    {
+     "unidades": 32,
+     "capas": 3,
+     "cuerpo": 7136,
+     "cabeza": 7681,
+     "embeddings": 15677,
+     "total": 30494
+    },
+    {
+     "unidades": 64,
+     "capas": 2,
+     "cuerpo": 14208,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 39614
+    },
+    {
+     "unidades": 64,
+     "capas": 3,
+     "cuerpo": 18368,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 43774
+    },
+    {
+     "unidades": 128,
+     "capas": 2,
+     "cuerpo": 36608,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 66110
+    },
+    {
+     "unidades": 128,
+     "capas": 3,
+     "cuerpo": 53120,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 82622
+    }
+   ],
+   "minimo_sin_embeddings": 13761,
+   "maximo_sin_embeddings": 66945
+  },
+  "LSTM": {
+   "configuraciones": [
+    {
+     "unidades": 32,
+     "capas": 1,
+     "cuerpo": 4736,
+     "cabeza": 7681,
+     "embeddings": 15677,
+     "total": 28094
+    },
+    {
+     "unidades": 32,
+     "capas": 2,
+     "cuerpo": 13184,
+     "cabeza": 7681,
+     "embeddings": 15677,
+     "total": 36542
+    },
+    {
+     "unidades": 64,
+     "capas": 1,
+     "cuerpo": 17664,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 43070
+    },
+    {
+     "unidades": 64,
+     "capas": 2,
+     "cuerpo": 50944,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 76350
+    },
+    {
+     "unidades": 128,
+     "capas": 1,
+     "cuerpo": 68096,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 97598
+    },
+    {
+     "unidades": 128,
+     "capas": 2,
+     "cuerpo": 200192,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 229694
+    }
+   ],
+   "minimo_sin_embeddings": 12417,
+   "maximo_sin_embeddings": 214017
+  },
+  "CNN": {
+   "configuraciones": [
+    {
+     "unidades": 32,
+     "capas": 2,
+     "cuerpo": 3424,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 28830
+    },
+    {
+     "unidades": 32,
+     "capas": 3,
+     "cuerpo": 6528,
+     "cabeza": 9729,
+     "embeddings": 15677,
+     "total": 31934
+    },
+    {
+     "unidades": 64,
+     "capas": 2,
+     "cuerpo": 12992,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 42494
+    },
+    {
+     "unidades": 64,
+     "capas": 3,
+     "cuerpo": 25344,
+     "cabeza": 13825,
+     "embeddings": 15677,
+     "total": 54846
+    },
+    {
+     "unidades": 128,
+     "capas": 2,
+     "cuerpo": 50560,
+     "cabeza": 22017,
+     "embeddings": 15677,
+     "total": 88254
+    },
+    {
+     "unidades": 128,
+     "capas": 3,
+     "cuerpo": 99840,
+     "cabeza": 22017,
+     "embeddings": 15677,
+     "total": 137534
+    }
+   ],
+   "minimo_sin_embeddings": 13153,
+   "maximo_sin_embeddings": 121857
+  }
+ }
+}
