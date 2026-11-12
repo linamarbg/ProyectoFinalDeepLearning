@@ -1,8 +1,9 @@
-# Modelos seleccionados: borrador de Camilo (versión 2)
+# Modelos seleccionados
 
-Fecha: 2026-11-11. Esta versión recoge los ajustes que Lina propuso el 10 de noviembre sobre la
-primera (2026-11-08). Cuando la acordemos, pasa a `literatura/modelos_seleccionados.md`, que es el
-archivo que lee `src/`. Las cifras salen de estos archivos:
+Acordado por Camilo y Lina el 2026-11-11. Parte del borrador de Camilo (versión 1 del 2026-11-08 y
+versión 2 en el commit 621dec5), con los ajustes de Lina del 10 de noviembre y sus dos precisiones
+del 11: los tamaños de los *embeddings* son fijos en todos los pliegues y la CNN usa relleno causal.
+Es el archivo que lee `src/`. Las cifras salen de estos archivos:
 
 - `conteo_modelos_conjunto.json` (rama `lina/pipeline`, commit 80a3914): conteos de la sección 1.
 - `configuraciones_texto_completo.json` y `extraccion_texto_completo.csv`: lo que hacen los
@@ -136,9 +137,15 @@ categorías nuevas. Con las 622.244 filas de entrenamiento (semana objetivo hast
 | `cod_mpio` | 913 | 16 | 14.608 |
 | `grupo_dom` | 9 | 5 | 45 |
 
-En total son 53 dimensiones y 15.677 parámetros, iguales para las tres redes. Cada pliegue de
-validación ve menos semanas y puede tener vocabularios más pequeños, así que estos tamaños son el
-máximo. La regla es nuestra; el tope evita que `cod_mpio` domine la entrada de la cabeza.
+En total son 53 dimensiones y 15.677 parámetros, iguales para las tres redes. La regla es nuestra; el
+tope evita que `cod_mpio` domine la entrada de la cabeza.
+
+**Los tamaños son fijos en todos los pliegues.** Se calculan una vez con todo el entrenamiento y no
+con el vocabulario de cada pliegue. Si se recalcularan, la red cambiaría de un pliegue a otro: en k1 a
+k3, `mercado` tiene 30 categorías (contando el 0) y la regla le daría 15 dimensiones en vez de 16. Lo
+que sí cambia por pliegue es el número de filas de cada tabla, que sigue el vocabulario del pliegue;
+las categorías que el pliegue no vio en entrenamiento van al 0. Por eso los 15.677 parámetros de los
+*embeddings* son los del entrenamiento completo, y en k1 a k4 son algo menos.
 
 ### Cuerpo de cada red
 
@@ -146,17 +153,20 @@ máximo. La regla es nuestra; el tope evita que `cod_mpio` domine la entrada de 
   Su representación es la salida de la última capa.
 - **LSTM:** 1 o 2 capas sobre la secuencia, con *dropout* entre capas cuando hay dos. Su
   representación es el último estado oculto de la última capa.
-- **CNN 1D:** 2 o 3 bloques de convolución con *kernel* 3, relleno que conserva la longitud, ReLU y
-  *dropout*. Su representación concatena dos vectores: el promedio global sobre las 52 semanas, que
-  resume el año, y la salida en la última semana, que con 2 o 3 bloques ve las últimas 5 o 7 semanas.
-  El promedio global por sí solo perdería la posición, y en un pronóstico a una semana la más
-  reciente es la que más pesa.
+- **CNN 1D:** 2 o 3 bloques de convolución con *kernel* 3, **relleno causal** (2 ceros solo hacia el
+  pasado), ReLU y *dropout*. Su representación concatena dos vectores: el promedio global sobre las
+  52 semanas, que resume el año, y la salida en la última semana, que con 2 o 3 bloques ve las últimas
+  5 o 7 semanas. El promedio global por sí solo perdería la posición, y en un pronóstico a una semana
+  la más reciente es la que más pesa. Con relleno simétrico, la última semana vería solo 3 o 4
+  semanas, porque la mitad de cada filtro caería sobre ceros del futuro; ambos lo comprobamos en
+  PyTorch.
 
 ### Cabeza común
 
 Las tres terminan en la misma cabeza. Concatenan su representación con las 33 covariables y los 53
 valores de los *embeddings*, y aplican una capa oculta de 64 unidades con ReLU y *dropout*, seguida
-de una capa densa a una salida. Con una sola capa densa, las covariables y los *embeddings* entrarían
+de una capa densa a una salida. El *dropout* de la cabeza es el mismo que el del cuerpo en cada
+configuración. Con una sola capa densa, las covariables y los *embeddings* entrarían
 solo de forma lineal, y parte de la diferencia entre modelos vendría de cuánto compensa cada cuerpo
 esa limitación y no de cómo lee la ventana. La capa oculta es fija y no entra en la búsqueda.
 
@@ -225,11 +235,11 @@ pasa de tres veces los parámetros del MLP. Por eso conviene reportar el número
 configuración ganadora de cada modelo junto a su error: si la LSTM gana con 200.000 parámetros, parte
 de la ventaja puede venir del tamaño.
 
-## 6. Por decidir con Lina
+## 6. Pendiente
 
-1. Confirmar la cabeza con una capa oculta de 64 unidades y la regla de los *embeddings*.
-2. Confirmar la representación de la CNN: promedio global más la última semana.
-3. Confirmar las 20 configuraciones cuando esté medido el tiempo por época.
-4. Repartir lo que falta del enunciado: la tabla de síntesis con métricas, la equivalencia con el
-   modelo logístico o la SVR lineal y el análisis por modelo. La sección 5 ya cubre las fórmulas de los
-   parámetros.
+1. Lina confirma las 20 configuraciones por modelo cuando mida el tiempo por época de la LSTM en la
+   GPU.
+2. Secciones del enunciado que faltan:
+   - Camilo: la tabla de síntesis con métricas y la equivalencia con el modelo logístico o la SVR
+     lineal.
+   - Lina: el análisis por modelo. La sección 5 ya da las fórmulas de los parámetros.

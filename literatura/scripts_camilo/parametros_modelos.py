@@ -94,7 +94,7 @@ class Red(nn.Module):
             rep = u
         else:
             dims = [CANALES] + [u] * capas
-            self.cuerpo = nn.Sequential(*[nn.Conv1d(a, b, KERNEL, padding=KERNEL // 2)
+            self.cuerpo = nn.Sequential(*[nn.Conv1d(a, b, KERNEL, padding=KERNEL - 1)  # el relleno no cambia el número de parámetros
                                           for a, b in zip(dims, dims[1:])])
             rep = 2 * u
         self.cabeza = nn.Sequential(nn.Linear(rep + n_cov + sum(d for _, d in emb), OCULTA_CABEZA),
