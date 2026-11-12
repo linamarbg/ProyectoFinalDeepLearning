@@ -64,8 +64,12 @@ nueva de leer la ventana:
 
 ## 2. Estudios que los respaldan
 
-Diez estudios con texto completo mencionan las tres arquitecturas en sus resultados, sobre series
-agroalimentarias. Lina comprobó que los diez siguen incluidos en el conjunto acordado.
+Diez estudios con texto completo, sobre series agroalimentarias, nombran las tres arquitecturas en
+sus resultados. Lina comprobó que los diez siguen incluidos en el conjunto acordado. La lectura de
+cada uno para la tabla de síntesis (`sintesis_y_equivalencia_camilo.md`, 2026-11-11) mostró que
+solo cinco entrenan las tres por separado: S1-0718, S1-1151, S1-1181, A1-01 y A1-14. Los otros cinco
+entrenan dos y nombran la tercera, o la usan dentro de un híbrido. La selección no depende de estos
+diez: sale del conteo de la sección 1.
 
 | Id | Año | Tema | Identificador |
 | --- | --- | --- | --- |
@@ -80,8 +84,8 @@ agroalimentarias. Lina comprobó que los diez siguen incluidos en el conjunto ac
 | A1-01 | 2025 | Futuros de maní | arXiv:2501.16697 |
 | A1-14 | 2026 | Demanda en la cadena del café | arXiv:2606.08314 |
 
-«Mencionan las tres» quiere decir que las nombran en los resultados, no que las tres sean el modelo
-propuesto. Los demás estudios que usan cada familia están en `extraccion_texto_completo.csv`
+El detector las encontró nombradas en la sección de resultados, pero nombrar no es entrenar: en
+S1-0101, por ejemplo, la CNN solo aparece al citar otro estudio. Los demás estudios que usan cada familia están en `extraccion_texto_completo.csv`
 (columna `familias`).
 
 ## 3. Lo que hacen los estudios
