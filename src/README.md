@@ -1,6 +1,6 @@
 # Pipeline
 
-Código común para entrenar y evaluar los modelos. No define ninguna arquitectura: los tres modelos saldrán de `literatura/modelos_seleccionados.md`.
+Código común para entrenar y evaluar los modelos. Los tres modelos están en `modelos.py`, con el diseño provisional del borrador de Camilo; el definitivo saldrá de `literatura/modelos_seleccionados.md`.
 
 ## Archivos
 
@@ -19,7 +19,10 @@ Código común para entrenar y evaluar los modelos. No define ninguna arquitectu
 | `salidas.py` | Escribe predicciones y tablas de métricas |
 | `congelar_prueba.py` | Guarda y verifica el hash del conjunto de prueba |
 | `prueba_humo.py` | Prueba la cadena completa con un modelo trivial |
+| `modelos.py` | MLP, LSTM y CNN con la cabeza común; diseño provisional hasta cerrar `literatura/modelos_seleccionados.md` |
+| `medir_tiempo.py` | Mide los segundos por época de cada modelo en el pliegue k4, con datos sintéticos |
 | `colab_prueba_gpu.ipynb` | Corre la prueba de humo en Colab con GPU y Drive, sin tokens |
+| `colab_tiempos.ipynb` | Corre `medir_tiempo.py` en Colab con GPU |
 | `pruebas/` | Pruebas automáticas. Ninguna lee 2025 |
 
 ## Uso
