@@ -1,0 +1,27 @@
+format: jb-book
+root: intro
+parts:
+  - caption: 1-2. Problema, datos y EDA
+    chapters:
+      - file: eda/01_problema_dataset
+      - file: eda/02_eda_general
+      - file: eda/03_eda_series
+      - file: eda/decisiones_para_modelos
+  - caption: 3. Estado del arte
+    chapters:
+      - file: estado_arte/busqueda
+      - file: estado_arte/modelos_seleccionados
+      - file: estado_arte/sintesis_y_equivalencia
+  - caption: 4. Diseño experimental
+    chapters:
+      - file: diseno/decisiones
+      - file: diseno/preregistro
+      - file: diseno/estadistica
+  - caption: 5. Resultados
+    chapters:
+      - file: resultados/resultados
+  - caption: Anexos
+    chapters:
+      - file: anexos/reproducir
+      - file: anexos/protocolo_camilo
+      - file: anexos/protocolo_lina

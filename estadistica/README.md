@@ -62,3 +62,28 @@ provisionales que no se guardan en el repositorio:
 - evaluación en las últimas 52 semanas del entrenamiento, sin tocar 2025.
 
 Corrió sin errores. Falta repetirlo con los archivos de Lina.
+
+## Ensayo con las referencias de Lina (2026-11-11)
+
+Se repitió con los archivos reales de las referencias. `src/referencias.py` (rama `lina/pipeline`,
+commit f6e260c) se corrió en local y escribió `persistencia_s0`, `ingenuo_estacional_s0` y
+`mediana_entrenamiento_s0`. Cubren 374.740 filas en 208 semanas de validación (k1 a k4), y sus MAE
+coinciden con `resultados/referencias_validacion.csv`.
+
+Las tres redes se reemplazaron por predicciones **sintéticas**: mezclas de la mediana y la
+persistencia con ruido, 6 semillas cada una. Sirven solo para probar el código, así que sus cifras no
+se informan ni se guardan. El comando fue:
+
+```bash
+python estadistica/ejecutar_comparacion.py RUTA/resultados/predicciones --delta 0.0032 \
+    --referencias persistencia,ingenuo_estacional,mediana_entrenamiento
+```
+
+Corrió sin errores en 5 segundos (Apple M5) y escribió los ocho archivos de salida. El formato de
+`src/salidas.py` es el que lee este script, así que con el piloto solo hay que apuntarlo a la
+carpeta de predicciones de Drive. Hay que recordar dos cosas:
+
+- La mediana del entrenamiento tiene el menor MAE de las tres referencias, así que debe ir en
+  `--referencias`.
+- En validación, el MASE comparable con `src/` necesita `--escala-mase` con la escala de cada
+  pliegue.
