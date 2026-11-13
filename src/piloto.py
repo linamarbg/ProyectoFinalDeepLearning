@@ -1,9 +1,13 @@
 """Estudio piloto: variabilidad de la métrica primaria y número de ejecuciones necesario.
 
-Uso, cuando ya existan las corridas del piloto en resultados/metricas_por_corrida.csv:
-    python3 src/piloto.py --delta <δ> --pliegue 4 --modelos a,b,c
+Uso, en este orden:
+    python3 src/piloto.py correr --semillas 1,2,3,4,5 --pliegue 4      # en Colab, con --salida "$DIR_SALIDA"
+    python3 src/piloto.py resumir --delta <δ> --pliegue 4 --modelos mlp,lstm,cnn
 
-Escribe `resultados/piloto_por_modelo.csv` y `resultados/piloto_por_par.csv`.
+`correr` entrena los tres modelos base y la referencia lineal con la configuración que eligió la
+búsqueda (`resultados/busqueda_elegidas.csv`), con cada semilla, y evalúa el bloque externo del
+pliegue. Se puede retomar si la sesión se corta. `resumir` lee `resultados/metricas_por_corrida.csv`
+y escribe `resultados/piloto_por_modelo.csv` y `resultados/piloto_por_par.csv`.
 
 El número de ejecuciones usa la aproximación normal que pide el enunciado:
 R ≈ (z_{1-α/2} + z_{1-β})² σ_d² / δ². Con pocas semillas se queda algo corta frente a la t exacta
@@ -122,14 +126,57 @@ def correr_piloto(fabricas: dict[str, Callable], configuraciones: dict[str, dict
         correr_pliegue(fabricas[modelo], cfg, p, salida=salida)
 
 
+def desde_busqueda(elegidas: pd.DataFrame) -> tuple[dict[str, Callable], dict[str, dict]]:
+    """Arma las fábricas y configuraciones del piloto con la fila elegida de cada modelo.
+
+    Raises
+    ------
+    ValueError
+        Si algún modelo aparece más de una vez.
+    """
+    from busqueda import ENTRENAMIENTO
+    from modelos import construir
+
+    if elegidas["modelo"].duplicated().any():
+        raise ValueError("Cada modelo debe tener una sola configuración elegida.")
+    fabricas, configuraciones = {}, {}
+    for f in elegidas.itertuples():
+        unidades = None if pd.isna(f.unidades) else int(f.unidades)
+        capas = None if pd.isna(f.capas) else int(f.capas)
+        abandono = float(f.abandono)
+
+        def fabrica(d, nombre=f.modelo, u=unidades, c=capas, a=abandono):
+            return construir(nombre, d, u, c, a)
+
+        fabricas[f.modelo] = fabrica
+        configuraciones[f.modelo] = {"tasa_aprendizaje": float(f.tasa_aprendizaje), **ENTRENAMIENTO}
+    return fabricas, configuraciones
+
+
 def main() -> int:
-    args = argparse.ArgumentParser(description=__doc__)
-    args.add_argument("--delta", type=float, required=True)
-    args.add_argument("--pliegue", type=int, required=True)
-    args.add_argument("--modelos", required=True, help="separados por comas")
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = args.add_subparsers(dest="accion", required=True)
+    co = sub.add_parser("correr")
+    co.add_argument("--semillas", required=True, help="separadas por comas; al menos 5")
+    co.add_argument("--pliegue", type=int, required=True)
+    co.add_argument("--salida", type=Path, default=Path(SALIDA))
+    co.add_argument("--elegidas", type=Path, help="por defecto, resultados/busqueda_elegidas.csv de la salida")
+    re_ = sub.add_parser("resumir")
+    re_.add_argument("--delta", type=float, required=True)
+    re_.add_argument("--pliegue", type=int, required=True)
+    re_.add_argument("--modelos", required=True, help="separados por comas")
+    re_.add_argument("--salida", type=Path, default=Path(SALIDA))
     a = args.parse_args()
 
-    carpeta = Path(SALIDA) / "resultados"
+    if a.accion == "correr":
+        from datos import cargar_panel
+        elegidas = pd.read_csv(a.elegidas or a.salida / "resultados" / "busqueda_elegidas.csv")
+        fabricas, configuraciones = desde_busqueda(elegidas)
+        correr_piloto(fabricas, configuraciones, [int(s) for s in a.semillas.split(",")], a.pliegue,
+                      cargar_panel(), a.salida)
+        return 0
+
+    carpeta = Path(a.salida) / "resultados"
     metricas = pd.read_csv(carpeta / "metricas_por_corrida.csv")
     por_modelo, por_par = resumir_piloto(metricas, a.delta, a.pliegue, a.modelos.split(","))
     por_modelo.to_csv(carpeta / "piloto_por_modelo.csv", index=False)

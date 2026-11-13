@@ -88,3 +88,25 @@ def test_elegir_desempata_por_parametros():
     lista = pd.DataFrame({"modelo": ["mlp", "mlp"], "configuracion": ["c01", "c02"]})
     r = lista.assign(mae_parada=[0.3, 0.3], parametros=[500, 100])
     assert B.elegir(r, lista)["configuracion"].tolist() == ["c02"]
+
+
+def test_el_piloto_usa_la_configuracion_elegida(tmp_path, panel_sintetico, monkeypatch):
+    from piloto import correr_piloto, desde_busqueda
+
+    lista = B.sortear()
+    elegidas = pd.concat([lista[lista["modelo"] == m].head(1) for m in ["mlp", "lstm", "cnn", "lineal"]])
+    fabricas, configuraciones = desde_busqueda(elegidas)
+    d = {"ventana": 52, "n_canales": 3, "n_covariables": 33, "cardinalidades": [33, 31, 913, 9]}
+    for f in elegidas.itertuples():
+        esperado = M.construir(f.modelo, d, B._entero(f.unidades), B._entero(f.capas), float(f.abandono))
+        assert sum(p.numel() for p in fabricas[f.modelo](d).parameters()) == sum(p.numel() for p in esperado.parameters())
+        assert configuraciones[f.modelo]["tasa_aprendizaje"] == f.tasa_aprendizaje
+    with pytest.raises(ValueError, match="una sola"):
+        desde_busqueda(pd.concat([elegidas, elegidas.head(1)]))
+
+    # Corre de punta a punta con épocas mínimas y deja una fila por modelo y semilla.
+    for c in configuraciones.values():
+        c.update(max_epocas=1, tamano_lote=16)
+    correr_piloto(fabricas, configuraciones, [1, 2, 3, 4, 5], 4, _panel_largo(panel_sintetico), tmp_path)
+    metricas = pd.read_csv(tmp_path / "resultados" / "metricas_por_corrida.csv")
+    assert metricas.groupby("modelo")["semilla"].nunique().to_dict() == {"cnn": 5, "lineal": 5, "lstm": 5, "mlp": 5}

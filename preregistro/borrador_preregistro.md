@@ -46,8 +46,8 @@ Los tres modelos, su configuración y las referencias que la respaldan están en
 
 ## 6. Piloto
 
-- **Diseño:** al menos 5 semillas por modelo, las mismas para todos, en el bloque de validación PENDIENTE.
-- **Semillas:** PENDIENTE; se declaran antes de correr.
+- **Diseño:** los tres modelos base y la referencia lineal, cada uno con la configuración que eligió la búsqueda (`resultados/busqueda_elegidas.csv`), se entrenan con las mismas semillas y se evalúan en el bloque externo del pliegue k4, que la búsqueda no tocó. Se corre con `src/piloto.py correr`.
+- **Semillas:** 1, 2, 3, 4 y 5, distintas de la semilla 0 de la búsqueda. Declaradas el 2026-11-13, antes de correr el piloto.
 - **Reporte:** media, desviación estándar y coeficiente de variación del MAE; `σ_d` de cada par y `δ/σ_d`.
 - **Número de ejecuciones:** `R ≈ (z_{1-α/2} + z_{1-β})² σ_d² / δ²`, con `α = 0,05` y potencia 0,80. Nunca menos de 6, para que el Wilcoxon bilateral pueda llegar a `p < 0,05`.
 - **Supuesto:** normalidad de las diferencias pareadas, verificada con Shapiro-Wilk. Si no se cumple, se usa la alternativa no paramétrica.
