@@ -11,6 +11,7 @@ parts:
     chapters:
       - file: estado_arte/busqueda
       - file: estado_arte/modelos_seleccionados
+      - file: estado_arte/analisis_por_modelo
       - file: estado_arte/sintesis_y_equivalencia
   - caption: 4. Diseño experimental
     chapters:

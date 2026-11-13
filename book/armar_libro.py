@@ -34,6 +34,7 @@ PAGINAS = {
     "estado_arte/busqueda.md": "book/paginas/busqueda.md",
     "estado_arte/modelos_seleccionados.md": "literatura/modelos_seleccionados.md",
     "estado_arte/sintesis_y_equivalencia.md": "literatura/sintesis_y_equivalencia_camilo.md",
+    "estado_arte/analisis_por_modelo.md": "literatura/analisis_por_modelo_lina.md",
     "diseno/decisiones.md": "DECISIONES.md",
     "diseno/preregistro.md": "preregistro/borrador_preregistro.md",
     "diseno/estadistica.md": "estadistica/README.md",
@@ -51,7 +52,8 @@ def git(*args: str) -> str:
 # Archivos que mantiene Lina o que se editan de común acuerdo: antes de unir las ramas, la versión
 # vigente es la de su rama, aunque exista una copia más vieja en el árbol de trabajo.
 DE_LINA = {"DECISIONES.md", "preregistro/borrador_preregistro.md", "literatura/protocolo_tamizaje_lina.md",
-           "resultados/referencias_validacion.csv"}
+           "resultados/referencias_validacion.csv", "literatura/analisis_por_modelo_lina.md",
+           "resultados/piloto_metricas_por_corrida.csv", "resultados/busqueda_elegidas.csv"}
 
 
 def desde_lina(origen: str) -> bool:
@@ -82,6 +84,55 @@ def numero(x: float, d: int = 4) -> str:
     return f"{x:.{d}f}".replace(".", ",")
 
 
+def tasa(x: float) -> str:
+    """Tasa de aprendizaje como en el resto del libro: 1e-4, 3e-4, 1e-3."""
+    m, e = f"{x:.0e}".split("e")
+    return f"{m}e{int(e)}"
+
+
+def pagina_piloto(r: pd.DataFrame) -> str:
+    """Resumen del piloto desde los CSV de Lina; las referencias son las del mismo bloque (k4)."""
+    m = leer_csv("resultados/piloto_metricas_por_corrida.csv")
+    e = leer_csv("resultados/busqueda_elegidas.csv").set_index("modelo")
+    orden = ["cnn", "mlp", "lstm", "lineal"]
+    filas = ["| Modelo | Configuración | Parámetros | MAE | RMSE | MASE | AUC | Entrenamiento (s) |",
+             "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for mod in orden:
+        g = m[m.modelo == mod]
+        c = e.loc[mod]
+        conf = (f"{int(c.unidades)} unid., {int(c.capas)} capas, dropout {numero(c.abandono, 1)}, "
+                f"tasa {tasa(c.tasa_aprendizaje)}" if mod != "lineal" else f"tasa {tasa(c.tasa_aprendizaje)}")
+        celdas = [f"{numero(g[x].mean())} ± {numero(g[x].std(ddof=1))}" for x in ("mae", "rmse", "mase", "auc")]
+        n = f"{int(g.parametros.iloc[0]):,}".replace(",", ".")
+        filas.append(f"| {mod} | {conf} | {n} | " + " | ".join(celdas) + f" | {g.segundos_entrenamiento.mean():.0f} |")
+    k4 = r[r.pliegue == "k4"].set_index("modelo")
+    med = m.groupby("modelo").mae.mean()
+    mejor = med[["cnn", "mlp", "lstm"]].min()
+    return f"""## Piloto
+
+Configuraciones elegidas por la búsqueda (`resultados/busqueda_elegidas.csv`) y métricas de las
+5 semillas en el bloque externo de k4 (`resultados/piloto_metricas_por_corrida.csv`), media ± desviación
+estándar entre semillas. GPU Tesla T4.
+
+{chr(10).join(filas)}
+
+En el mismo bloque, la mediana del entrenamiento tiene un MAE de {numero(k4.loc['mediana_entrenamiento'].mae)} y la
+persistencia de {numero(k4.loc['persistencia'].mae)} (`resultados/referencias_validacion.csv`, pliegue k4).
+
+**Lo que muestra el piloto.**
+
+- Las tres redes quedan muy cerca entre sí: entre la mejor y la peor hay
+  {numero(med[['cnn', 'mlp', 'lstm']].max() - mejor)} de MAE, menos que el margen δ = 0,0032.
+- Las tres superan a la referencia lineal, por {numero(med['lineal'] - med[['cnn', 'mlp', 'lstm']].max())} a
+  {numero(med['lineal'] - mejor)} de MAE, y a la mediana del entrenamiento por
+  {numero(k4.loc['mediana_entrenamiento'].mae - med[['cnn', 'mlp', 'lstm']].max())} a {numero(k4.loc['mediana_entrenamiento'].mae - mejor)}.
+- La ventaja no se repite en RMSE ni en AUC, donde la lineal queda a la par de las redes.
+- La búsqueda eligió en las tres redes la configuración más grande del espacio (128 unidades o filtros y
+  el máximo de capas). El espacio quedó corto por arriba, y así se declara como limitación; el
+  Entregable 2 puede ampliarlo.
+"""
+
+
 def pagina_resultados() -> str:
     r = leer_csv("resultados/referencias_validacion.csv")
     r = r[r["modelo"].isin(["persistencia", "ingenuo_estacional", "mediana_entrenamiento"])]
@@ -98,13 +149,16 @@ def pagina_resultados() -> str:
         return numero(r[(r.modelo == modelo) & (r.pliegue == "todos")].mae.iloc[0])
 
     auc_mediana = numero(r[(r.modelo == "mediana_entrenamiento") & (r.pliegue == "todos")].auc.iloc[0])
+    piloto = pagina_piloto(r)
     return f"""# 5. Resultados
 
 ## Estado
 
-Los tres modelos base todavía no se entrenan. Este capítulo se completará con el piloto y la
-comparación del capítulo 4: tabla comparativa con media ± desviación estándar e intervalos de
-confianza, tiempos y número de parámetros, definición del *baseline* e inferencia estadística.
+Ya corrieron la búsqueda de hiperparámetros y el piloto (5 semillas en el bloque externo de k4).
+Faltan las ejecuciones definitivas y la inferencia del capítulo 4. Las cifras del piloto sirven para
+fijar el número de ejecuciones; no son el resultado confirmatorio.
+
+{piloto}
 
 ## Referencias ingenuas en validación
 
