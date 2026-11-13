@@ -121,6 +121,7 @@ Lo que dejó el piloto:
   18,0 % a 18,5 %, todas con p ajustado < 0,0001.
 - **Baseline provisional: CNN**, MAE 0,2818 con IC 95 % de 0,2816 a 0,2820 (`baseline.json`).
 - **Residuos.** Ljung-Box no rechaza en ningún rezago para las redes ni la lineal (`residuos.json`).
-  El residuo semanal medio es positivo, de 0,050 a 0,057: con pérdida MAE, los modelos aprenden la
-  mediana condicional y no la media, y en un objetivo con cola a la derecha la media del residuo
-  queda por encima de cero. Es esperable y no indica una fuga ni un error de escala.
+  El residuo semanal medio es positivo, de 0,050 a 0,057. Con pérdida MAE, los modelos aprenden la
+  mediana condicional y no la media. En la CNN, semilla 1, el residuo por fila tiene mediana 0,005 y
+  media 0,061: el centro está bien ubicado y la cola derecha sube la media. Es esperable y no indica
+  una fuga ni un error de escala.
