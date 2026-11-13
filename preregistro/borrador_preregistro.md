@@ -1,6 +1,6 @@
 # Preregistro del Entregable 1: BORRADOR
 
-**Estado:** borrador. No tiene validez hasta que Lina y Camilo llenen lo marcado como PENDIENTE y lo fechen, antes de la corrida definitiva. No contiene ningún resultado del piloto ni de la prueba.
+**Estado:** borrador. No tiene validez hasta que Lina y Camilo llenen lo marcado como PENDIENTE y lo fechen, antes de la corrida definitiva. Contiene los resultados del piloto (sección 7), que solo usa el bloque externo de k4, y ninguno de la prueba.
 
 **Fecha de cierre:** PENDIENTE
 **Commit del código:** PENDIENTE
@@ -55,7 +55,14 @@ Los tres modelos, su configuración y las referencias que la respaldan están en
 
 ## 7. Resultado del piloto
 
-PENDIENTE: se llena desde `resultados/piloto_por_modelo.csv` y `resultados/piloto_por_par.csv`. Número de ejecuciones definitivas: PENDIENTE.
+Corrido el 2026-11-13 en una Tesla T4 con el commit `9ae367b`, semillas 1 a 5, bloque externo de k4. Las configuraciones son las de `resultados/busqueda_elegidas.csv`: CNN c20, MLP c19, LSTM c20 y lineal c02. Las 20 corridas están en `resultados/piloto_metricas_por_corrida.csv`, y el resumen, con δ = 0,0032, en `resultados/piloto_por_modelo.csv` y `resultados/piloto_por_par.csv`.
+
+- **MAE por modelo (media ± desviación estándar, CV):** CNN 0,28175 ± 0,00016 (0,06 %); MLP 0,28194 ± 0,00038 (0,13 %); LSTM 0,28346 ± 0,00108 (0,38 %). La referencia lineal tiene 0,28790 ± 0,00019.
+- **Pares, diferencias emparejadas por semilla:** MLP − LSTM: −0,00151, `σ_d` = 0,00091, `δ/σ_d` = 3,53. MLP − CNN: 0,00019, `σ_d` = 0,00053, `δ/σ_d` = 6,05. LSTM − CNN: 0,00170, `σ_d` = 0,00122, `δ/σ_d` = 2,63.
+- **Número de ejecuciones:** la fórmula da 0,63, 0,21 y 1,14 ejecuciones, todas por debajo del mínimo, así que se toma el mínimo de 6. Con las 5 semillas del piloto, la diferencia mínima detectable ya es menor que δ en los tres pares (0,00113, 0,00066 y 0,00153).
+- **Supuesto:** Shapiro-Wilk da p = 0,027 en MLP − LSTM, 0,106 en MLP − CNN y 0,428 en LSTM − CNN. La normalidad no se sostiene en el primer par, así que en la comparación por semillas se usa la prueba no paramétrica en los tres pares.
+
+**Número de ejecuciones definitivas:** 6 por modelo, con las semillas 1 a 6.
 
 ## 8. Análisis confirmatorio
 
