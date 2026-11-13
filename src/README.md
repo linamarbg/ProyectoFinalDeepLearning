@@ -19,10 +19,12 @@ Código común para entrenar y evaluar los modelos. Los tres modelos están en `
 | `salidas.py` | Escribe predicciones y tablas de métricas |
 | `congelar_prueba.py` | Guarda y verifica el hash del conjunto de prueba |
 | `prueba_humo.py` | Prueba la cadena completa con un modelo trivial |
-| `modelos.py` | MLP, LSTM y CNN con la cabeza común; diseño provisional hasta cerrar `literatura/modelos_seleccionados.md` |
+| `modelos.py` | MLP, LSTM y CNN con la cabeza común, según `literatura/modelos_seleccionados.md`, y la referencia lineal de contexto (`lineal`) |
 | `medir_tiempo.py` | Mide los segundos por época de cada modelo en el pliegue k4, con datos sintéticos |
+| `busqueda.py` | Sortea, entrena y elige las configuraciones de la búsqueda de hiperparámetros en k4 |
 | `colab_prueba_gpu.ipynb` | Corre la prueba de humo en Colab con GPU y Drive, sin tokens |
 | `colab_tiempos.ipynb` | Corre `medir_tiempo.py` en Colab con GPU |
+| `colab_busqueda.ipynb` | Corre la búsqueda en Colab con GPU; se puede retomar |
 | `pruebas/` | Pruebas automáticas. Ninguna lee 2025 |
 
 ## Uso

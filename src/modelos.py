@@ -12,6 +12,10 @@ y *dropout* antes de la salida. El *dropout* de la cabeza es el mismo del cuerpo
 * **CNN:** 2 o 3 bloques de convolución con *kernel* 3 y relleno causal, solo hacia el pasado, así
   que la salida en la última semana ve las últimas 5 o 7. La representación concatena el promedio
   global con esa salida.
+
+`Lineal` es la referencia lineal de contexto, no un cuarto modelo base: una sola capa densa sobre la
+ventana aplanada, las covariables y los *embeddings*, sin capas ocultas ni *dropout*. Es la versión
+lineal de los tres modelos, con la pérdida de la SVR lineal con ε = 0.
 """
 from __future__ import annotations
 
@@ -102,9 +106,33 @@ class CNN(nn.Module):
         return self.cabeza(torch.cat([m.mean(dim=2), m[:, :, -1]], dim=1), lote)
 
 
+class Lineal(nn.Module):
+    """Referencia lineal de contexto: una capa densa sobre ventana, covariables y embeddings."""
+
+    def __init__(self, d: dict) -> None:
+        super().__init__()
+        if len(d["cardinalidades"]) != len(DIM_EMBEDDING):
+            raise ValueError(f"Se esperaban {len(DIM_EMBEDDING)} categóricas.")
+        self.embeddings = nn.ModuleList(nn.Embedding(n, e) for n, e in zip(d["cardinalidades"], DIM_EMBEDDING))
+        entrada = d["ventana"] * d["n_canales"] + d["n_covariables"] + sum(DIM_EMBEDDING)
+        self.salida = nn.Linear(entrada, 1)
+
+    def forward(self, lote) -> torch.Tensor:
+        emb = [e(lote.categoricas[:, i]) for i, e in enumerate(self.embeddings)]
+        z = torch.cat([lote.x.flatten(1), lote.covariables, *emb], dim=1)
+        return self.salida(z).squeeze(-1)
+
+
 MODELOS = {"mlp": MLP, "lstm": LSTM, "cnn": CNN}
+REFERENCIA_LINEAL = "lineal"
 
 
-def construir(nombre: str, dimensiones: dict, unidades: int, capas: int, abandono: float) -> nn.Module:
-    """Crea un modelo con las dimensiones de `DatosPliegue.dimensiones`."""
+def construir(nombre: str, dimensiones: dict, unidades: int | None = None, capas: int | None = None,
+              abandono: float = 0.0) -> nn.Module:
+    """Crea un modelo con las dimensiones de `DatosPliegue.dimensiones`.
+
+    Para `lineal` se ignoran unidades, capas y abandono.
+    """
+    if nombre == REFERENCIA_LINEAL:
+        return Lineal(dimensiones)
     return MODELOS[nombre](dimensiones, unidades, capas, abandono)
