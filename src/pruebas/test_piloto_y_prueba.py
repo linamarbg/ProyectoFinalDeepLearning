@@ -59,7 +59,7 @@ def test_resumen_por_modelo_y_por_par():
     assert par["sigma_d"] == pytest.approx(np.std(d, ddof=1))
     assert par["dif_media"] == pytest.approx(d.mean())
     assert par["delta_sobre_sigma_d"] == pytest.approx(0.005 / np.std(d, ddof=1))
-    assert par["corridas_requeridas"] == max(math.ceil(par["corridas_aproximadas"]), 6)
+    assert par["corridas_requeridas"] == max(math.ceil(par["corridas_aproximadas"]), 8)
     assert par["shapiro_p"] == pytest.approx(stats.shapiro(d).pvalue)
 
 
@@ -72,11 +72,19 @@ def test_el_par_se_empareja_por_semilla():
     assert por_par.iloc[0]["sigma_d"] == pytest.approx(0.0, abs=1e-12)
 
 
-def test_nunca_pide_menos_de_seis_corridas():
+def test_nunca_pide_menos_de_ocho_corridas():
     a, b = [0.3, 0.3001, 0.3, 0.3001, 0.3], [0.4, 0.4, 0.4001, 0.4, 0.4001]
     _, por_par = resumir_piloto(_metricas({"a": a, "b": b}), delta=0.05, pliegue=4, modelos=["a", "b"])
     assert por_par.iloc[0]["corridas_aproximadas"] < 1
-    assert por_par.iloc[0]["corridas_requeridas"] == 6
+    assert por_par.iloc[0]["corridas_requeridas"] == 8
+
+
+def test_con_ocho_semillas_holm_puede_bajar_de_005():
+    """El menor p del Wilcoxon exacto bilateral, ajustado por Holm sobre 3 pares, solo baja de 0,05 desde n = 7."""
+    def menor_p_ajustado(n):
+        return 3 * stats.wilcoxon(np.arange(1, n + 1), method="exact").pvalue
+    assert menor_p_ajustado(6) > 0.05
+    assert menor_p_ajustado(8) < 0.05
 
 
 def test_mde_mayor_que_delta_queda_marcada():

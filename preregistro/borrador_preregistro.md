@@ -49,8 +49,8 @@ Los tres modelos, su configuración y las referencias que la respaldan están en
 - **Diseño:** los tres modelos base y la referencia lineal, cada uno con la configuración que eligió la búsqueda (`resultados/busqueda_elegidas.csv`), se entrenan con las mismas semillas y se evalúan en el bloque externo del pliegue k4, que la búsqueda no tocó. Se corre con `src/piloto.py correr`.
 - **Semillas:** 1, 2, 3, 4 y 5, distintas de la semilla 0 de la búsqueda. Declaradas el 2026-11-13, antes de correr el piloto.
 - **Reporte:** media, desviación estándar y coeficiente de variación del MAE; `σ_d` de cada par y `δ/σ_d`.
-- **Número de ejecuciones:** `R ≈ (z_{1-α/2} + z_{1-β})² σ_d² / δ²`, con `α = 0,05` y potencia 0,80. Nunca menos de 6, para que el Wilcoxon bilateral pueda llegar a `p < 0,05`.
-- **Supuesto:** normalidad de las diferencias pareadas, verificada con Shapiro-Wilk. Si no se cumple, se usa la alternativa no paramétrica.
+- **Número de ejecuciones:** `R ≈ (z_{1-α/2} + z_{1-β})² σ_d² / δ²`, con `α = 0,05` y potencia 0,80. Nunca menos de 8: el Wilcoxon exacto bilateral no baja de `p = 2/2^n`, y con Holm sobre los 3 pares el menor `p` ajustado es 0,094 con 6 semillas, 0,047 con 7 y 0,023 con 8. Camilo lo señaló el 2026-11-13, antes de la corrida definitiva; el mínimo anterior era 6.
+- **Prueba por semillas:** el Wilcoxon de rangos con signo es la prueba principal, sin depender de un pretest de normalidad, porque con 5 diferencias el Shapiro-Wilk tiene muy poca potencia. La t pareada se reporta como sensibilidad. Acordado el 2026-11-13.
 - **Si la diferencia mínima detectable supera δ:** se amplía el diseño o se declara como limitación.
 
 ## 7. Resultado del piloto
@@ -59,10 +59,12 @@ Corrido el 2026-11-13 en una Tesla T4 con el commit `9ae367b`, semillas 1 a 5, b
 
 - **MAE por modelo (media ± desviación estándar, CV):** CNN 0,28175 ± 0,00016 (0,06 %); MLP 0,28194 ± 0,00038 (0,13 %); LSTM 0,28346 ± 0,00108 (0,38 %). La referencia lineal tiene 0,28790 ± 0,00019.
 - **Pares, diferencias emparejadas por semilla:** MLP − LSTM: −0,00151, `σ_d` = 0,00091, `δ/σ_d` = 3,53. MLP − CNN: 0,00019, `σ_d` = 0,00053, `δ/σ_d` = 6,05. LSTM − CNN: 0,00170, `σ_d` = 0,00122, `δ/σ_d` = 2,63.
-- **Número de ejecuciones:** la fórmula da 0,63, 0,21 y 1,14 ejecuciones, todas por debajo del mínimo, así que se toma el mínimo de 6. Con las 5 semillas del piloto, la diferencia mínima detectable ya es menor que δ en los tres pares (0,00113, 0,00066 y 0,00153).
-- **Supuesto:** Shapiro-Wilk da p = 0,027 en MLP − LSTM, 0,106 en MLP − CNN y 0,428 en LSTM − CNN. La normalidad no se sostiene en el primer par, así que en la comparación por semillas se usa la prueba no paramétrica en los tres pares.
+- **Número de ejecuciones:** la fórmula da 0,63, 0,21 y 1,14 ejecuciones, todas por debajo del mínimo, así que se toma el mínimo de 8 (sección 6). Con las 5 semillas del piloto, la diferencia mínima detectable ya es menor que δ en los tres pares (0,00113, 0,00066 y 0,00153).
+- **Normalidad:** Shapiro-Wilk da p = 0,027 en MLP − LSTM, 0,106 en MLP − CNN y 0,428 en LSTM − CNN. No decide la prueba: el Wilcoxon es la principal en los tres pares (sección 6).
+- **Espacio de búsqueda:** en las tres redes ganó la configuración más grande del espacio, con 128 unidades o filtros y el máximo de capas. El espacio quedó corto por arriba. No se cambia, porque está fijado desde antes de entrenar; se declara como limitación y se amplía en el Entregable 2.
+- **Frente a la lineal:** las tres redes tienen un MAE menor que la lineal en 0,0044 a 0,0061, más que δ, y entre ellas difieren menos que δ.
 
-**Número de ejecuciones definitivas:** 6 por modelo, con las semillas 1 a 6.
+**Número de ejecuciones definitivas:** 8 por modelo, con las semillas 1 a 8.
 
 ## 8. Análisis confirmatorio
 

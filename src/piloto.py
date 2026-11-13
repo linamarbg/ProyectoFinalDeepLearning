@@ -11,8 +11,9 @@ y escribe `resultados/piloto_por_modelo.csv` y `resultados/piloto_por_par.csv`.
 
 El número de ejecuciones usa la aproximación normal que pide el enunciado:
 R ≈ (z_{1-α/2} + z_{1-β})² σ_d² / δ². Con pocas semillas se queda algo corta frente a la t exacta
-de estadistica/comparacion.py, y por eso `corridas_requeridas` nunca baja de 6: con 5, el Wilcoxon
-bilateral no puede llegar a p < 0,05.
+de estadistica/comparacion.py, y por eso `corridas_requeridas` nunca baja de 8. El Wilcoxon exacto
+bilateral no baja de p = 2/2^n, y con Holm sobre los 3 pares el menor p ajustado es 3 · 2/2^n: 0,094
+con 6 semillas, 0,047 con 7 (al borde) y 0,023 con 8. Acordado con Camilo el 2026-11-13.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ from scipy import stats
 from config import SALIDA
 
 MIN_SEMILLAS_PILOTO = 5
-MIN_CORRIDAS = 6
+MIN_CORRIDAS = 8
 ALFA = 0.05
 POTENCIA = 0.80
 

@@ -7,8 +7,9 @@ lineal, en `sintesis_y_equivalencia_camilo.md`.
 
 Fuentes de las cifras:
 
-- Estudios, datos, métricas y valores: `tabla_sintesis_camilo.csv`, que Camilo extrajo del texto completo
-  de los diez estudios de respaldo.
+- Estudios, datos, métricas y valores: `tabla_sintesis_camilo.csv`, extraída del texto completo de los diez
+  estudios de respaldo. La lectura y la transcripción las hizo Claude (Anthropic) a pedido de Camilo, y las
+  cifras todavía no se han cotejado una por una (`sintesis_y_equivalencia_camilo.md`).
 - Pérdida, optimizador y demás ajustes que usa la literatura: `configuraciones_texto_completo.json`, sobre
   los 90 textos completos de la extracción de Camilo.
 - Número de parámetros: sección 5 de `modelos_seleccionados.md`, comprobada en `src/pruebas/test_modelos.py`.
