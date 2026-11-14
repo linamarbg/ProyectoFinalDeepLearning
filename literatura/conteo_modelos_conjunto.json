@@ -1,0 +1,256 @@
+{
+  "estudios_de_la_extraccion_de_camilo": 430,
+  "estudios_extraidos_aqui": 61,
+  "textos_completos_adicionales_de_camilo": [
+    "L0065",
+    "L0085",
+    "L0109",
+    "L0511",
+    "L0328",
+    "L0286"
+  ],
+  "estudios": 491,
+  "fuente_extraccion": {
+    "resumen": 395,
+    "texto completo": 96
+  },
+  "niveles": {
+    "B": 264,
+    "A": 172,
+    "C": 55
+  },
+  "sin_familia_identificada": 40,
+  "familias_todos": {
+    "n": 491,
+    "LSTM": 272,
+    "MLP/ANN": 142,
+    "CNN": 74,
+    "Transformer": 62,
+    "GRU": 61,
+    "RNN simple/Elman": 56,
+    "TDNN/NAR": 26,
+    "TCN": 19,
+    "ELM": 18,
+    "GNN": 11,
+    "N-BEATS/N-HiTS": 11,
+    "RBF": 7,
+    "Autoencoder/GAN": 7,
+    "ANFIS": 3,
+    "Reservorio": 1,
+    "DeepAR": 1,
+    "DBN": 1
+  },
+  "top3_todos": [
+    "LSTM",
+    "MLP/ANN",
+    "CNN"
+  ],
+  "familias_nivel_A": {
+    "n": 172,
+    "LSTM": 131,
+    "CNN": 66,
+    "MLP/ANN": 59,
+    "GRU": 55,
+    "RNN simple/Elman": 41,
+    "Transformer": 40,
+    "TCN": 19,
+    "ELM": 13,
+    "TDNN/NAR": 11,
+    "N-BEATS/N-HiTS": 9,
+    "GNN": 8,
+    "Autoencoder/GAN": 7,
+    "ANFIS": 2,
+    "RBF": 1,
+    "DeepAR": 1,
+    "DBN": 1
+  },
+  "top3_nivel_A": [
+    "LSTM",
+    "CNN",
+    "MLP/ANN"
+  ],
+  "familias_texto_completo": {
+    "n": 96,
+    "LSTM": 65,
+    "MLP/ANN": 40,
+    "CNN": 33,
+    "Transformer": 27,
+    "RNN simple/Elman": 21,
+    "GRU": 20,
+    "TDNN/NAR": 11,
+    "ELM": 10,
+    "N-BEATS/N-HiTS": 9,
+    "TCN": 7,
+    "GNN": 6,
+    "RBF": 2,
+    "DeepAR": 1
+  },
+  "top3_texto_completo": [
+    "LSTM",
+    "MLP/ANN",
+    "CNN"
+  ],
+  "texto_completo": {
+    "n": 96,
+    "referencias_no_neuronales": {
+      "ARIMA/SARIMA": 47,
+      "SVR/SVM": 25,
+      "Random Forest": 18,
+      "XGBoost/LightGBM": 17,
+      "Ingenua/persistencia": 14,
+      "GARCH": 10,
+      "Regresión lineal": 10,
+      "Suavizamiento/ETS": 7,
+      "Prophet": 3
+    },
+    "metricas": {
+      "RMSE": 75,
+      "MAE": 68,
+      "MAPE": 62,
+      "DM": 24,
+      "R2": 23,
+      "MASE": 7,
+      "sMAPE": 5
+    },
+    "frecuencia": {
+      "diaria": 52,
+      "mensual": 20,
+      "semanal": 17,
+      "anual": 6
+    },
+    "usa_ingenua": {
+      "no": 82,
+      "sí": 14
+    }
+  },
+  "solo_extraccion_de_camilo": {
+    "familias_todos": {
+      "n": 430,
+      "LSTM": 243,
+      "MLP/ANN": 130,
+      "CNN": 67,
+      "Transformer": 59,
+      "GRU": 54,
+      "RNN simple/Elman": 49,
+      "TDNN/NAR": 24,
+      "TCN": 17,
+      "ELM": 15,
+      "N-BEATS/N-HiTS": 11,
+      "GNN": 8,
+      "RBF": 7,
+      "Autoencoder/GAN": 5,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_todos": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ]
+  },
+  "solo_estudios_extraidos_aqui": {
+    "familias_todos": {
+      "n": 61,
+      "LSTM": 29,
+      "MLP/ANN": 12,
+      "RNN simple/Elman": 7,
+      "CNN": 7,
+      "GRU": 7,
+      "GNN": 3,
+      "ELM": 3,
+      "Transformer": 3,
+      "TDNN/NAR": 2,
+      "TCN": 2,
+      "Autoencoder/GAN": 2
+    },
+    "top3_todos": [
+      "LSTM",
+      "MLP/ANN",
+      "RNN simple/Elman"
+    ]
+  },
+  "acceso_a_texto_completo_en_niveles_A_y_C": {
+    "no se intentó: IEEE respondió con un control antibots en la primera prueba": 26,
+    "el DOI no resuelve": 1,
+    "el proxy no abrió la página de Emerald": 1,
+    "leído en MDPI": 1,
+    "Oxford respondió con una verificación de seguridad": 1,
+    "leído en arXiv (ar5iv)": 1,
+    "solo hay PDF; no se descargó": 1
+  },
+  "calibracion_del_detector": {
+    "estudios": 384,
+    "coinciden": 489,
+    "solo_detector": 15,
+    "solo_camilo": 14,
+    "precision": 0.9702,
+    "exhaustividad": 0.9722,
+    "nivel_igual": 0.9505
+  },
+  "sensibilidad_sin_filtro_de_años": {
+    "registros_fuera_de_2018_2026": 195,
+    "incluidos_sin_disputa": 52,
+    "incluidos_por_un_solo_tamizaje_sin_fallo": 5,
+    "familias_que_añaden_los_incluidos_sin_disputa": {
+      "MLP/ANN": 40,
+      "RBF": 8,
+      "RNN simple/Elman": 3,
+      "LSTM": 2,
+      "CNN": 2,
+      "TDNN/NAR": 2,
+      "GRU": 1
+    },
+    "familias_todos_sin_filtro": {
+      "n": 543,
+      "LSTM": 274,
+      "MLP/ANN": 182,
+      "CNN": 76,
+      "Transformer": 62,
+      "GRU": 62,
+      "RNN simple/Elman": 59,
+      "TDNN/NAR": 28,
+      "TCN": 19,
+      "ELM": 18,
+      "RBF": 15,
+      "GNN": 11,
+      "N-BEATS/N-HiTS": 11,
+      "Autoencoder/GAN": 7,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_sin_filtro": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ],
+    "familias_todos_sin_filtro_con_los_disputados": {
+      "n": 548,
+      "LSTM": 274,
+      "MLP/ANN": 187,
+      "CNN": 76,
+      "Transformer": 63,
+      "GRU": 62,
+      "RNN simple/Elman": 60,
+      "TDNN/NAR": 28,
+      "TCN": 19,
+      "ELM": 18,
+      "RBF": 15,
+      "GNN": 12,
+      "N-BEATS/N-HiTS": 11,
+      "Autoencoder/GAN": 7,
+      "ANFIS": 3,
+      "Reservorio": 1,
+      "DeepAR": 1,
+      "DBN": 1
+    },
+    "top3_sin_filtro_con_los_disputados": [
+      "LSTM",
+      "MLP/ANN",
+      "CNN"
+    ]
+  }
+}

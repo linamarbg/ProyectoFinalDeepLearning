@@ -1,8 +1,8 @@
-# Las versiones exactas se fijan con el `pip freeze` del entorno real de Colab,
-# en la primera corrida de cada parte. src/descargar_datos.py solo usa la biblioteca estándar.
-numpy
-pandas
-pyarrow
-scipy
-scikit-learn
-torch
+# Versiones del entorno de Colab del 2026-11-07, con Python 3.13.16 (pip freeze de la prueba en GPU).
+# En Colab, torch trae además el sufijo +cu130. src/descargar_datos.py solo usa la biblioteca estándar.
+numpy==2.4.6
+pandas==2.2.3
+pyarrow==23.0.1
+scipy==1.16.3
+scikit-learn==1.6.1
+torch==2.14.1

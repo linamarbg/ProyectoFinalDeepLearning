@@ -1,0 +1,8 @@
+{
+  "sha256": "988ab7ac22cbfc0e4bac4b0c600959a860e640029748014048abe9a852c78753",
+  "filas": 103466,
+  "inicio": "2025-01-06",
+  "fin": "2025-12-29",
+  "metodo": "sha256 del CSV de las filas de prueba del panel crudo, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+  "fecha": "2026-11-07"
+}

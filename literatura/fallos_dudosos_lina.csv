@@ -1,0 +1,195 @@
+id_registro,decision,criterio,razon
+L0003,incluir,,Precio agrícola con red Elman mejorada
+L0014,incluir,,Red de creencia profunda para precio agrícola
+L0019,incluir,,MLP frente a ARIMA para producción agrícola
+L0023,incluir,,LSTM y BPN para precios hortícolas
+L0031,incluir,,GRU-Transformer para precio de soya
+L0033,excluir,E4,Optimización de inventarios; el pronóstico es un insumo
+L0035,incluir,,Redes para demanda de productos agrícolas
+L0038,incluir,,Redes para futuros de materias primas incluido maíz
+L0048,excluir,E4,Diseño de red de suministro; la red evalúa proveedores
+L0049,incluir,,LSTM para futuros de maíz
+L0053,excluir,E3,Predice rendimiento
+L0055,excluir,E5,Solo regresión de vectores de soporte
+L0066,incluir,,Consumo futuro en mercados locales con redes
+L0073,incluir,,CNN y GRU para precios agrícolas
+L0075,excluir,E3,Demanda hídrica del cultivo
+L0086,excluir,E3,La red modela uso del suelo
+L0093,excluir,E3,Rendimiento de cultivos
+L0111,incluir,,BP y RBF para precios agrícolas
+L0121,excluir,E3,Dosis de fertilizante
+L0123,excluir,E3,Fecha de cosecha
+L0127,incluir,,BiGRU para precio de cultivos
+L0129,incluir,,Red de hipergrafo para futuros agrícolas
+L0139,incluir,,TCN y MLP para precios agrícolas
+L0141,excluir,E4,Mapa de productividad; no pronostica en el tiempo
+L0142,excluir,E3,Índices ambientales
+L0144,excluir,E3,Demanda de gasolina
+L0179,excluir,E3,Sedimentos de río
+L0188,incluir,,Redes para producción futura de frutas
+L0196,excluir,E3,Huella ecológica
+L0204,excluir,E3,Mapeo de cultivos de regadío
+L0220,incluir,,CNN y LSTM para producción de té
+L0223,incluir,,Redes para volatilidad del precio del maní
+L0232,excluir,E3,Energía y emisiones
+L0236,incluir,,LSTM para precios hortícolas
+L0248,excluir,E3,Rendimiento y selección de cultivo
+L0265,incluir,,Incluye pronóstico de precios; modelos por verificar en texto completo
+L0266,incluir,,TDNN frente a ARIMA en precio de coliflor
+L0269,incluir,,SARIMAX-MLP para exportaciones de durián
+L0295,incluir,,Red recurrente para futuros agrícolas
+L0300,excluir,E3,Clima
+L0305,incluir,,Aprendizaje profundo para ventas agrícolas
+L0306,incluir,,RNN LSTM y GRU para precio de algodón
+L0318,incluir,,LSTM para ventas y consumo agrícola
+L0322,excluir,E3,Estimación de biomasa
+L0328,incluir,,Modelos de precio agrícola; red por verificar en texto completo
+L0336,incluir,,Redes con ondículas para precio de cebolla
+L0339,incluir,,Redes profundas para precio de comino
+L0349,incluir,,TDNN para precios agrícolas
+L0356,incluir,,Red autorregresiva para precio de aceite comestible
+L0377,incluir,,TDNN para llegadas y precios de hortalizas
+L0381,incluir,,Pronóstico de oferta de alimentos donados
+L0383,incluir,,Red neuronal para precios de café y trigo
+L0390,incluir,,Autoformer para precio de trigo
+L0394,incluir,,TDNN para precios y llegadas de papa
+L0402,incluir,,ANN frente a ARIMA en precios agrícolas
+L0415,incluir,,ANN para precio de coliflor
+L0418,incluir,,LSTM para precio de jengibre
+L0440,incluir,,Precio de cebolla con modelos de aprendizaje; red por verificar en texto completo
+L0450,excluir,E3,Caudal de río
+L0452,excluir,E3,Rendimiento de arroz
+L0460,incluir,,LSTM para precios de tomate y manzana
+L0463,incluir,,Futuros de soya; red por verificar en texto completo
+L0464,excluir,E3,Reconocimiento de voz
+L0489,incluir,,Redes para precio de coliflor
+L0492,excluir,E1,Revisión
+L0507,incluir,,Redes profundas para precio de cereza
+L0527,incluir,,ANN para llegadas al mercado de frijol mungo
+L0529,incluir,,LSTM para precio de trigo duro
+L0535,incluir,,LSTM para oferta demanda y precio agrícola
+L0548,incluir,,LSTM para demanda de carne de cerdo
+L0556,incluir,,NNAR para precios de papa y cebolla
+L0566,incluir,,NNAR para precio de algodón
+L0568,incluir,,ANN en conjunto para precio de especias
+L0575,incluir,,Modelo wide-and-deep para precio de soya
+L0576,excluir,E5,Modelos nombrados sin red: SVR y árboles
+L0584,incluir,,Precio de cerdo; red por verificar en texto completo
+L0588,incluir,,Precio de cerdo con modelo híbrido; red por verificar en texto completo
+L0590,excluir,E4,Planificación de compras y producción
+L0595,incluir,,Red para precios de materias primas; producto por verificar en texto completo
+L0609,incluir,,MLP entre los modelos para precios agrícolas
+L0611,excluir,E4,Planificación de siembra con aprendizaje por refuerzo
+L0612,incluir,,LSTM para ventas de alimentos
+L0617,incluir,,RNN y LSTM para precio de papa
+L0619,incluir,,Redes para inflación de alimentos
+L0623,incluir,,Computación de reservorio frente a LSTM en precios agrícolas
+L0631,incluir,,GARCH-LSTM para volatilidad de materias primas agrícolas
+L0640,incluir,,Pronóstico de futuros agrícolas con aprendizaje profundo
+L0643,incluir,,LSTM y MLP para precio de cerdo y soya
+L0648,incluir,,GAN y TCN para precios agrícolas
+L0650,incluir,,LSTM híbrida para precio de papa
+L0667,excluir,E4,La red solo agrupa; el pronóstico es media móvil
+L0678,incluir,,LSTM para precios de materias primas agrícolas
+L0695,incluir,,Precios de alimentos; red por verificar en texto completo
+L0698,incluir,,LSTM para precio de nuez de areca
+L0704,excluir,E5,Modelos nombrados sin red: ARIMAX y árboles
+L0709,incluir,,GRU para precios agrícolas
+L0711,incluir,,LSTM para precio de ajo
+L0713,incluir,,LSTM y Transformer para precios de alimentos
+L0714,incluir,,TCN para precios de hortalizas
+L0715,incluir,,RBF para precios agrícolas
+L0720,excluir,E5,Modelos nombrados sin red: árboles
+L0727,incluir,,Demanda agroalimentaria; red por verificar en texto completo
+L0729,excluir,E3,Colofonia: producto no alimentario
+L0734,incluir,,LSTM y GRU para precios de arroz y aceite
+L0736,excluir,E3,Rendimiento de cultivos
+L0747,incluir,,Precios agrícolas; red por verificar en texto completo
+L0753,incluir,,Transformer para riesgo de precio agrícola
+L0759,excluir,E3,Índice general de precios al consumidor
+L0770,excluir,E3,Rendimiento de cultivos
+L0771,incluir,,Aprendizaje profundo para valor de producción agrícola
+L0776,excluir,E5,Modelos nombrados sin red: árboles
+L0779,excluir,E5,Modelos nombrados sin red: SARIMA y árboles
+L0783,incluir,,Redes para futuros incluido maíz
+L0788,excluir,E5,ARIMA con optimizador; sin red
+L0791,incluir,,Precios hortícolas; red por verificar en texto completo
+L0793,incluir,,LSTM con atención para precios agrícolas
+L0812,excluir,E3,Plaga
+L0813,excluir,E3,Inventario de insumos; no es de alimentos
+L0814,incluir,,LSTM para demanda agrícola
+L0827,incluir,,LSTM y Transformer para precio de ragi
+L0831,excluir,E3,Materias primas en general sin producto agrícola definido
+L0850,excluir,E1,Revisión de técnicas
+L0852,excluir,E3,Productividad de finca en cultivos intercalados
+L0853,incluir,,Grafo para producción y precio de cultivos
+L0864,excluir,E3,Inflación general
+L0865,incluir,,LSTM para precio de lechuga
+L0866,excluir,E3,Concentración de iones
+L0868,incluir,,LSTM para futuros de aceite de palma
+L0879,incluir,,Precios de 23 productos; red por verificar en texto completo
+L0881,incluir,,Precios de materias primas agrícolas; red por verificar en texto completo
+L0906,incluir,,ARIMA-LSTM para precios de frutas y hortalizas
+L0921,excluir,E4,Clasifica tuits
+L0929,incluir,,LSTM para precios de hortalizas
+L0932,excluir,E3,Rendimiento con regresión lineal
+L0933,excluir,E5,Modelos nombrados sin red: bosque aleatorio
+L0944,excluir,E5,Solo regresión de vectores de soporte
+L0948,excluir,E5,Modelos nombrados sin red: árboles
+L0951,incluir,,LSTM en conjunto para precios agrícolas
+L0952,incluir,,GAN para pronosticar demanda de productos agrícolas
+L0982,excluir,E3,Rendimiento de cultivos
+L0986,excluir,E5,Solo SARIMAX
+L0991,excluir,E5,Modelos nombrados sin red: regresión y árboles
+L0992,incluir,,Predicción de precio y ventas; red por verificar en texto completo
+L0995,excluir,E3,Fecha de cosecha de uva
+L1005,excluir,E5,Solo SARIMAX para el precio
+L1006,excluir,E5,Modelos nombrados sin red: regresión y árboles
+L1011,incluir,,ANN entre los modelos para precios agrícolas
+L1018,excluir,E5,Precio con regresión lineal
+L1019,excluir,E4,Plataforma; estima rangos de precio y calidad
+L1020,excluir,E5,Solo bosque aleatorio
+L1033,excluir,E3,Suelo y enfermedades
+L1040,excluir,E1,Revisión de técnicas
+L1042,excluir,E3,Rendimiento de cultivos
+L1044,excluir,E5,Modelos nombrados sin red: regresión y árboles
+L1045,excluir,E3,Rendimiento de trigo
+L1048,incluir,,Precios de hortalizas; red por verificar en texto completo
+L1050,excluir,E5,Solo ARIMA
+L1055,incluir,,GRU para entregas de perecederos
+L1066,incluir,,Precios agrícolas con TensorFlow; red por verificar en texto completo
+L1074,incluir,,LSTM para tendencias de precio agrícola
+L1083,excluir,E4,Plataforma de trazabilidad
+L1101,incluir,,LSTM para demanda de alimentos en restaurantes
+L1102,excluir,E3,Rendimiento de cultivos
+L1106,excluir,E3,Sequía
+L1113,excluir,E5,Modelos nombrados sin red: RF SVM KNN y XGBoost
+L1117,incluir,,Precio de arroz; red por verificar en texto completo
+L1128,excluir,E3,Temperatura y radiación
+L1135,incluir,,LSTM para precio de tomate
+L1138,excluir,E3,Rendimiento en una finca de hongos
+L1140,excluir,E1,Revisión de algoritmos
+L1144,excluir,E3,Fecha de cosecha
+L1158,excluir,E4,Datos estáticos; no pronostica en el tiempo
+L1159,excluir,E4,Recomendación de cultivos
+L1162,excluir,E3,Desempeño de cosecha
+L1166,excluir,E5,Modelos nombrados sin red: árboles
+L1179,excluir,E3,Rendimiento de cultivos
+L1182,excluir,E3,Demanda de maquinaria
+L1189,excluir,E4,Plataforma; el precio es una función secundaria
+L1198,excluir,E3,Riego
+L1223,excluir,E3,Calificación de restaurantes
+L1230,incluir,,LSTM con atención para precio a 7 días
+L1241,excluir,E5,Modelos nombrados sin red: regresión y árboles
+L1255,excluir,E3,Rendimiento de cultivos
+L1256,excluir,E3,Peso de fruta por imagen
+L1269,incluir,,LSTM entre los modelos para precio de arroz
+L1272,excluir,E5,Modelos nombrados sin red: regresión y árboles
+L1276,incluir,,RNN para índices financieros incluido trigo
+L1280,excluir,E5,El precio se pronostica con ARIMA y XGBoost
+L1283,incluir,,Escasez y excedente de alimentos; red por verificar en texto completo
+L1291,incluir,,Red temporal para demanda en restaurantes
+L1299,excluir,E4,Plataforma de mercado sin estudio de pronóstico
+L1326,excluir,E3,Riego y estrés de cultivo
+L1353,excluir,E3,Nutrición
+L1367,excluir,E5,Modelos nombrados sin red: árboles

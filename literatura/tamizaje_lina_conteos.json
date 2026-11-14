@@ -1,0 +1,69 @@
+{
+  "identificados": {
+    "W1_wos": 672,
+    "I1_ieee": 730
+  },
+  "duplicados_quitados": 32,
+  "unicos": 1370,
+  "en_ambas_bases": 29,
+  "unicos_en_periodo": {
+    "desde": 2018,
+    "hasta": 2026,
+    "registros": 1296
+  },
+  "sin_anio": 0,
+  "sin_resumen": 0,
+  "sin_doi": 23,
+  "tamizaje_titulo_resumen": {
+    "fecha": "2026-11-08",
+    "metodo": "reglas de literatura/sugerir_tamizaje.py adoptadas sin lectura individual",
+    "evaluados": 1370,
+    "incluir": 273,
+    "dudoso": 194,
+    "excluir": 903,
+    "excluidos_por_criterio": {
+      "E1": 71,
+      "E2": 8,
+      "E3": 681,
+      "E4": 122,
+      "E5": 21
+    },
+    "en_periodo_2018_2026": {
+      "incluir": 251,
+      "dudoso": 183,
+      "excluir": 862
+    }
+  },
+  "fallo_dudosos": {
+    "fecha": "2026-11-08",
+    "metodo": "Claude leyó título y extractos del resumen, por encargo de Lina",
+    "resueltos": 194,
+    "incluir": 105,
+    "excluir": 89,
+    "excluidos_por_criterio": {
+      "E1": 4,
+      "E3": 48,
+      "E4": 13,
+      "E5": 24
+    }
+  },
+  "tamizaje_final": {
+    "evaluados": 1370,
+    "incluir": 378,
+    "excluir": 992,
+    "dudoso": 0,
+    "excluidos_por_criterio": {
+      "E1": 75,
+      "E2": 8,
+      "E3": 729,
+      "E4": 135,
+      "E5": 45
+    },
+    "en_periodo_2018_2026": {
+      "incluir": 351,
+      "excluir": 945,
+      "dudoso": 0
+    },
+    "sha256_antes_de_comparar": "169745dce69d834fc8773a4186f8e6d79b0dd8099079fceb063630093c037368"
+  }
+}

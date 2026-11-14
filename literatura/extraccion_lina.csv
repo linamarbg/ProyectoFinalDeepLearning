@@ -1,0 +1,62 @@
+id_registro,nivel,fuente_extraccion,familias,referencias_no_neuronales,metricas,frecuencia,horizonte,usa_ingenua,acceso
+L0029,A,resumen,LSTM;GNN,,,,,,el DOI no resuelve
+L0057,B,resumen,MLP/ANN,,,,,,
+L0188,B,resumen,MLP/ANN,,,,,,
+L0286,A,resumen,MLP/ANN;TDNN/NAR,,,,,,solo hay PDF; no se descargó
+L0295,A,resumen,MLP/ANN;RNN simple/Elman;Autoencoder/GAN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0328,C,resumen,,,,,,,el proxy no abrió la página de Emerald
+L0343,B,resumen,MLP/ANN,,,,,,
+L0358,B,resumen,ELM,,,,,,
+L0440,C,texto completo,MLP/ANN,ARIMA/SARIMA;GARCH;SVR/SVM;Random Forest,MAE;RMSE;MAPE,diaria,,no,leído en MDPI
+L0444,B,resumen,LSTM,,,,,,
+L0463,B,resumen,LSTM,,,,,,
+L0511,A,resumen,LSTM;RNN simple/Elman,,,,,,Oxford respondió con una verificación de seguridad
+L0563,B,resumen,MLP/ANN,,,,,,
+L0691,A,resumen,LSTM;CNN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0695,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0698,B,resumen,LSTM,,,,,,
+L0711,B,resumen,LSTM,,,,,,
+L0724,A,texto completo,CNN;GNN,,MAE;RMSE;R2,diaria,varios pasos,no,leído en arXiv (ar5iv)
+L0727,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0734,A,resumen,LSTM;GRU;RNN simple/Elman,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0738,B,resumen,ELM,,,,,,
+L0742,B,resumen,MLP/ANN,,,,,,
+L0745,A,resumen,LSTM;GRU;RNN simple/Elman,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0753,B,resumen,Transformer,,,,,,
+L0756,B,resumen,LSTM,,,,,,
+L0766,A,resumen,LSTM;MLP/ANN;CNN;RNN simple/Elman,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0771,B,resumen,LSTM,,,,,,
+L0783,A,resumen,LSTM;CNN;GRU,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0784,A,resumen,MLP/ANN;ELM,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0786,B,resumen,LSTM,,,,,,
+L0791,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0793,B,resumen,LSTM,,,,,,
+L0803,B,resumen,LSTM,,,,,,
+L0819,A,resumen,LSTM;Transformer;TCN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0825,B,resumen,LSTM,,,,,,
+L0851,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0853,B,resumen,GNN,,,,,,
+L0876,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0879,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0883,B,resumen,MLP/ANN,,,,,,
+L0885,A,resumen,MLP/ANN;CNN;GRU,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0887,B,resumen,LSTM,,,,,,
+L0903,A,resumen,CNN;GRU,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0924,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0952,A,resumen,CNN;Autoencoder/GAN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0973,B,resumen,RNN simple/Elman,,,,,,
+L0977,A,resumen,LSTM;GRU,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L0992,B,resumen,LSTM,,,,,,
+L1009,A,resumen,LSTM;GRU,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1025,B,resumen,LSTM,,,,,,
+L1028,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1048,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1066,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1073,B,resumen,LSTM,,,,,,
+L1074,B,resumen,LSTM,,,,,,
+L1117,B,resumen,LSTM,,,,,,
+L1230,B,resumen,LSTM,,,,,,
+L1273,A,resumen,LSTM;MLP/ANN;Transformer;TCN,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1276,B,resumen,RNN simple/Elman,,,,,,
+L1283,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba
+L1291,C,resumen,,,,,,,no se intentó: IEEE respondió con un control antibots en la primera prueba

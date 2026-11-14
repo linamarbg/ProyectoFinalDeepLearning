@@ -1,0 +1,78 @@
+{
+  "registros_lina": 1370,
+  "registros_camilo_sin_duplicados": 2219,
+  "en_comun": 928,
+  "emparejados_por": {
+    "doi": 906,
+    "titulo": 22
+  },
+  "acuerdo_global": {
+    "n": 928,
+    "ambos_incluyen": 297,
+    "solo_lina_incluye": 20,
+    "solo_camilo_incluye": 19,
+    "ambos_excluyen": 592,
+    "acuerdo_observado": 0.958,
+    "kappa": 0.9065,
+    "kappa_ic95": [
+      0.8778,
+      0.9352
+    ]
+  },
+  "acuerdo_solo_2018_2026": {
+    "n": 879,
+    "ambos_incluyen": 278,
+    "solo_lina_incluye": 16,
+    "solo_camilo_incluye": 18,
+    "ambos_excluyen": 567,
+    "acuerdo_observado": 0.9613,
+    "kappa": 0.9133,
+    "kappa_ic95": [
+      0.8847,
+      0.9418
+    ]
+  },
+  "acuerdo_por_origen_de_lina": {
+    "fallo_claude": {
+      "n": 127,
+      "ambos_incluyen": 71,
+      "solo_lina_incluye": 9,
+      "solo_camilo_incluye": 1,
+      "ambos_excluyen": 46,
+      "acuerdo_observado": 0.9213,
+      "kappa": 0.8368,
+      "kappa_ic95": [
+        0.7398,
+        0.9339
+      ]
+    },
+    "regla": {
+      "n": 801,
+      "ambos_incluyen": 226,
+      "solo_lina_incluye": 11,
+      "solo_camilo_incluye": 18,
+      "ambos_excluyen": 546,
+      "acuerdo_observado": 0.9638,
+      "kappa": 0.9138,
+      "kappa_ic95": [
+        0.8831,
+        0.9446
+      ]
+    }
+  },
+  "desacuerdos": {
+    "total": 39,
+    "solo_lina_incluye_por_criterio_de_camilo": {
+      "E3": 12,
+      "E4": 3,
+      "E5": 3,
+      "E2": 1,
+      "E1": 1
+    },
+    "solo_camilo_incluye_por_criterio_de_lina": {
+      "E3": 12,
+      "E4": 6,
+      "E5": 1
+    }
+  }
+}
