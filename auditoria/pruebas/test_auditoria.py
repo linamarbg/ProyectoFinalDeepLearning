@@ -15,7 +15,7 @@ def _panel(sem_ini, n=30, seed=0):
     r = np.random.default_rng(seed)
     s = pd.date_range(sem_ini, periods=n, freq="W-MON")
     d = pd.DataFrame({"mercado": "m", "cod_mpio": "00001", "semana": s, "semana_t1": s + pd.Timedelta(days=7)})
-    for c in F.COVARIABLES:
+    for c in list(F.COVARIABLES) + list(F.COVARIABLES_LOG):
         d[c] = r.normal(size=n)
     d["y_reg"] = r.normal(size=n)
     return d
