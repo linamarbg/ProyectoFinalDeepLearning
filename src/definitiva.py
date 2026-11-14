@@ -3,9 +3,11 @@
 Uso, solo después de cerrar el preregistro (fecha y commit, sin PENDIENTE):
     python src/definitiva.py --confirmar --salida "$DIR_SALIDA"
 
-Cada modelo usa la configuración de `resultados/busqueda_elegidas.csv`, la que fijó la búsqueda, y se
-entrena hasta el fin del entrenamiento con `correr.correr_prueba`, que verifica el hash de 2025 y lo
-evalúa una sola vez por corrida. Una corrida cortada durante el entrenamiento se retoma desde su
+Cada modelo usa la configuración de `resultados/busqueda_elegidas.csv`, la que fijó la búsqueda, y corre
+con `correr.correr_prueba` en dos etapas: primero fija la mejor época E con parada temprana, y después
+reentrena desde cero con todo el entrenamiento durante E épocas. Ese segundo modelo evalúa 2025, una sola
+vez por corrida y con el hash verificado. La lineal es una referencia: en `estadistica/` entra con
+`--referencias`, no como cuarto modelo base. Una corrida cortada durante el entrenamiento se retoma desde su
 checkpoint; una que ya evaluó la prueba se salta. Si una corrida falló durante la evaluación, su intento
 ya está consumido: se informa y se sigue con las demás, y repetirla exige borrar su fila de
 `resultados/evaluaciones_prueba.csv` a mano y declararlo.

@@ -254,3 +254,58 @@ def _panel_largo(p: pd.DataFrame, repeticiones: int = 4) -> pd.DataFrame:
     largo = pd.concat(partes).sort_values(["semana_t1", "mercado", "cod_mpio"]).reset_index(drop=True)
     largo["fila"] = np.arange(len(largo))
     return largo
+
+
+def test_el_reentrenamiento_usa_todo_el_entrenamiento_y_nada_de_2025(panel_con_prueba):
+    p = panel_con_prueba
+    hasta_fin = int((p["semana_t1"] <= correr.FIN_TRAIN).sum())
+    d = correr.preparar_reentrenamiento(p, ventana=5)
+    assert len(d.entrenamiento) == hasta_fin
+    assert sorted(d.entrenamiento.fila) == sorted(p.loc[p["semana_t1"] <= correr.FIN_TRAIN, "fila"])
+    assert (d.entrenamiento.semana_t1 <= np.datetime64(correr.FIN_TRAIN)).all()
+    assert d.parada is None
+    # La primera etapa deja fuera el bloque de parada; la segunda no.
+    assert len(preparar_prueba(p, ventana=5).entrenamiento) < hasta_fin
+
+
+def test_el_reentrenamiento_no_lee_2025(panel_con_prueba):
+    p = panel_con_prueba
+    a = correr.preparar_reentrenamiento(p, ventana=5)
+    alterado = p.copy()
+    futuro = alterado["semana_t1"] >= correr.INICIO_TEST
+    columnas = ["activas8", "cv8", "tasa_t", "tasa_t1", "y_reg", "ratio_t"]
+    alterado.loc[futuro, columnas] = alterado.loc[futuro, columnas] * 100 + 3
+    b = correr.preparar_reentrenamiento(alterado, ventana=5)
+    assert np.array_equal(a.entrenamiento.x, b.entrenamiento.x)
+    assert np.array_equal(a.entrenamiento.covariables, b.entrenamiento.covariables)
+    assert np.array_equal(a.entrenamiento.y, b.entrenamiento.y)
+
+
+def test_la_segunda_etapa_entrena_las_epocas_de_la_primera(tmp_path, panel_con_prueba, monkeypatch):
+    llamadas = []
+    original = correr.entrenar
+
+    def espia(modelo, cfg, entrenamiento, validacion, *args, **kwargs):
+        r = original(modelo, cfg, entrenamiento, validacion, *args, **kwargs)
+        llamadas.append({"filas": len(entrenamiento), "maximo": entrenamiento.semana_t1.max(),
+                         "con_parada": validacion is not None, "max_epocas": cfg.max_epocas,
+                         "epocas": r.epocas, "mejor_epoca": r.mejor_epoca})
+        return r
+
+    monkeypatch.setattr(correr, "entrenar", espia)
+    cfg = ConfigEntrenamiento(modelo="m", semilla=1, pliegue=PLIEGUE_PRUEBA, tasa_aprendizaje=0.01,
+                              tamano_lote=16, max_epocas=6, paciencia=2)
+    correr_prueba(ModeloPrueba, cfg, ventana=5, salida=tmp_path, dispositivo="cpu", confirmar=True)
+
+    primera, segunda = llamadas
+    assert primera["con_parada"] and not segunda["con_parada"]
+    assert segunda["max_epocas"] == segunda["epocas"] == primera["mejor_epoca"]
+    assert segunda["filas"] == int((panel_con_prueba["semana_t1"] <= correr.FIN_TRAIN).sum())
+    assert segunda["maximo"] <= np.datetime64(correr.FIN_TRAIN)
+
+    registro = json.loads((tmp_path / "resultados" / "corridas" / "m_p0_s1.json").read_text("utf-8"))
+    assert registro["etapa_1"]["mejor_epoca"] == primera["mejor_epoca"] == registro["epocas"]
+    assert registro["etapa_1"]["filas"]["entrenamiento"] == primera["filas"]
+    assert registro["filas"] == {"entrenamiento": segunda["filas"], "parada": 0,
+                                 "evaluacion": registro["filas"]["evaluacion"]}
+    assert (tmp_path / "resultados" / "corridas" / "m_p0_s1_curvas_etapa_1.csv").exists()

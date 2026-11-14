@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import json
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from datetime import date
 from pathlib import Path
 from typing import Callable
@@ -44,20 +44,20 @@ class DatosPliegue:
     """Los tres conjuntos de una corrida."""
 
     entrenamiento: ConjuntoVentanas  # entrena los pesos
-    parada: ConjuntoVentanas         # decide la parada temprana
+    parada: ConjuntoVentanas | None  # decide la parada temprana; None si no hay parada
     evaluacion: ConjuntoVentanas     # bloque externo o prueba: se evalúa una vez, al final
     escala_mase: float
     dimensiones: dict                # lo que necesita un modelo para construirse
 
 
-def _armar(p: pd.DataFrame, filas_tr: np.ndarray, filas_parada: np.ndarray, filas_eval: np.ndarray,
+def _armar(p: pd.DataFrame, filas_tr: np.ndarray, filas_parada: np.ndarray | None, filas_eval: np.ndarray,
            ventana: int, escala: float) -> DatosPliegue:
     """Ajusta el transformador con las filas de entrenamiento y arma los tres conjuntos."""
     transformador = Transformador().ajustar(p, filas_tr)
     entrenamiento = construir_conjunto(p, filas_tr, transformador, ventana)
     return DatosPliegue(
         entrenamiento=entrenamiento,
-        parada=construir_conjunto(p, filas_parada, transformador, ventana),
+        parada=construir_conjunto(p, filas_parada, transformador, ventana) if filas_parada is not None else None,
         evaluacion=construir_conjunto(p, filas_eval, transformador, ventana),
         escala_mase=escala,
         dimensiones={"ventana": ventana, "n_canales": len(CANALES),
@@ -81,31 +81,61 @@ def preparar_pliegue(p: pd.DataFrame, pliegue: int, ventana: int = VENTANA) -> D
     return _armar(p, filas_tr, filas_parada, externo_va, ventana, escala_mase(p, filas_tr))
 
 
+def _filas_prueba(p: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+    semana = p["semana_t1"]
+    return (np.flatnonzero(semana <= FIN_TRAIN),
+            np.flatnonzero((semana >= INICIO_TEST) & (semana <= FIN_TEST)))
+
+
 def preparar_prueba(p: pd.DataFrame, ventana: int = VENTANA) -> DatosPliegue:
-    """Prepara la corrida final: entrena hasta el fin del entrenamiento y evalúa en 2025.
+    """Primera etapa de la corrida final: fija la mejor época E con parada temprana.
+
+    Los pesos se entrenan con el bloque interno del entrenamiento y el último bloque interno decide la
+    parada, igual que en la búsqueda y el piloto. Con los bloques por defecto, los pesos ven las semanas
+    objetivo hasta 2022-12-19 y la parada, las de 2023-02-20 a 2024-10-21. Este modelo no evalúa 2025:
+    lo evalúa el de `preparar_reentrenamiento`, entrenado E épocas con todo el entrenamiento.
 
     Las filas del hueco no entrenan ni se evalúan, pero sí sirven de historia para las ventanas. La
     escala del MASE usa todo el entrenamiento, igual que estadistica/ejecutar_comparacion.py.
     """
-    semana = p["semana_t1"]
-    todo_tr = np.flatnonzero(semana <= FIN_TRAIN)
-    prueba = np.flatnonzero((semana >= INICIO_TEST) & (semana <= FIN_TEST))
-    interno_tr, interno_va = pliegues_internos(semana.iloc[todo_tr])[-1]
+    todo_tr, prueba = _filas_prueba(p)
+    interno_tr, interno_va = pliegues_internos(p["semana_t1"].iloc[todo_tr])[-1]
     return _armar(p, todo_tr[interno_tr], todo_tr[interno_va], prueba, ventana, escala_mase(p, todo_tr))
 
 
+def preparar_reentrenamiento(p: pd.DataFrame, ventana: int = VENTANA) -> DatosPliegue:
+    """Segunda etapa de la corrida final: todo el entrenamiento, hasta FIN_TRAIN, sin bloque de parada.
+
+    El transformador y los vocabularios se ajustan con esas mismas filas. Sin esta etapa, las semanas
+    más recientes del entrenamiento (el último bloque interno, el 26 % con los datos reales) solo
+    decidirían la parada y nunca ajustarían los pesos.
+    """
+    todo_tr, prueba = _filas_prueba(p)
+    return _armar(p, todo_tr, None, prueba, ventana, escala_mase(p, todo_tr))
+
+
 def registrar_corrida(cfg: ConfigEntrenamiento, resultado: ResultadoEntrenamiento, metricas: dict,
-                      segundos_inferencia: float, datos: DatosPliegue, conjunto: str, salida: Path) -> None:
-    """Guarda el registro completo de la corrida y actualiza la tabla de métricas."""
+                      segundos_inferencia: float, datos: DatosPliegue, conjunto: str, salida: Path,
+                      etapa_1: dict | None = None) -> None:
+    """Guarda el registro completo de la corrida y actualiza la tabla de métricas.
+
+    `etapa_1` es el resumen de la primera etapa de la corrida final (época E, filas y curvas); sus curvas
+    se guardan aparte, en `{id}_curvas_etapa_1.csv`.
+    """
     carpeta = Path(salida) / "resultados" / "corridas"
     carpeta.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(resultado.curvas).to_csv(carpeta / f"{cfg.id}_curvas.csv", index=False)
+    if etapa_1 is not None:
+        etapa_1 = dict(etapa_1)
+        pd.DataFrame(etapa_1.pop("curvas")).to_csv(carpeta / f"{cfg.id}_curvas_etapa_1.csv", index=False)
     (carpeta / f"{cfg.id}.json").write_text(json.dumps({
         "config": asdict(cfg),
         "dimensiones": datos.dimensiones,
         "conjunto_evaluado": conjunto,
-        "filas": {"entrenamiento": len(datos.entrenamiento), "parada": len(datos.parada),
+        "filas": {"entrenamiento": len(datos.entrenamiento),
+                  "parada": len(datos.parada) if datos.parada is not None else 0,
                   "evaluacion": len(datos.evaluacion)},
+        **({"etapa_1": etapa_1} if etapa_1 is not None else {}),
         "metricas": metricas,
         "parametros": resultado.parametros,
         "epocas": resultado.epocas,
@@ -129,13 +159,14 @@ def registrar_corrida(cfg: ConfigEntrenamiento, resultado: ResultadoEntrenamient
 
 def _entrenar_y_evaluar(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamiento, datos: DatosPliegue,
                         conjunto: str, salida: Path, dispositivo,
-                        antes_de_evaluar: Callable[[], None] | None = None) -> dict:
+                        antes_de_evaluar: Callable[[], None] | None = None,
+                        dir_checkpoints: Path | None = None, etapa_1: dict | None = None) -> dict:
     """Entrena, evalúa una vez y registra."""
     dispositivo = dispositivo if dispositivo is not None else elegir_dispositivo()
     fijar_semillas(cfg.semilla, cfg.determinismo_estricto)
     modelo = fabrica(datos.dimensiones)
     resultado = entrenar(modelo, cfg, datos.entrenamiento, datos.parada,
-                         Path(salida) / "checkpoints", dispositivo)
+                         dir_checkpoints or Path(salida) / "checkpoints", dispositivo)
     if antes_de_evaluar is not None:
         antes_de_evaluar()
 
@@ -148,7 +179,7 @@ def _entrenar_y_evaluar(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrena
     metricas = evaluar(v.y, pred.astype(np.float64), datos.escala_mase)
     guardar_predicciones(cfg.modelo, cfg.semilla, v.fila, v.semana_t1, v.y, pred, salida,
                          subcarpeta="prueba" if conjunto == "prueba" else "")
-    registrar_corrida(cfg, resultado, metricas, segundos_inferencia, datos, conjunto, salida)
+    registrar_corrida(cfg, resultado, metricas, segundos_inferencia, datos, conjunto, salida, etapa_1)
     return metricas
 
 
@@ -177,6 +208,13 @@ def correr_prueba(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamiento
                   salida: Path = SALIDA, dispositivo=None, confirmar: bool = False) -> dict:
     """Corrida definitiva: entrena con la configuración ya fijada y evalúa 2025 una sola vez.
 
+    Tiene dos etapas, con la misma semilla y la misma configuración:
+
+    1. `preparar_prueba`: entrena con parada temprana, como la búsqueda y el piloto, y fija la mejor
+       época E. Este modelo no evalúa nada.
+    2. `preparar_reentrenamiento`: entrena desde cero con todo el entrenamiento, hasta FIN_TRAIN,
+       durante exactamente E épocas y sin parada temprana. Este modelo es el que evalúa 2025.
+
     Antes de evaluar deja constancia en `resultados/evaluaciones_prueba.csv`. Por eso una falla
     durante la evaluación también consume el intento: repetirla exige borrar esa fila a mano y
     declararlo. Si la sesión se corta durante el entrenamiento, se puede retomar.
@@ -203,7 +241,23 @@ def correr_prueba(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamiento
         raise PruebaYaEvaluada(f"La corrida {cfg.id} ya evaluó la prueba: mira {registro}.")
 
     huella = verificar_hash()
-    datos = preparar_prueba(cargar_panel(incluir_prueba=True), ventana)
+    p = cargar_panel(incluir_prueba=True)
+    dispositivo = dispositivo if dispositivo is not None else elegir_dispositivo()
+
+    # Etapa 1: la mejor época E con parada temprana. Su checkpoint permite retomarla.
+    datos = preparar_prueba(p, ventana)
+    fijar_semillas(cfg.semilla, cfg.determinismo_estricto)
+    r1 = entrenar(fabrica(datos.dimensiones), cfg, datos.entrenamiento, datos.parada,
+                  Path(salida) / "checkpoints", dispositivo)
+    etapa_1 = {"config": asdict(cfg), "mejor_epoca": r1.mejor_epoca, "epocas": r1.epocas,
+               "mejor_perdida_parada": r1.mejor_validacion, "segundos_entrenamiento": r1.segundos,
+               "filas": {"entrenamiento": len(datos.entrenamiento), "parada": len(datos.parada)},
+               "curvas": r1.curvas}
+    del datos
+
+    # Etapa 2: todo el entrenamiento, E épocas, sin parada. Este modelo evalúa 2025.
+    cfg_final = replace(cfg, max_epocas=r1.mejor_epoca)
+    datos = preparar_reentrenamiento(p, ventana)
 
     def dejar_constancia() -> None:
         actualizar_csv(registro, pd.DataFrame([{
@@ -211,4 +265,6 @@ def correr_prueba(fabrica: Callable[[dict], nn.Module], cfg: ConfigEntrenamiento
             "commit": entorno()["commit"],
         }]), clave=["corrida"])
 
-    return _entrenar_y_evaluar(fabrica, cfg, datos, "prueba", salida, dispositivo, dejar_constancia)
+    return _entrenar_y_evaluar(fabrica, cfg_final, datos, "prueba", salida, dispositivo, dejar_constancia,
+                               dir_checkpoints=Path(salida) / "checkpoints" / "reentrenamiento",
+                               etapa_1=etapa_1)

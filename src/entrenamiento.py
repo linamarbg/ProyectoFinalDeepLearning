@@ -198,17 +198,20 @@ def predecir(modelo: nn.Module, datos: TensoresVentanas, tamano: int = 8192) -> 
 
 
 def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: ConjuntoVentanas,
-             validacion: ConjuntoVentanas, dir_checkpoints: Path,
+             validacion: ConjuntoVentanas | None, dir_checkpoints: Path,
              dispositivo: torch.device | str | None = None,
              al_terminar_epoca: Callable[[int, dict], None] | None = None) -> ResultadoEntrenamiento:
     """Entrena con parada temprana y retoma el checkpoint de esta corrida si existe.
+
+    Con `validacion=None` no hay parada temprana: entrena exactamente `cfg.max_epocas` épocas y el
+    modelo queda con los pesos de la última. Es la segunda etapa de la corrida definitiva.
 
     Parameters
     ----------
     modelo : módulo recién creado. Llama antes a `fijar_semillas`.
     cfg : configuración; debe ser idéntica a la del checkpoint para poder retomarlo.
     entrenamiento, validacion : `validacion` es el bloque de parada, no el bloque externo que se
-        evalúa al final.
+        evalúa al final. Si es None, no hay parada temprana.
     dir_checkpoints : en Colab, una carpeta de Drive.
     al_terminar_epoca : se llama con (época, fila de la curva) después de guardar el checkpoint.
 
@@ -228,6 +231,8 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
     optimizador = torch.optim.Adam(modelo.parameters(), lr=cfg.tasa_aprendizaje,
                                    weight_decay=cfg.decaimiento_pesos)
     planificador = None
+    if validacion is None and cfg.factor_plateau is not None:
+        raise ValueError("Sin bloque de parada no hay con qué reducir la tasa al estancarse.")
     if cfg.factor_plateau is not None:
         planificador = torch.optim.lr_scheduler.ReduceLROnPlateau(
             optimizador, factor=cfg.factor_plateau, patience=cfg.paciencia_plateau)
@@ -251,7 +256,7 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
     estado["sesiones"].append(entorno())
 
     datos_tr = TensoresVentanas(entrenamiento, dispositivo)
-    datos_va = TensoresVentanas(validacion, dispositivo)
+    datos_va = TensoresVentanas(validacion, dispositivo) if validacion is not None else None
 
     while not estado["terminado"]:
         inicio = time.perf_counter()
@@ -268,7 +273,8 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
             optimizador.step()
             suma += perdida.item() * len(lote.y)
 
-        en_validacion = _perdida_validacion(modelo, datos_va, cfg.tamano_lote_evaluacion, criterio)
+        en_validacion = (_perdida_validacion(modelo, datos_va, cfg.tamano_lote_evaluacion, criterio)
+                         if datos_va is not None else float("nan"))
         if planificador is not None:
             planificador.step(en_validacion)
 
@@ -280,14 +286,14 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
                 "tasa_aprendizaje": optimizador.param_groups[0]["lr"], "segundos": segundos}
         estado["curvas"].append(fila)
 
-        if en_validacion < estado["mejor_validacion"]:
+        if datos_va is None or en_validacion < estado["mejor_validacion"]:
             estado["mejor_validacion"] = en_validacion
             estado["mejor_epoca"] = estado["epoca"]
             estado["mejor_pesos"] = {k: v.detach().cpu().clone() for k, v in modelo.state_dict().items()}
             estado["sin_mejora"] = 0
         else:
             estado["sin_mejora"] += 1
-        estado["terminado"] = (estado["sin_mejora"] >= cfg.paciencia
+        estado["terminado"] = ((datos_va is not None and estado["sin_mejora"] >= cfg.paciencia)
                                or estado["epoca"] >= cfg.max_epocas)
 
         _guardar_atomico({
