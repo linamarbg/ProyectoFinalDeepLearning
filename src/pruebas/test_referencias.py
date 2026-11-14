@@ -95,3 +95,26 @@ def test_variabilidad_semanal_con_valores_conocidos():
     # Con las mismas semanas en prueba y en validación, las dos diferencias detectables coinciden.
     assert np.isclose(fila["mde_semanas_prueba"], fila["mde_semanas_validacion"])
     assert np.isclose(fila["mde_semanas_prueba"], 2.8016 * fila["sigma_semanal"] / 2, rtol=1e-4)
+
+
+def test_referencias_de_prueba_solo_cubren_la_prueba_y_la_mediana_no_la_mira(panel_sintetico):
+    from referencias import predicciones_prueba
+    p = panel_sintetico
+    fin_train, inicio, fin = pd.Timestamp("2020-12-28"), pd.Timestamp("2021-03-01"), p["semana_t1"].max()
+    a = predicciones_prueba(p, fin_train, inicio, fin)
+    assert set(a) == {"persistencia", "ingenuo_estacional", "mediana_entrenamiento"}
+    for t in a.values():
+        assert list(t.columns) == ["fila", "semana_t1", "y_real", "y_pred"]
+        assert t["semana_t1"].between(inicio, fin).all() and len(t) == p["semana_t1"].between(inicio, fin).sum()
+    q = p.copy()
+    q.loc[q["semana_t1"] > fin_train, "y_reg"] += 1000.0   # cambiar el futuro no cambia la mediana
+    b = predicciones_prueba(q, fin_train, inicio, fin)
+    assert np.allclose(a["mediana_entrenamiento"]["y_pred"], b["mediana_entrenamiento"]["y_pred"])
+    assert np.allclose(a["persistencia"]["y_pred"], np.log1p(p.loc[p["semana_t1"].between(inicio, fin), "ratio_t"]))
+
+
+def test_referencias_de_prueba_exigen_confirmar():
+    import pytest
+    from referencias import main_prueba
+    with pytest.raises(ValueError, match="confirmar"):
+        main_prueba(confirmar=False)

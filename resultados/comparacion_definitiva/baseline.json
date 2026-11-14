@@ -1,0 +1,34 @@
+{
+ "modelo": "cnn",
+ "mae_media": 0.2739440751330495,
+ "mae_de": 0.0003608965283484602,
+ "mae_ic95_t": [
+  0.2736423580848067,
+  0.27424579218129236
+ ],
+ "mde_entre_semillas": 0.0008656590480144442,
+ "delta": 0.0032,
+ "reducciones": [
+  {
+   "modelo": "cnn",
+   "delta_mae_vs_peor_%": 0.1259760301001296,
+   "delta_mae_vs_mejor_%": 0.0,
+   "delta_rmse_vs_peor_%": -0.3859259503762942,
+   "delta_rmse_vs_mejor_%": 0.0
+  },
+  {
+   "modelo": "mlp",
+   "delta_mae_vs_peor_%": 0.05856402033805534,
+   "delta_mae_vs_mejor_%": -0.06749703985331655,
+   "delta_rmse_vs_peor_%": -0.482051343790492,
+   "delta_rmse_vs_mejor_%": -0.09575584675257703
+  },
+  {
+   "modelo": "lstm",
+   "delta_mae_vs_peor_%": 0.0,
+   "delta_mae_vs_mejor_%": -0.12613492987735866,
+   "delta_rmse_vs_peor_%": 0.0,
+   "delta_rmse_vs_mejor_%": 0.38444228782336354
+  }
+ ]
+}
