@@ -1,0 +1,10 @@
+# Dependencias de estadistica/ (comparacion.py y ejecutar_comparacion.py), versiones del entorno de
+# Camilo (Python 3.11.16, Apple M5). statsmodels: Ljung-Box, BDS, Holm, ANOVA de medidas repetidas.
+# matplotlib: ejecutar_comparacion.py importa eda/comun.py para la escala del MASE, y comun.py lo carga.
+numpy==2.4.6
+pandas==3.0.6
+pyarrow==25.0.1
+scipy==1.17.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+pytest==9.2.0
