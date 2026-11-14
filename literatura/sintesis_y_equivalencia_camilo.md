@@ -18,8 +18,8 @@ pedido de Camilo. Las cifras de esos siete aparecen en sus artículos, y se revi
 entrena cada uno. El cotejo agregó los valores de la Tabla 2 de
 S1-1162, que la primera lectura no tenía, y precisó la nota de S1-0885. No se pudieron volver a abrir
 S1-0610 (ACM, bloqueo anti-bots) ni S1-0718 y S1-1151 (Elsevier, requieren la sesión de la
-biblioteca); sus cifras son las de la primera lectura. Camilo no cotejó las cifras personalmente.
-Lina aceptó la corrección de la sección 1.
+biblioteca). Después, Camilo leyó los artículos y cotejó personalmente las cifras de la tabla
+(2026-11-14). Lina aceptó la corrección de la sección 1.
 
 ## 1. Tabla de síntesis
 
