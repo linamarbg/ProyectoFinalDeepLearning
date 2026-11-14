@@ -1,9 +1,9 @@
-# Preregistro del Entregable 1: BORRADOR
+# Preregistro del Entregable 1
 
-**Estado:** borrador. No tiene validez hasta que Lina y Camilo llenen lo marcado como PENDIENTE y lo fechen, antes de la corrida definitiva. Contiene los resultados del piloto (sección 7), que solo usa el bloque externo de k4, y ninguno de la prueba.
+**Estado:** cerrado, antes de la corrida definitiva y sin haber evaluado la prueba. Lo cerró Lina después de fusionar los PR #1 y #2 en `main`, con el acuerdo de Camilo de cerrarlo en ese momento (correo del 2026-11-13). Contiene los resultados del piloto (sección 7), que solo usa el bloque externo de k4, y ninguno de la prueba. Cualquier cambio posterior se declara aparte, con su fecha y su razón.
 
-**Fecha de cierre:** PENDIENTE
-**Commit del código:** PENDIENTE
+**Fecha de cierre:** 2026-11-13
+**Commit del código:** `7d392b8` (`main`, fusión de los PR #1 y #2). El commit que cierra este archivo solo cambia el preregistro y la rama que clona `src/colab_definitiva.ipynb`.
 
 ## 1. Problema
 
