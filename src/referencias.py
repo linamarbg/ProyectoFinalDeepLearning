@@ -1,7 +1,8 @@
-"""Referencias ingenuas sobre los bloques de validación. No lee ni evalúa 2025.
+"""Referencias ingenuas sobre los bloques de validación y, con `--prueba`, sobre 2025.
 
 Uso:
-    python3 src/referencias.py
+    python3 src/referencias.py                        # validación
+    python3 src/referencias.py --prueba --confirmar   # 2025, solo después de la corrida definitiva
 
 Oficiales:
 
@@ -20,6 +21,11 @@ Variantes, registradas para que se vea qué se comparó y evaluadas solo en las 
 Escribe `resultados/referencias_validacion.csv` y las predicciones de las dos oficiales y de la
 mediana. En la comparación estadística, las tres deben listarse en `--referencias`.
 
+Con `--prueba`, verifica el hash de 2025 y guarda en `resultados/predicciones/prueba/` las predicciones
+de las tres sobre las mismas filas que evaluaron las redes. La mediana es la de todo el entrenamiento
+(semanas objetivo hasta FIN_TRAIN). No calcula ni imprime métricas: eso lo hace la comparación
+estadística. Las referencias son deterministas, así que repetirlo da los mismos archivos.
+
 También escribe `resultados/referencias_variabilidad_semanal.csv`: cuánto varía entre semanas la
 diferencia de MAE de cada par y qué diferencia detectaría una prueba pareada por semanas.
 """
@@ -32,7 +38,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from config import FIN_TEST, INICIO_TEST, SALIDA
+from config import FIN_TEST, FIN_TRAIN, INICIO_TEST, SALIDA
 from datos import cargar_panel, pliegues_externos
 from metricas import escala_mase, evaluar
 from piloto import diferencia_minima_detectable
@@ -147,6 +153,47 @@ def variabilidad_semanal(predicciones: dict[str, pd.DataFrame], semanas_prueba: 
     return pd.DataFrame(filas)
 
 
+def predicciones_prueba(p: pd.DataFrame, fin_train: pd.Timestamp = FIN_TRAIN,
+                        inicio: pd.Timestamp = INICIO_TEST, fin: pd.Timestamp = FIN_TEST) -> dict[str, pd.DataFrame]:
+    """Predicciones de las tres referencias en el bloque de prueba.
+
+    La persistencia y el ingenuo estacional usan solo información de la semana t o anterior, igual que
+    en validación. La mediana es la de las filas con semana objetivo hasta `fin_train`.
+
+    Returns
+    -------
+    nombre -> tabla con `fila`, `semana_t1`, `y_real` y `y_pred` de las filas de la prueba.
+    """
+    semana = p["semana_t1"]
+    tr = np.flatnonzero(semana <= fin_train)
+    prueba = np.flatnonzero((semana >= inicio) & (semana <= fin))
+    esta, _ = ingenuo_estacional(p)
+    y = p["y_reg"].to_numpy()
+    preds = {"persistencia": persistencia(p), "ingenuo_estacional": esta,
+             "mediana_entrenamiento": np.full(len(p), np.median(y[tr]))}
+    t = p.iloc[prueba]
+    return {nombre: pd.DataFrame({"fila": t["fila"].to_numpy(), "semana_t1": t["semana_t1"].to_numpy(),
+                                  "y_real": y[prueba], "y_pred": pred[prueba]})
+            for nombre, pred in preds.items()}
+
+
+def main_prueba(salida: Path = SALIDA, confirmar: bool = False) -> int:
+    """Guarda las predicciones de las referencias en 2025, con el hash verificado y sin métricas."""
+    from congelar_prueba import verificar_hash
+
+    if not confirmar:
+        raise ValueError("Esto lee 2025: usa --confirmar, solo después de la corrida definitiva.")
+    huella = verificar_hash()
+    preds = predicciones_prueba(cargar_panel(incluir_prueba=True))
+    if any(len(t) == 0 for t in preds.values()):
+        raise RuntimeError("El panel no trae filas de la prueba.")
+    for nombre, t in preds.items():
+        ruta = guardar_predicciones(nombre, SEMILLA_REFERENCIA, t["fila"].to_numpy(), t["semana_t1"].to_numpy(),
+                                    t["y_real"].to_numpy(), t["y_pred"].to_numpy(), salida, subcarpeta="prueba")
+        print(f"{nombre}: {len(t)} predicciones en {ruta} (hash {huella[:8]})")
+    return 0
+
+
 def main(salida: Path = SALIDA) -> int:
     p = cargar_panel()
     tabla = evaluar_referencias(p)
@@ -177,4 +224,6 @@ def main(salida: Path = SALIDA) -> int:
 
 
 if __name__ == "__main__":
+    if "--prueba" in sys.argv:
+        sys.exit(main_prueba(confirmar="--confirmar" in sys.argv))
     sys.exit(main())
