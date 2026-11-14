@@ -215,8 +215,9 @@ resultado.
   interrupción la lineal tiene la media más alta ({num(auc['lineal'])}) y las redes van de
   {num(auc[REDES].min())} a {num(auc[REDES].max())}. El piloto ya mostraba ese patrón.
 - **Sesgo.** El error medio `y − ŷ` de las redes es positivo, de {num(sesgo.min(), 3)} a {num(sesgo.max(), 3)}:
-  en promedio subestiman la tasa. Es lo esperable al entrenar con MAE sobre un objetivo asimétrico,
-  porque la pérdida empuja el pronóstico hacia la mediana condicional y no hacia la media.
+  en promedio subestiman la tasa. No es un error de nivel: el MAE lleva el pronóstico hacia la mediana
+  condicional, así que el residuo típico queda cerca de cero, y la media sube por la cola derecha de los
+  residuos: corredores y semanas con tasas mucho más altas de lo pronosticado.
 - **Residuos.** Sobre el residuo medio de cada semana de 2025, el Ljung-Box no rechaza independencia en ningún rezago
   (menor p entre 1, 4, 8 y 13 semanas: {', '.join(f'{NOMBRES[m]} {pval(lb[m])}' for m in lb)}), y el BDS
   tampoco encuentra dependencia no lineal (menor p: {', '.join(f'{NOMBRES[m]} {pval(bds[m])}' for m in bds)}).
@@ -229,6 +230,7 @@ def seccion_lectura(d: dict) -> str:
     costo = t.loc[REDES, ["seg_entrenamiento", "parametros"]]
     rapida = costo.seg_entrenamiento.idxmin()
     lenta = costo.seg_entrenamiento.idxmax()
+    mejor_modelo = t.loc[REDES, "mae_media"].idxmin()
     med, lin, mejor = t.loc["mediana_entrenamiento", "mae_media"], t.loc["lineal", "mae_media"], t.loc[REDES, "mae_media"].min()
     fraccion_lineal = (med - lin) / (med - mejor)
     return f"""## Lectura del resultado
@@ -236,10 +238,12 @@ def seccion_lectura(d: dict) -> str:
 1. **Las redes sirven, pero ninguna arquitectura gana.** Las tres reducen el error frente a todas las
    referencias por bastante más que δ, y entre ellas son equivalentes. Para este problema importa usar
    una red no lineal con la historia de 52 semanas, no qué tipo de red.
-2. **El costo decide.** Con desempeño equivalente, la {NOMBRES[rapida]} entrena en
-   {entero(costo.loc[rapida, 'seg_entrenamiento'])} s con {entero(costo.loc[rapida, 'parametros'])} parámetros, y la
-   {NOMBRES[lenta]} en {entero(costo.loc[lenta, 'seg_entrenamiento'])} s con {entero(costo.loc[lenta, 'parametros'])}.
-   Por parsimonia, la {NOMBRES[rapida]} es la elección práctica.
+2. **Baseline y costo.** El baseline es el mejor modelo según la métrica primaria: la {NOMBRES[mejor_modelo]}, con
+   un MAE de {num(t.loc[mejor_modelo, 'mae_media'])} (IC 95 % [{num(t.loc[mejor_modelo, 'mae_ic_inf'])}; {num(t.loc[mejor_modelo, 'mae_ic_sup'])}]).
+   Como las tres redes son equivalentes dentro de δ, el costo sirve para elegir una referencia práctica: la
+   {NOMBRES[rapida]} entrena en {entero(costo.loc[rapida, 'seg_entrenamiento'])} s con {entero(costo.loc[rapida, 'parametros'])} parámetros,
+   frente a {entero(costo.loc[lenta, 'seg_entrenamiento'])} s y {entero(costo.loc[lenta, 'parametros'])} de la {NOMBRES[lenta]}.
+   Es la opción barata, no el baseline.
 3. **El margen que queda parece pequeño.** De la reducción del MAE que logra la mejor red frente a la
    mediana del entrenamiento, la lineal ya consigue el {fraccion_lineal * 100:.0f} %. Que tres arquitecturas
    tan distintas lleguen al mismo error sugiere que el límite está en la información de las entradas, no
@@ -252,8 +256,9 @@ def seccion_lectura(d: dict) -> str:
   distribuciones (preregistro, sección 9). Ninguna decisión de modelado usó esas cifras.
 - **El espacio de búsqueda quedó corto por arriba.** La búsqueda eligió la configuración más grande en las
   tres redes, así que pueden existir configuraciones mejores; está declarado como limitación.
-- **Dependencia entre corredores.** Las pruebas por semillas y por semanas no modelan la correlación entre
-  corredores dentro de una semana.
+- **Alcance de la inferencia.** Las pruebas por semanas trabajan con la pérdida semanal, que ya agrega la
+  correlación entre corredores dentro de cada semana. Pero la inferencia vale para los corredores de este
+  panel; no dice cómo le iría a un corredor nuevo.
 """
 
 

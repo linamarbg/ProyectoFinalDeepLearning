@@ -109,8 +109,9 @@ resultado.
   interrupción la lineal tiene la media más alta (0,7637) y las redes van de
   0,7566 a 0,7623. El piloto ya mostraba ese patrón.
 - **Sesgo.** El error medio `y − ŷ` de las redes es positivo, de 0,047 a 0,055:
-  en promedio subestiman la tasa. Es lo esperable al entrenar con MAE sobre un objetivo asimétrico,
-  porque la pérdida empuja el pronóstico hacia la mediana condicional y no hacia la media.
+  en promedio subestiman la tasa. No es un error de nivel: el MAE lleva el pronóstico hacia la mediana
+  condicional, así que el residuo típico queda cerca de cero, y la media sube por la cola derecha de los
+  residuos: corredores y semanas con tasas mucho más altas de lo pronosticado.
 - **Residuos.** Sobre el residuo medio de cada semana de 2025, el Ljung-Box no rechaza independencia en ningún rezago
   (menor p entre 1, 4, 8 y 13 semanas: CNN 0,429, MLP 0,367, LSTM 0,391, Lineal 0,324), y el BDS
   tampoco encuentra dependencia no lineal (menor p: CNN 0,562, MLP 0,592, LSTM 0,430, Lineal 0,480).
@@ -121,10 +122,12 @@ resultado.
 1. **Las redes sirven, pero ninguna arquitectura gana.** Las tres reducen el error frente a todas las
    referencias por bastante más que δ, y entre ellas son equivalentes. Para este problema importa usar
    una red no lineal con la historia de 52 semanas, no qué tipo de red.
-2. **El costo decide.** Con desempeño equivalente, la MLP entrena en
-   71 s con 82.622 parámetros, y la
-   LSTM en 1.754 s con 229.694.
-   Por parsimonia, la MLP es la elección práctica.
+2. **Baseline y costo.** El baseline es el mejor modelo según la métrica primaria: la CNN, con
+   un MAE de 0,2739 (IC 95 % [0,2736; 0,2742]).
+   Como las tres redes son equivalentes dentro de δ, el costo sirve para elegir una referencia práctica: la
+   MLP entrena en 71 s con 82.622 parámetros,
+   frente a 1.754 s y 229.694 de la LSTM.
+   Es la opción barata, no el baseline.
 3. **El margen que queda parece pequeño.** De la reducción del MAE que logra la mejor red frente a la
    mediana del entrenamiento, la lineal ya consigue el 72 %. Que tres arquitecturas
    tan distintas lleguen al mismo error sugiere que el límite está en la información de las entradas, no
@@ -137,5 +140,6 @@ resultado.
   distribuciones (preregistro, sección 9). Ninguna decisión de modelado usó esas cifras.
 - **El espacio de búsqueda quedó corto por arriba.** La búsqueda eligió la configuración más grande en las
   tres redes, así que pueden existir configuraciones mejores; está declarado como limitación.
-- **Dependencia entre corredores.** Las pruebas por semillas y por semanas no modelan la correlación entre
-  corredores dentro de una semana.
+- **Alcance de la inferencia.** Las pruebas por semanas trabajan con la pérdida semanal, que ya agrega la
+  correlación entre corredores dentro de cada semana. Pero la inferencia vale para los corredores de este
+  panel; no dice cómo le iría a un corredor nuevo.
