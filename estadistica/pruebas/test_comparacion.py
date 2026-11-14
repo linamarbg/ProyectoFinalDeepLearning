@@ -149,3 +149,18 @@ def test_validar_rechaza_filas_distintas():
     malo = df[~((df["modelo"] == "mlp") & (df["semilla"] == 0) & (df["fila"] == 0))]
     with pytest.raises(ValueError):
         K.validar(malo)
+
+
+def test_potencia_coincide_con_statsmodels_y_no_es_nan_con_efectos_grandes():
+    """Con efectos moderados coincide con statsmodels; con efectos grandes, donde statsmodels 0.15
+    devuelve NaN (corrida definitiva, δ/σ_d ≈ 4,3 y 4,6 con n = 8), da una potencia finita ≈ 1."""
+    from statsmodels.stats.power import TTestPower
+    for efecto in (0.5, 1.0, 2.0, 3.0):
+        esperado = TTestPower().power(effect_size=efecto, nobs=8, alpha=0.05, alternative="two-sided")
+        assert K.potencia_t_pareada(1.0, 8, efecto) == pytest.approx(esperado, abs=1e-10)
+    for efecto in (4.0, 4.272, 4.638, 10.0):
+        p = K.potencia_t_pareada(1.0, 8, efecto)
+        assert np.isfinite(p) and 0.9999 <= p <= 1.0
+    # monótona en el efecto, salvo el ruido de 1e-9 de la cola de scipy cuando la potencia ya es ≈ 1
+    ps = [K.potencia_t_pareada(1.0, 8, e) for e in np.linspace(0.1, 8, 40)]
+    assert all(b >= a - 1e-6 for a, b in zip(ps, ps[1:]))

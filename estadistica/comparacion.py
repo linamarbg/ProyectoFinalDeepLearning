@@ -391,8 +391,20 @@ def corridas_necesarias(sigma_d: float, delta: float, alfa: float = ALFA, potenc
 
 
 def potencia_t_pareada(sigma_d: float, n: int, delta: float, alfa: float = ALFA) -> float:
-    from statsmodels.stats.power import TTestPower
-    return float(TTestPower().power(effect_size=delta / sigma_d, nobs=n, alpha=alfa, alternative="two-sided"))
+    """Potencia de la t pareada bilateral para detectar una diferencia δ con n pares.
+
+    Usa la t no central: P(T > t_c) + P(T < -t_c), con T ~ t'(n - 1, δ/σ_d · √n). Con efectos grandes
+    (δ/σ_d ≳ 4 con n = 8), scipy y statsmodels 0.15 devuelven NaN porque la cola de la t no central
+    no converge. En ese régimen la potencia es prácticamente 1, y se usa la aproximación normal
+    Φ(nc − t_c) + Φ(−nc − t_c), que ahí es exacta a la precisión de máquina.
+    """
+    gl = n - 1
+    nc = delta / sigma_d * np.sqrt(n)
+    t_c = stats.t.ppf(1 - alfa / 2, gl)
+    potencia = stats.nct.sf(t_c, gl, nc) + stats.nct.cdf(-t_c, gl, nc)
+    if not np.isfinite(potencia):
+        potencia = stats.norm.cdf(nc - t_c) + stats.norm.cdf(-nc - t_c)
+    return float(min(max(potencia, 0.0), 1.0))
 
 
 # ---------------------------------------------------------------------------------------------
