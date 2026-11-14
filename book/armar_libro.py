@@ -4,9 +4,8 @@ Uso (desde la raíz del repositorio, con el venv del proyecto):
     python book/armar_libro.py            # arma y construye
     python book/armar_libro.py --publicar # además sube el HTML a la rama gh-pages del repositorio del sitio
 
-El libro no copia texto a mano: toma cada página de su archivo en el repositorio. Mientras las ramas
-no estén unidas en `main`, los archivos de Lina que no estén en el árbol de trabajo se leen de
-`origin/lina/pipeline` con `git show`. La página de inicio termina con el commit de cada fuente.
+El libro no copia texto a mano: toma cada página de su archivo en el repositorio, en la rama que esté
+en el árbol de trabajo (normalmente `main`). La página de inicio termina con el commit del que salió.
 """
 from __future__ import annotations
 
@@ -21,7 +20,6 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[1]
 LIBRO = RAIZ / "book"
 FUENTE = LIBRO / "_fuente"
-RAMA_LINA = "origin/lina/pipeline"
 SITIO = "https://github.com/camilomolinaguerrero-sudo/proyecto-final-dl-libro.git"
 
 # destino en el libro -> archivo en el repositorio
@@ -35,6 +33,8 @@ PAGINAS = {
     "estado_arte/modelos_seleccionados.md": "literatura/modelos_seleccionados.md",
     "estado_arte/sintesis_y_equivalencia.md": "literatura/sintesis_y_equivalencia_camilo.md",
     "estado_arte/analisis_por_modelo.md": "literatura/analisis_por_modelo_lina.md",
+    "resultados/capitulo5.md": "resultados/capitulo5_resultados_definitivos.md",
+    "resultados/baseline.md": "estadistica/baseline_y_margen.md",
     "diseno/decisiones.md": "DECISIONES.md",
     "diseno/preregistro.md": "preregistro/borrador_preregistro.md",
     "diseno/estadistica.md": "estadistica/README.md",
@@ -49,35 +49,15 @@ def git(*args: str) -> str:
     return subprocess.check_output(["git", *args], cwd=RAIZ, text=True).strip()
 
 
-# Archivos que mantiene Lina o que se editan de común acuerdo: antes de unir las ramas, la versión
-# vigente es la de su rama, aunque exista una copia más vieja en el árbol de trabajo.
-DE_LINA = {"DECISIONES.md", "preregistro/borrador_preregistro.md", "literatura/protocolo_tamizaje_lina.md",
-           "resultados/referencias_validacion.csv", "literatura/analisis_por_modelo_lina.md",
-           "resultados/piloto_metricas_por_corrida.csv", "resultados/busqueda_elegidas.csv"}
-
-
-def desde_lina(origen: str) -> bool:
-    return origen in DE_LINA and git("rev-parse", "--abbrev-ref", "HEAD") != "main"
-
-
 def traer(origen: str, destino: Path) -> str:
-    """Copia un archivo del árbol de trabajo o de la rama de Lina. Devuelve su procedencia."""
+    """Copia un archivo del árbol de trabajo. Devuelve su procedencia."""
     destino.parent.mkdir(parents=True, exist_ok=True)
-    local = RAIZ / origen
-    if local.exists() and not desde_lina(origen):
-        shutil.copyfile(local, destino)
-        return f"`{git('rev-parse', '--abbrev-ref', 'HEAD')}` (árbol de trabajo)"
-    datos = subprocess.check_output(["git", "show", f"{RAMA_LINA}:{origen}"], cwd=RAIZ)
-    destino.write_bytes(datos)
-    return f"`lina/pipeline` @ {git('rev-parse', '--short', RAMA_LINA)}"
+    shutil.copyfile(RAIZ / origen, destino)
+    return f"`{git('rev-parse', '--abbrev-ref', 'HEAD')}` @ {git('log', '-1', '--format=%h', '--', origen)}"
 
 
 def leer_csv(ruta: str) -> pd.DataFrame:
-    local = RAIZ / ruta
-    if local.exists() and not desde_lina(ruta):
-        return pd.read_csv(local)
-    from io import StringIO
-    return pd.read_csv(StringIO(git("show", f"{RAMA_LINA}:{ruta}")))
+    return pd.read_csv(RAIZ / ruta)
 
 
 def numero(x: float, d: int = 4) -> str:
@@ -150,13 +130,11 @@ def pagina_resultados() -> str:
 
     auc_mediana = numero(r[(r.modelo == "mediana_entrenamiento") & (r.pliegue == "todos")].auc.iloc[0])
     piloto = pagina_piloto(r)
-    return f"""# 5. Resultados
+    return f"""# Piloto y referencias en validación
 
-## Estado
-
-Ya corrieron la búsqueda de hiperparámetros y el piloto (5 semillas en el bloque externo de k4).
-Faltan las ejecuciones definitivas y la inferencia del capítulo 4. Las cifras del piloto sirven para
-fijar el número de ejecuciones; no son el resultado confirmatorio.
+Estas cifras son anteriores a la corrida definitiva y no son confirmatorias. El piloto fijó el número
+de ejecuciones (8 semillas), y las referencias en validación fijaron el margen δ. Los resultados
+confirmatorios sobre 2025 están en las dos secciones anteriores.
 
 {piloto}
 
@@ -200,11 +178,11 @@ def armar() -> None:
         procedencia[origen] = traer(origen, FUENTE / destino)
     if (RAIZ / "eda" / "figuras").exists():
         shutil.copytree(RAIZ / "eda" / "figuras", FUENTE / "eda" / "figuras")
-    (FUENTE / "resultados").mkdir()
+    (FUENTE / "resultados").mkdir(exist_ok=True)
     (FUENTE / "resultados" / "resultados.md").write_text(pagina_resultados(), encoding="utf-8")
-    csv = "resultados/referencias_validacion.csv"
-    procedencia[csv] = ("árbol de trabajo" if (RAIZ / csv).exists() and not desde_lina(csv)
-                        else f"`lina/pipeline` @ {git('rev-parse', '--short', RAMA_LINA)}")
+    for csv in ("resultados/referencias_validacion.csv", "resultados/piloto_metricas_por_corrida.csv",
+                "resultados/busqueda_elegidas.csv"):
+        procedencia[csv] = f"`{git('rev-parse', '--abbrev-ref', 'HEAD')}` @ {git('log', '-1', '--format=%h', '--', csv)}"
     lineas = ["", "## Procedencia de esta versión", "",
               f"Construida desde la rama `{git('rev-parse', '--abbrev-ref', 'HEAD')}` "
               f"@ {git('rev-parse', '--short', 'HEAD')}.", "",
