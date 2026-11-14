@@ -11,7 +11,7 @@ en `book/_build/html`. Las dos carpetas se generan y no se suben a git.
 | `paginas/` | Las páginas que solo existen en el libro: inicio, estrategia de búsqueda y reproducción |
 | `armar_libro.py` | Reúne, construye y publica |
 
-Mientras las ramas no estén unidas en `main`, los archivos de Lina se leen de `origin/lina/pipeline`.
+Todo se lee de la rama que esté en el árbol de trabajo; para publicar, usar `main`.
 La página de resultados se genera desde `resultados/referencias_validacion.csv`, así que sus cifras
 no se escriben a mano. La página de inicio termina con el commit del que salió cada archivo.
 

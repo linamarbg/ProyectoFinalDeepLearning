@@ -20,6 +20,8 @@ parts:
       - file: diseno/estadistica
   - caption: 5. Resultados
     chapters:
+      - file: resultados/capitulo5
+      - file: resultados/baseline
       - file: resultados/resultados
   - caption: Anexos
     chapters:

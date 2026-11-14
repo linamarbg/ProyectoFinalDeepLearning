@@ -22,17 +22,18 @@ deberá superar. Para eso, el libro:
 
 ## Estado del informe
 
-Este libro se publica mientras el trabajo avanza. Cada capítulo dice qué está cerrado y qué falta.
-
 | Sección del enunciado | Estado |
 | --- | --- |
 | 1-2. Problema, datos y EDA | Cerrada |
 | 3.1 Estrategia de búsqueda | Cerrada: 491 estudios incluidos y diagrama de flujo |
 | 3.2 Selección de los tres modelos | Acordada (LSTM, MLP, CNN 1D) |
-| 3.3 Análisis por modelo | Escrito (Lina) |
-| 3.4 Tabla de síntesis y equivalencia | Acordada |
-| 4. Diseño experimental | Decisiones y espacio de búsqueda cerrados; el preregistro sigue en borrador hasta el piloto |
-| 5. Resultados e inferencia | Búsqueda y piloto corridos; faltan las ejecuciones definitivas y la inferencia |
+| 3.3 Análisis por modelo | Cerrada |
+| 3.4 Tabla de síntesis y equivalencia | Cerrada |
+| 4. Diseño experimental | Preregistro cerrado el 2026-11-13, antes de evaluar 2025 |
+| 5. Resultados e inferencia | Cerrada: corrida definitiva (8 semillas) y comparación preregistrada sobre 2025 |
+
+**Resultado en una línea.** Las tres redes son equivalentes entre sí y superan a todas las referencias. El
+baseline es la CNN, y un modelo avanzado debe bajar su MAE al menos en el margen preregistrado δ (capítulo 5).
 
 Ninguna cifra del libro se escribe a mano: cada una sale de un archivo de resultados del
 repositorio, y el texto dice cuál.
