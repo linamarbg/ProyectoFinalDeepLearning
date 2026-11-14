@@ -1,0 +1,35 @@
+id_lina,id_camilo,decision_resuelta,criterio_resuelto,juicio,decision_revision,criterio_revision,verificar_texto_completo,nota_revision,decision_camilo
+L0002,S1-1505,incluir,,de acuerdo,incluir,,,GNN multivariada pronostica precios de varios productos agrícolas,
+L0012,S1-1586,excluir,E2,de acuerdo,excluir,E2,,I4 exige texto completo en inglés o español,
+L0015,S1-1427,incluir,,de acuerdo,incluir,,,CEEMD-LSTM pronostica el precio; la subasta usa el pronóstico,
+L0016,S1-1008,excluir,E4,de acuerdo,excluir,E4,,la CNN clasifica ventanas como normales o anormales; no pronostica valores,
+L0065,S1-0112,incluir,,de acuerdo con reserva,incluir,,sí,"la CNN no pronostica: clasifica imágenes para elegir el modelo de pronóstico. Entra solo si alguno de los modelos candidatos es una red; si todos son estadísticos, sale por E5",incluir
+L0076,S1-0267,incluir,,de acuerdo,incluir,,,VMD y MVMD con Deep-TCN para precios de soya y maíz,
+L0085,S1-1299,incluir,,de acuerdo con reserva,incluir,,sí,"""productivity"" puede ser rendimiento por hectárea (E3, regla 3); entra solo si es producción provincial",incluir
+L0109,S1-0323,incluir,,de acuerdo con reserva,incluir,,sí,"las existencias de arroz caben en I1, pero el modelo usa clima del mismo mes: si no hay horizonte posterior, sale por E4 (regla 3)",incluir
+L0188,S1-1890,incluir,,de acuerdo,incluir,,,pronostica la producción nacional de frutas hasta 2050 con datos de producción (regla 3),
+L0189,S1-1316,excluir,E4,de acuerdo,excluir,E4,,clasificación de especies en imágenes; el precio no es un pronóstico temporal,
+L0219,S1-1869,excluir,E3,de acuerdo,excluir,E3,,recomendación de cultivos y rendimiento; no hay serie de mercado,
+L0245,S1-0990,incluir,,de acuerdo,incluir,,,ARIMAX-LSTM para demanda de café,
+L0286,S1-1086,incluir,,de acuerdo,incluir,,,NARX frente a ARIMA y ANN con DM; estudio empírico aunque Scopus lo tipifique como carta,
+L0295,S1-1527,incluir,,de acuerdo,incluir,,,red recurrente con VAE para futuros de productos agrícolas (I1),
+L0299,S1-0223,incluir,,de acuerdo,incluir,,,LSTM pronostica producción e índice de precios provinciales antes de optimizar,
+L0301,S1-1876,incluir,,de acuerdo,incluir,,,redes para comercio internacional agrícola; I1 admite exportaciones e importaciones,
+L0306,S1-0523,excluir,E3,de acuerdo,excluir,E3,,"algodón: regla 1. Metodológicamente es muy cercano (ANN, RNN, GRU, LSTM con llegadas), pero la regla se fijó antes",
+L0319,S1-0179,incluir,,de acuerdo,incluir,,,ELM frente a ANN y ARIMA en precios agrícolas,
+L0326,S1-0069,excluir,E3,de acuerdo,excluir,E3,,flete por carretera: logística sin variable de mercado del producto (E3),
+L0361,S1-0311,incluir,,de acuerdo,incluir,,,Transformer para futuros de soya con noticias,
+L0364,S1-0967,excluir,E3,de acuerdo con reserva,excluir,E3,,producción de olivares orientada a la finca; el resumen no muestra una serie agregada (regla 3),excluir
+L0386,S1-0251,incluir,,de acuerdo,incluir,,,"LSTM, GRU y RNN multivariadas para precios de soya en 15 mercados",
+L0566,S1-0711,excluir,E3,de acuerdo,excluir,E3,,algodón: regla 1,
+L0612,S1-1304,excluir,E3,de acuerdo,excluir,E3,,ventas de alimentos y bebidas procesados: regla 2,
+L0668,S1-0135,incluir,,de acuerdo,incluir,,,el resumen dice que la demanda se pronostica con ARIMA-LSTM (regla 4),
+L0764,S1-0843,incluir,,de acuerdo,incluir,,,LSTM para precio del cardamomo,
+L0796,S1-0020,incluir,,de acuerdo,incluir,,,LSTM multitarea para precio y producción de pepino,
+L0853,S1-0144,excluir,E5,en desacuerdo,incluir,,,"la GraphSAGE pronostica la producción por distrito (31 distritos, 17 años), que la regla 3 admite como producción agregada. El precio lo pronostica gradient boosting, pero la red sí pronostica una serie de oferta; pasa a texto completo para confirmar que el pronóstico es temporal",incluir
+L0869,S1-0858,excluir,E3,cambia el criterio,excluir,E4,,"sale igual, pero por E4: estima la producción con clima y suelo del mismo período (regla 3), no por variable no agroalimentaria",excluir
+L0880,S1-1185,incluir,,de acuerdo,incluir,,,ventas de verduras frescas en supermercado (regla 2 las admite),
+L0948,S1-0184,excluir,E3,de acuerdo,excluir,E3,,demanda de comidas preparadas (Genpact): regla 2,
+L0959,S1-0969,excluir,E5,de acuerdo con reserva,excluir,E5,,"nombra ""neural networks"" entre los algoritmos, pero no dice que el precio se pronostique con una red (regla 4)",excluir
+L1101,S1-0985,excluir,E3,de acuerdo,excluir,E3,,demanda de restaurantes: regla 2,
+L1164,S1-0867,incluir,,de acuerdo,incluir,,,"""grain yield"" aquí es la producción nacional de granos (el resumen dice production)",

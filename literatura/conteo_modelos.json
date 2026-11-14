@@ -1,0 +1,112 @@
+{
+ "estudios": 480,
+ "fuente_extraccion": {
+  "resumen": 390,
+  "texto completo": 90
+ },
+ "familias_todos": {
+  "LSTM": 246,
+  "MLP/ANN": 167,
+  "CNN": 69,
+  "Transformer": 59,
+  "GRU": 55,
+  "RNN simple/Elman": 52,
+  "TDNN/NAR": 26,
+  "TCN": 17,
+  "ELM": 14,
+  "RBF": 14,
+  "N-BEATS/N-HiTS": 11,
+  "GNN": 9,
+  "Autoencoder/GAN": 5,
+  "ANFIS": 3,
+  "Reservorio": 1,
+  "DeepAR": 1,
+  "DBN": 1
+ },
+ "familias_nivel_A": {
+  "LSTM": 122,
+  "MLP/ANN": 63,
+  "CNN": 61,
+  "GRU": 49,
+  "RNN simple/Elman": 40,
+  "Transformer": 39,
+  "TCN": 17,
+  "ELM": 12,
+  "TDNN/NAR": 11,
+  "N-BEATS/N-HiTS": 9,
+  "GNN": 7,
+  "RBF": 5,
+  "Autoencoder/GAN": 5,
+  "ANFIS": 2,
+  "DeepAR": 1,
+  "DBN": 1
+ },
+ "familias_texto_completo": {
+  "LSTM": 63,
+  "MLP/ANN": 38,
+  "CNN": 31,
+  "Transformer": 27,
+  "RNN simple/Elman": 20,
+  "GRU": 20,
+  "TDNN/NAR": 9,
+  "N-BEATS/N-HiTS": 9,
+  "ELM": 8,
+  "TCN": 7,
+  "GNN": 6,
+  "RBF": 2,
+  "DeepAR": 1
+ },
+ "texto_completo": {
+  "n": 90,
+  "referencias_no_neuronales": {
+   "ARIMA/SARIMA": 42,
+   "SVR/SVM": 23,
+   "XGBoost/LightGBM": 16,
+   "Random Forest": 16,
+   "Ingenua/persistencia": 13,
+   "GARCH": 8,
+   "Regresión lineal": 8,
+   "Suavizamiento/ETS": 6,
+   "Prophet": 3
+  },
+  "metricas": {
+   "RMSE": 70,
+   "MAE": 65,
+   "MAPE": 56,
+   "DM": 24,
+   "R2": 20,
+   "sMAPE": 5,
+   "MASE": 5
+  },
+  "frecuencia": {
+   "diaria": 49,
+   "mensual": 18,
+   "semanal": 18,
+   "anual": 5
+  },
+  "horizonte": {
+   "no reportado": 56,
+   "varios pasos": 29,
+   "un paso": 5
+  },
+  "usa_ingenua": {
+   "no": 77,
+   "sí": 13
+  }
+ },
+ "familias_todos_top3": [
+  "LSTM",
+  "MLP/ANN",
+  "CNN"
+ ],
+ "familias_nivel_A_top3": [
+  "LSTM",
+  "MLP/ANN",
+  "CNN"
+ ],
+ "familias_texto_completo_top3": [
+  "LSTM",
+  "MLP/ANN",
+  "CNN"
+ ]
+}

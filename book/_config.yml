@@ -1,0 +1,26 @@
+title: "Pronóstico del abastecimiento semanal de corredores de alimentos: Entregable 1"
+author: Lina Margarita Buelvas y Camilo Molina Guerrero
+copyright: "2026"
+logo: ""
+only_build_toc_files: true
+
+execute:
+  # Los cuadernos se entregan ya ejecutados; el libro no los vuelve a correr.
+  execute_notebooks: "off"
+
+parse:
+  myst_enable_extensions:
+    - dollarmath
+    - amsmath
+    - colon_fence
+    - deflist
+
+sphinx:
+  config:
+    language: es
+    html_show_copyright: false
+    suppress_warnings: ["myst.header", "myst.xref_missing", "misc.highlighting_failure"]
+
+html:
+  use_repository_button: false
+  home_page_in_navbar: true

@@ -1,0 +1,111 @@
+{
+ "fecha": "2026-11-09",
+ "commit_lina": "8035db1",
+ "estudios": 480,
+ "familias_solo_en_un_detector": {
+  "camilo": [],
+  "lina": [
+   "ANFIS",
+   "Autoencoder/GAN",
+   "DBN",
+   "Reservorio"
+  ]
+ },
+ "estudios_con_alguna_diferencia": 47,
+ "estudios_con_diferencia_en_familias_comunes": 32,
+ "nivel_igual": 0.9458,
+ "diferencias_por_familia": {
+  "RNN simple/Elman|solo_lina": 18,
+  "MLP/ANN|solo_lina": 9,
+  "Autoencoder/GAN|solo_lina": 8,
+  "Reservorio|solo_lina": 3,
+  "ANFIS|solo_lina": 3,
+  "N-BEATS/N-HiTS|solo_lina": 2,
+  "DBN|solo_lina": 2,
+  "Transformer|solo_camilo": 1,
+  "Transformer|solo_lina": 1,
+  "TDNN/NAR|solo_camilo": 1
+ },
+ "conteo_por_familia": {
+  "ANFIS": {
+   "camilo": 0,
+   "lina": 3
+  },
+  "Autoencoder/GAN": {
+   "camilo": 0,
+   "lina": 8
+  },
+  "CNN": {
+   "camilo": 56,
+   "lina": 56
+  },
+  "DBN": {
+   "camilo": 0,
+   "lina": 2
+  },
+  "DeepAR": {
+   "camilo": 0,
+   "lina": 0
+  },
+  "ELM": {
+   "camilo": 10,
+   "lina": 10
+  },
+  "GNN": {
+   "camilo": 7,
+   "lina": 7
+  },
+  "GRU": {
+   "camilo": 55,
+   "lina": 55
+  },
+  "LSTM": {
+   "camilo": 240,
+   "lina": 240
+  },
+  "MLP/ANN": {
+   "camilo": 145,
+   "lina": 154
+  },
+  "N-BEATS/N-HiTS": {
+   "camilo": 9,
+   "lina": 11
+  },
+  "RBF": {
+   "camilo": 13,
+   "lina": 13
+  },
+  "RNN simple/Elman": {
+   "camilo": 32,
+   "lina": 50
+  },
+  "Reservorio": {
+   "camilo": 0,
+   "lina": 3
+  },
+  "TCN": {
+   "camilo": 16,
+   "lina": 16
+  },
+  "TDNN/NAR": {
+   "camilo": 21,
+   "lina": 20
+  },
+  "Transformer": {
+   "camilo": 48,
+   "lina": 48
+  }
+ },
+ "tres_primeras": {
+  "camilo": [
+   "LSTM",
+   "MLP/ANN",
+   "CNN"
+  ],
+  "lina": [
+   "LSTM",
+   "MLP/ANN",
+   "CNN"
+  ]
+ }
+}

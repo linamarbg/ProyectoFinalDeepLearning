@@ -1,0 +1,28 @@
+{
+ "filas": 744921,
+ "columnas_panel": 44,
+ "columnas_tras_datos_ml": 53,
+ "formato": "Apache Parquet",
+ "tamano_MB": 48.2,
+ "tipos": {
+  "float64": 29,
+  "str": 7,
+  "int64": 6,
+  "datetime64[us]": 2
+ },
+ "corredores": 4512,
+ "mercados": 32,
+ "municipios_origen": 925,
+ "departamentos_origen": 30,
+ "semanas_objetivo": 414,
+ "primera_semana_objetivo": "2018-01-29",
+ "ultima_semana_objetivo": "2025-12-29",
+ "cardinalidad": {
+  "mercado": 32,
+  "cod_mpio": 925,
+  "depto_origen": 30,
+  "grupo_dom": 8
+ },
+ "filas_por_corredor_mediana": 93.0,
+ "panel_sha256": "30ead68472fc5718bf4c2a308db8e854a3f1329923c6f55adb6194da6b54b93d"
+}

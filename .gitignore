@@ -6,3 +6,7 @@ resultados/predicciones/
 .ipynb_checkpoints/
 .DS_Store
 .venv/
+
+# Libro: carpeta de construcción y HTML generado
+book/_fuente/
+book/_build/
