@@ -1,0 +1,96 @@
+"""DLinear y N-BEATS tienen la forma de sus artículos y la cabeza común del Entregable 1."""
+import pytest
+import torch
+
+import modelos as M
+import modelos_publicados as P
+from entrenamiento import Lote
+
+D = {"ventana": 52, "n_canales": 3, "n_covariables": 33,
+     "cardinalidades": [M.CARDINALIDADES_ENTRENAMIENTO[c] for c in ("mercado", "depto_origen", "cod_mpio", "grupo_dom")]}
+EMBEDDINGS = 15_677
+
+
+def _cabeza(representacion: int) -> int:
+    entrada = representacion + 33 + sum(M.DIM_EMBEDDING)
+    return entrada * 64 + 64 + 64 + 1
+
+
+def _lote(n: int = 5, semilla: int = 0) -> Lote:
+    g = torch.Generator().manual_seed(semilla)
+    cat = torch.stack([torch.randint(0, c, (n,), generator=g) for c in D["cardinalidades"]], dim=1)
+    return Lote(torch.randn(n, 52, 3, generator=g), torch.randn(n, 33, generator=g), cat, torch.zeros(n))
+
+
+@pytest.mark.parametrize("nombre", ["dlinear", "nbeats"])
+def test_salida_tiene_una_cifra_por_observacion(nombre):
+    modelo = P.construir_publicado(nombre, D).eval()
+    salida = modelo(_lote())
+    assert salida.shape == (5,) and torch.isfinite(salida).all()
+
+
+def test_parametros_de_dlinear():
+    modelo = P.construir_publicado("dlinear", D)
+    cuerpo = 2 * (52 + 1)   # dos capas lineales de la ventana al horizonte, compartidas entre canales
+    assert sum(p.numel() for p in modelo.parameters()) == cuerpo + _cabeza(3) + EMBEDDINGS
+
+
+def test_parametros_de_nbeats():
+    modelo = P.construir_publicado("nbeats", D)
+    entrada = 52 * 3
+    bloque = (entrada * 512 + 512) + 3 * (512 * 512 + 512) + (512 * entrada + entrada) + (512 + 1)
+    assert len(modelo.bloques) == 30
+    assert sum(p.numel() for p in modelo.parameters()) == 30 * bloque + _cabeza(1) + EMBEDDINGS
+
+
+def test_el_promedio_movil_conserva_el_largo_y_las_constantes():
+    x = torch.full((2, 52, 3), 4.0)
+    assert torch.allclose(P.PromedioMovil(25)(x), x)
+    with pytest.raises(ValueError):
+        P.PromedioMovil(24)
+
+
+def test_dlinear_separa_tendencia_y_estacionalidad():
+    modelo = P.construir_publicado("dlinear", D)
+    x = torch.randn(4, 52, 3)
+    tendencia = modelo.tendencia(x)
+    assert tendencia.shape == x.shape
+    assert modelo.pronostico(x).shape == (4, 3)
+
+
+def test_nbeats_resta_el_backcast_entre_bloques():
+    """Con un solo bloque de backcast perfecto, el segundo bloque recibe ceros."""
+    modelo = P.NBEATS(D, bloques=2, capas=1, unidades=8)
+    recibido = []
+    modelo.bloques[1].register_forward_hook(lambda m, entrada, salida: recibido.append(entrada[0]))
+    x = torch.randn(3, 52, 3)
+    original = modelo.bloques[0].forward
+    modelo.bloques[0].forward = lambda r: (r, original(r)[1])
+    modelo.pronostico(x)
+    assert torch.allclose(recibido[0], torch.zeros(3, 156))
+
+
+@pytest.mark.parametrize("nombre", ["dlinear", "nbeats"])
+def test_el_gradiente_llega_al_cuerpo(nombre):
+    modelo = P.construir_publicado(nombre, D)
+    modelo(_lote()).sum().backward()
+    # El backcast del último bloque de N-BEATS no alimenta a nadie: es el único sin gradiente.
+    sin_uso = f"bloques.{P.BLOQUES_NBEATS - 1}.backcast"
+    cuerpo = {n: p for n, p in modelo.named_parameters() if not n.startswith("cabeza")}
+    usados = [p for n, p in cuerpo.items() if not n.startswith(sin_uso)]
+    assert usados and all(p.grad is not None and p.grad.abs().sum() > 0 for p in usados)
+    if nombre == "nbeats":
+        assert all(p.grad is None for n, p in cuerpo.items() if n.startswith(sin_uso))
+
+
+def test_nombre_desconocido():
+    with pytest.raises(ValueError):
+        P.construir_publicado("tft", D)
+
+
+def test_la_medicion_de_tiempos_da_una_fila_por_epoca(tmp_path):
+    import medir_publicados as MP
+    tabla = MP.medir(tmp_path, epocas=2, filas_tr=600, filas_parada=200)
+    assert len(tabla) == 2 * len(P.PUBLICADOS)
+    assert set(MP.resumir(tabla)["modelo"]) == set(P.PUBLICADOS)
+    assert not (tmp_path / "checkpoints" / "tiempos_publicados").exists()
