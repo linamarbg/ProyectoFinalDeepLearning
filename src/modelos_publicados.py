@@ -152,7 +152,8 @@ class CapaPatchTST(nn.Module):
         self.abandono = nn.Dropout(abandono)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = self.norma1(x + self.abandono(self.atencion(x, x, x, need_weights=False)[0]))
+        # need_weights=True evita la ruta rápida de atención, cuyo retroceso en GPU no es determinista.
+        x = self.norma1(x + self.abandono(self.atencion(x, x, x, need_weights=True)[0]))
         return self.norma2(x + self.abandono(self.densa(x)))
 
 
