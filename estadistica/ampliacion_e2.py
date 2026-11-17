@@ -208,3 +208,18 @@ def entropia_permutacion(x: np.ndarray, orden: int = 3, retardo: int = 1) -> flo
     claves, cuentas = np.unique(patrones, axis=0, return_counts=True)
     p = cuentas / cuentas.sum()
     return float(-(p * np.log(p)).sum() / math.log(math.factorial(orden)))
+
+
+def friedman_iman_davenport(tabla: pd.DataFrame) -> dict:
+    """Friedman con la corrección de Iman y Davenport (distribución F) sobre bloques × modelos.
+
+    F_F = (n − 1)·χ²_F / (n(k − 1) − χ²_F), con gl (k − 1) y (k − 1)(n − 1).
+    """
+    X = tabla.to_numpy(float)
+    n, k = X.shape
+    chi2, p_chi2 = stats.friedmanchisquare(*X.T)
+    den = n * (k - 1) - chi2
+    ff = (n - 1) * chi2 / den if den > 0 else float("inf")
+    gl1, gl2 = k - 1, (k - 1) * (n - 1)
+    return {"chi2": float(chi2), "p_chi2": float(p_chi2), "F": float(ff), "gl": (gl1, gl2),
+            "p_F": float(stats.f.sf(ff, gl1, gl2)) if np.isfinite(ff) else 0.0, "n_bloques": n, "k": k}

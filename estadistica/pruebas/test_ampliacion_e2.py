@@ -73,3 +73,12 @@ def test_kupiec_cobertura_nominal():
 def test_entropia_permutacion_orden_y_ruido():
     assert A.entropia_permutacion(np.arange(200.0)) < 0.01
     assert A.entropia_permutacion(RNG.normal(size=5000)) > 0.97
+
+
+def test_iman_davenport_coincide_con_la_formula():
+    X = pd.DataFrame(RNG.normal(size=(8, 5)) + np.arange(5) * 0.3)
+    r = A.friedman_iman_davenport(X)
+    n, k = 8, 5
+    ff = (n - 1) * r["chi2"] / (n * (k - 1) - r["chi2"])
+    assert np.isclose(r["F"], ff) and r["gl"] == (4, 28)
+    assert r["p_F"] <= r["p_chi2"] + 0.05
