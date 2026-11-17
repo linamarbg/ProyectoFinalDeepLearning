@@ -1,4 +1,4 @@
-"""DLinear y N-BEATS tienen la forma de sus artículos y la cabeza común del Entregable 1."""
+"""Los modelos publicados tienen la forma de sus artículos y la cabeza común del Entregable 1."""
 import pytest
 import torch
 
@@ -22,7 +22,7 @@ def _lote(n: int = 5, semilla: int = 0) -> Lote:
     return Lote(torch.randn(n, 52, 3, generator=g), torch.randn(n, 33, generator=g), cat, torch.zeros(n))
 
 
-@pytest.mark.parametrize("nombre", ["dlinear", "nbeats"])
+@pytest.mark.parametrize("nombre", ["dlinear", "nbeats", "patchtst", "tft"])
 def test_salida_tiene_una_cifra_por_observacion(nombre):
     modelo = P.construir_publicado(nombre, D).eval()
     salida = modelo(_lote())
@@ -70,7 +70,7 @@ def test_nbeats_resta_el_backcast_entre_bloques():
     assert torch.allclose(recibido[0], torch.zeros(3, 156))
 
 
-@pytest.mark.parametrize("nombre", ["dlinear", "nbeats"])
+@pytest.mark.parametrize("nombre", ["dlinear", "nbeats", "patchtst", "tft"])
 def test_el_gradiente_llega_al_cuerpo(nombre):
     modelo = P.construir_publicado(nombre, D)
     modelo(_lote()).sum().backward()
@@ -85,7 +85,43 @@ def test_el_gradiente_llega_al_cuerpo(nombre):
 
 def test_nombre_desconocido():
     with pytest.raises(ValueError):
-        P.construir_publicado("tft", D)
+        P.construir_publicado("informer", D)
+
+
+def test_patchtst_corta_seis_parches_de_dieciseis_semanas():
+    modelo = P.construir_publicado("patchtst", D)
+    x = torch.arange(52.0).reshape(1, 52, 1).repeat(2, 1, 3)
+    parches = modelo.parches(x)
+    assert parches.shape == (6, 6, 16) and modelo.n_parches == 6
+    assert parches[0, 1].tolist() == list(range(8, 24))            # paso de 8 semanas
+    assert parches[0, 5].tolist() == list(range(40, 52)) + [51.0] * 4   # relleno con la última semana
+    assert len(modelo.capas) == 3 and modelo.capas[0].atencion.num_heads == 16
+
+
+def test_patchtst_trata_cada_canal_por_separado():
+    modelo = P.construir_publicado("patchtst", D).eval()
+    x = torch.randn(4, 52, 3)
+    otro = x.clone()
+    otro[:, :, 2] += 1.0
+    a, b = modelo.pronostico(x), modelo.pronostico(otro)
+    assert torch.allclose(a[:, :2], b[:, :2], atol=1e-6) and not torch.allclose(a[:, 2], b[:, 2])
+
+
+def test_los_pesos_interpretables_del_tft_suman_uno():
+    modelo = P.construir_publicado("tft", D).eval()
+    representacion, pesos = modelo.representacion(_lote())
+    assert representacion.shape == (5, 160)
+    assert pesos["estaticas"].shape == (5, 37) and pesos["canales"].shape == (5, 52, 3)
+    assert pesos["atencion"].shape == (5, 52)
+    for w in pesos.values():
+        assert torch.allclose(w.sum(dim=-1), torch.ones_like(w.sum(dim=-1)), atol=1e-5)
+
+
+def test_el_estado_inicial_de_la_lstm_del_tft_depende_de_las_estaticas():
+    modelo = P.construir_publicado("tft", D).eval()
+    lote = _lote()
+    otro = Lote(lote.x, lote.covariables + 1.0, lote.categoricas, lote.y)
+    assert not torch.allclose(modelo.representacion(lote)[0], modelo.representacion(otro)[0])
 
 
 def test_la_medicion_de_tiempos_da_una_fila_por_epoca(tmp_path):

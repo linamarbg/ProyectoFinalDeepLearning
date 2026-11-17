@@ -1,4 +1,4 @@
-"""Modelos con arquitectura publicada para el Entregable 2: DLinear y N-BEATS.
+"""Modelos con arquitectura publicada para el Entregable 2: DLinear, N-BEATS, PatchTST y TFT.
 
 No entran en la búsqueda de 1.000 arquitecturas: sus hiperparámetros de arquitectura son los de los
 artículos originales y quedan fijos. Se adaptan al problema en dos puntos, iguales para los dos y
@@ -19,17 +19,41 @@ declarados como desvío:
   antes del bloque siguiente, y otra aporta al pronóstico, que se suma entre bloques. El artículo es
   univariado; aquí la entrada es la ventana aplanada con sus tres canales, y el *backcast*
   reconstruye esa ventana completa. La representación es el pronóstico sumado.
+* **PatchTST** (Nie et al., 2023), configuración PatchTST/42: cada canal se procesa por separado con
+  pesos compartidos. La ventana se rellena al final repitiendo la última semana y se corta en
+  parches de 16 semanas con paso 8, que con 52 semanas dan 6 parches. Cada parche se proyecta a 128
+  dimensiones, se le suma una posición aprendida y pasa por 3 capas de codificador con 16 cabezas de
+  atención, capa densa de 256 con GELU, *dropout* 0,2 y normalización por lotes. Una capa lineal
+  sobre los parches aplanados pronostica cada canal. No se usa la normalización por instancia del
+  artículo: los canales ya llegan transformados y dos de los tres son indicadores, cuya desviación
+  dentro de la ventana puede ser cero. La representación son los `n_canales` pronósticos.
+* **TFT** (Lim et al., 2021), con el tamaño de estado 160, 4 cabezas y *dropout* 0,1 que el artículo
+  usa en Electricity: redes de selección de variables, codificadores de contexto estático, LSTM con
+  estado inicial estático, enriquecimiento estático, atención interpretable de varias cabezas y
+  conexiones residuales con compuerta. Tres adaptaciones propias: (a) las cuatro categóricas y las
+  covariables de la semana t entran como variables estáticas, cada una con su propia proyección; (b)
+  no hay entradas futuras conocidas, así que no hay decodificador: la atención se consulta desde la
+  última semana de la ventana; (c) la salida es puntual, no por cuantiles, porque la pérdida del
+  proyecto es el MAE. La representación es el vector de 160 dimensiones de la última semana.
+
+Los hiperparámetros de arquitectura se copiaron de memoria de los artículos; hay que cotejarlos con
+el texto original antes de cerrar el preregistro v2.
 """
 from __future__ import annotations
 
 import torch
 from torch import nn
 
+import math
+
 from modelos import Cabeza
 
 KERNEL_DLINEAR = 25
 HORIZONTE = 1
 BLOQUES_NBEATS, CAPAS_NBEATS, UNIDADES_NBEATS = 30, 4, 512
+PARCHE, PASO_PARCHE = 16, 8
+D_PATCHTST, CABEZAS_PATCHTST, CAPAS_PATCHTST, DENSA_PATCHTST, ABANDONO_PATCHTST = 128, 16, 3, 256, 0.2
+D_TFT, CABEZAS_TFT, ABANDONO_TFT = 160, 4, 0.1
 
 
 class PromedioMovil(nn.Module):
@@ -106,7 +130,186 @@ class NBEATS(nn.Module):
         return self.cabeza(self.pronostico(lote.x), lote)
 
 
-PUBLICADOS = {"dlinear": DLinear, "nbeats": NBEATS}
+class NormaLotes(nn.Module):
+    """Normalización por lotes sobre la última dimensión de (lote, posiciones, d)."""
+
+    def __init__(self, d: int) -> None:
+        super().__init__()
+        self.norma = nn.BatchNorm1d(d)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return self.norma(x.transpose(1, 2)).transpose(1, 2)
+
+
+class CapaPatchTST(nn.Module):
+    """Capa del codificador: atención y capa densa, cada una con residuo y normalización por lotes."""
+
+    def __init__(self, d: int, cabezas: int, densa: int, abandono: float) -> None:
+        super().__init__()
+        self.atencion = nn.MultiheadAttention(d, cabezas, dropout=abandono, batch_first=True)
+        self.norma1, self.norma2 = NormaLotes(d), NormaLotes(d)
+        self.densa = nn.Sequential(nn.Linear(d, densa), nn.GELU(), nn.Dropout(abandono), nn.Linear(densa, d))
+        self.abandono = nn.Dropout(abandono)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        x = self.norma1(x + self.abandono(self.atencion(x, x, x, need_weights=False)[0]))
+        return self.norma2(x + self.abandono(self.densa(x)))
+
+
+class PatchTST(nn.Module):
+    def __init__(self, d: dict, abandono: float = 0.0) -> None:
+        super().__init__()
+        self.n_parches = (d["ventana"] + PASO_PARCHE - PARCHE) // PASO_PARCHE + 1
+        self.proyeccion = nn.Linear(PARCHE, D_PATCHTST)
+        self.posicion = nn.Parameter(torch.empty(self.n_parches, D_PATCHTST).uniform_(-0.02, 0.02))
+        self.abandono = nn.Dropout(ABANDONO_PATCHTST)
+        self.capas = nn.ModuleList(CapaPatchTST(D_PATCHTST, CABEZAS_PATCHTST, DENSA_PATCHTST, ABANDONO_PATCHTST)
+                                   for _ in range(CAPAS_PATCHTST))
+        self.pronosticador = nn.Linear(self.n_parches * D_PATCHTST, HORIZONTE)
+        self.cabeza = Cabeza(d["n_canales"] * HORIZONTE, d["n_covariables"], d["cardinalidades"], abandono)
+
+    def parches(self, x: torch.Tensor) -> torch.Tensor:
+        """(lote, ventana, canales) -> (lote · canales, n_parches, PARCHE), con relleno al final."""
+        serie = x.transpose(1, 2).reshape(-1, x.shape[1])
+        serie = torch.cat([serie, serie[:, -1:].expand(-1, PASO_PARCHE)], dim=1)
+        return serie.unfold(1, PARCHE, PASO_PARCHE)
+
+    def pronostico(self, x: torch.Tensor) -> torch.Tensor:
+        """Pronóstico por canal, (lote, n_canales · horizonte)."""
+        z = self.abandono(self.proyeccion(self.parches(x)) + self.posicion)
+        for capa in self.capas:
+            z = capa(z)
+        return self.pronosticador(z.flatten(1)).reshape(x.shape[0], -1)
+
+    def forward(self, lote) -> torch.Tensor:
+        return self.cabeza(self.pronostico(lote.x), lote)
+
+
+class Compuerta(nn.Module):
+    """Unidad lineal con compuerta (GLU): sigmoide(W4 x) · (W5 x)."""
+
+    def __init__(self, entrada: int, salida: int) -> None:
+        super().__init__()
+        self.puerta, self.valor = nn.Linear(entrada, salida), nn.Linear(entrada, salida)
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        return torch.sigmoid(self.puerta(x)) * self.valor(x)
+
+
+class SumaConCompuerta(nn.Module):
+    """Conexión residual con compuerta: LayerNorm(atajo + GLU(dropout(x)))."""
+
+    def __init__(self, d: int, abandono: float) -> None:
+        super().__init__()
+        self.abandono, self.compuerta, self.norma = nn.Dropout(abandono), Compuerta(d, d), nn.LayerNorm(d)
+
+    def forward(self, x: torch.Tensor, atajo: torch.Tensor) -> torch.Tensor:
+        return self.norma(atajo + self.compuerta(self.abandono(x)))
+
+
+class GRN(nn.Module):
+    """Red residual con compuerta del TFT, con contexto opcional."""
+
+    def __init__(self, entrada: int, oculta: int, salida: int, abandono: float, contexto: int | None = None) -> None:
+        super().__init__()
+        self.capa_entrada = nn.Linear(entrada, oculta)
+        self.capa_contexto = nn.Linear(contexto, oculta, bias=False) if contexto is not None else None
+        self.capa_oculta = nn.Linear(oculta, oculta)
+        self.atajo = nn.Linear(entrada, salida) if entrada != salida else nn.Identity()
+        self.abandono, self.compuerta, self.norma = nn.Dropout(abandono), Compuerta(oculta, salida), nn.LayerNorm(salida)
+
+    def forward(self, a: torch.Tensor, c: torch.Tensor | None = None) -> torch.Tensor:
+        eta = self.capa_entrada(a)
+        if self.capa_contexto is not None:
+            eta = eta + self.capa_contexto(c)
+        eta = self.capa_oculta(nn.functional.elu(eta))
+        return self.norma(self.atajo(a) + self.compuerta(self.abandono(eta)))
+
+
+class SeleccionVariables(nn.Module):
+    """Pondera n variables ya proyectadas a d dimensiones; devuelve la mezcla y los pesos."""
+
+    def __init__(self, n: int, d: int, abandono: float, contexto: int | None = None) -> None:
+        super().__init__()
+        self.pesos = GRN(n * d, d, n, abandono, contexto)
+        self.por_variable = nn.ModuleList(GRN(d, d, d, abandono) for _ in range(n))
+
+    def forward(self, variables: torch.Tensor, c: torch.Tensor | None = None) -> tuple[torch.Tensor, torch.Tensor]:
+        """variables: (..., n, d); c: (..., contexto)."""
+        pesos = torch.softmax(self.pesos(variables.flatten(-2), c), dim=-1)
+        procesadas = torch.stack([g(variables[..., j, :]) for j, g in enumerate(self.por_variable)], dim=-2)
+        return (pesos.unsqueeze(-1) * procesadas).sum(dim=-2), pesos
+
+
+class AtencionInterpretable(nn.Module):
+    """Atención de varias cabezas con valores compartidos; las cabezas se promedian."""
+
+    def __init__(self, d: int, cabezas: int, abandono: float) -> None:
+        super().__init__()
+        self.d_cabeza = d // cabezas
+        self.consultas = nn.ModuleList(nn.Linear(d, self.d_cabeza) for _ in range(cabezas))
+        self.claves = nn.ModuleList(nn.Linear(d, self.d_cabeza) for _ in range(cabezas))
+        self.valores = nn.Linear(d, self.d_cabeza)
+        self.salida = nn.Linear(self.d_cabeza, d, bias=False)
+        self.abandono = nn.Dropout(abandono)
+
+    def forward(self, consulta: torch.Tensor, memoria: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """consulta: (lote, d); memoria: (lote, T, d). Devuelve (lote, d) y los pesos (lote, T)."""
+        v = self.valores(memoria)
+        pesos = []
+        for q, k in zip(self.consultas, self.claves):
+            puntaje = torch.einsum("bd,btd->bt", q(consulta), k(memoria)) / math.sqrt(self.d_cabeza)
+            pesos.append(torch.softmax(puntaje, dim=-1))
+        medios = torch.stack(pesos).mean(dim=0)
+        return self.salida(torch.einsum("bt,btd->bd", self.abandono(medios), v)), medios
+
+
+class TFT(nn.Module):
+    def __init__(self, d: dict, abandono: float = 0.0, estado: int = D_TFT, cabezas: int = CABEZAS_TFT,
+                 abandono_cuerpo: float = ABANDONO_TFT) -> None:
+        super().__init__()
+        n_estaticas = len(d["cardinalidades"]) + d["n_covariables"]
+        self.emb_categoricas = nn.ModuleList(nn.Embedding(n, estado) for n in d["cardinalidades"])
+        self.emb_covariables = nn.ModuleList(nn.Linear(1, estado) for _ in range(d["n_covariables"]))
+        self.emb_canales = nn.ModuleList(nn.Linear(1, estado) for _ in range(d["n_canales"]))
+        self.seleccion_estatica = SeleccionVariables(n_estaticas, estado, abandono_cuerpo)
+        self.contextos = nn.ModuleDict({k: GRN(estado, estado, estado, abandono_cuerpo)
+                                        for k in ("seleccion", "enriquecimiento", "oculto", "celda")})
+        self.seleccion_temporal = SeleccionVariables(d["n_canales"], estado, abandono_cuerpo, contexto=estado)
+        self.lstm = nn.LSTM(estado, estado, batch_first=True)
+        self.tras_lstm = SumaConCompuerta(estado, abandono_cuerpo)
+        self.enriquecimiento = GRN(estado, estado, estado, abandono_cuerpo, contexto=estado)
+        self.atencion = AtencionInterpretable(estado, cabezas, abandono_cuerpo)
+        self.tras_atencion = SumaConCompuerta(estado, abandono_cuerpo)
+        self.posicional = GRN(estado, estado, estado, abandono_cuerpo)
+        self.tras_bloque = SumaConCompuerta(estado, abandono_cuerpo)
+        self.cabeza = Cabeza(estado, d["n_covariables"], d["cardinalidades"], abandono)
+
+    def representacion(self, lote) -> tuple[torch.Tensor, dict]:
+        """Vector de la última semana, (lote, estado), y los pesos interpretables."""
+        estaticas = torch.stack(
+            [e(lote.categoricas[:, i]) for i, e in enumerate(self.emb_categoricas)]
+            + [e(lote.covariables[:, i:i + 1]) for i, e in enumerate(self.emb_covariables)], dim=1)
+        estatico, pesos_estaticos = self.seleccion_estatica(estaticas)
+        c = {k: g(estatico) for k, g in self.contextos.items()}
+
+        canales = torch.stack([e(lote.x[:, :, i:i + 1]) for i, e in enumerate(self.emb_canales)], dim=2)
+        contexto_t = c["seleccion"].unsqueeze(1).expand(-1, lote.x.shape[1], -1)
+        entrada, pesos_temporales = self.seleccion_temporal(canales, contexto_t)
+
+        salida, _ = self.lstm(entrada, (c["oculto"].unsqueeze(0), c["celda"].unsqueeze(0)))
+        phi = self.tras_lstm(salida, entrada)
+        theta = self.enriquecimiento(phi, c["enriquecimiento"].unsqueeze(1).expand_as(phi))
+        atendido, pesos_atencion = self.atencion(theta[:, -1], theta)
+        delta = self.tras_atencion(atendido, theta[:, -1])
+        final = self.tras_bloque(self.posicional(delta), phi[:, -1])
+        return final, {"estaticas": pesos_estaticos, "canales": pesos_temporales, "atencion": pesos_atencion}
+
+    def forward(self, lote) -> torch.Tensor:
+        return self.cabeza(self.representacion(lote)[0], lote)
+
+
+PUBLICADOS = {"dlinear": DLinear, "nbeats": NBEATS, "patchtst": PatchTST, "tft": TFT}
 
 
 def construir_publicado(nombre: str, dimensiones: dict, abandono: float = 0.0) -> nn.Module:

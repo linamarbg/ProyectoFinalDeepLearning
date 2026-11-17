@@ -1,4 +1,4 @@
-"""Mide cuántos segundos tarda una época de los modelos publicados (DLinear y N-BEATS).
+"""Mide cuántos segundos tarda una época de los modelos publicados (DLinear, N-BEATS, PatchTST y TFT).
 
 Uso, en Colab con GPU:
     python src/medir_publicados.py --salida "$DIR_SALIDA" --epocas 3
