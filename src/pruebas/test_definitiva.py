@@ -67,3 +67,47 @@ def test_una_corrida_ya_evaluada_no_detiene_las_demas(tmp_path, monkeypatch):
     monkeypatch.setattr(correr, "correr_prueba", falsa)
     fallidas = D.correr_definitiva(tmp_path, ELEGIDAS[ELEGIDAS["modelo"] == "mlp"], semillas=[1, 2])
     assert fallidas == [("mlp", 1)]
+
+
+TASAS = pd.DataFrame({
+    "modelo": [m for m in ("dlinear", "tft") for _ in range(3)],
+    "tasa_aprendizaje": [1e-4, 3e-4, 1e-3] * 2,
+    "mae_parada": [0.30, 0.29, 0.28, 0.27, 0.26, 0.28],
+})
+
+
+def test_los_publicados_corren_con_su_tasa_elegida(tmp_path, monkeypatch):
+    llamadas = []
+
+    def falsa(fabrica, cfg, salida, dispositivo, confirmar):
+        llamadas.append((cfg.modelo, cfg.tasa_aprendizaje, cfg.tamano_lote, cfg.max_epocas, cfg.paciencia))
+        return {"mae": 0.28}
+
+    monkeypatch.setattr(correr, "correr_prueba", falsa)
+    assert D.correr_definitiva(tmp_path, ELEGIDAS, tasas_publicados=TASAS) == []
+    assert len(llamadas) == 6 * 8
+    assert [m for m, *_ in llamadas[::8]] == ["lineal", "dlinear", "mlp", "cnn", "lstm", "tft"]
+    assert {(m, lr) for m, lr, *_ in llamadas if m in ("dlinear", "tft")} == {("dlinear", 1e-3), ("tft", 3e-4)}
+    assert {(lote, epocas, paciencia) for *_, lote, epocas, paciencia in llamadas} == {(512, 100, 10)}
+
+
+def test_la_fabrica_de_un_publicado_construye_su_modelo():
+    import modelos_publicados as P
+    from pruebas.test_modelos_publicados import D as DIMENSIONES
+    fabricas, _ = D.desde_publicados(TASAS)
+    assert isinstance(fabricas["tft"](DIMENSIONES), P.TFT)
+    assert isinstance(fabricas["dlinear"](DIMENSIONES), P.DLinear)
+
+
+def test_solo_limita_los_modelos_y_rechaza_los_desconocidos(tmp_path, monkeypatch):
+    llamadas = []
+    monkeypatch.setattr(correr, "correr_prueba", lambda f, cfg, **k: llamadas.append(cfg.modelo) or {"mae": 0.28})
+    D.correr_definitiva(tmp_path, ELEGIDAS, tasas_publicados=TASAS, solo=["tft", "mlp"])
+    assert llamadas == ["mlp"] * 8 + ["tft"] * 8
+    with pytest.raises(ValueError, match="sin configuración"):
+        D.correr_definitiva(tmp_path, ELEGIDAS, solo=["tft"])
+
+
+def test_un_publicado_sin_sus_tres_tasas_no_entra():
+    with pytest.raises(ValueError, match="tres tasas"):
+        D.desde_publicados(TASAS.iloc[:5])

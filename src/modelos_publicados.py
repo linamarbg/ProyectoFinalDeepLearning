@@ -36,8 +36,18 @@ declarados como desvío:
   última semana de la ventana; (c) la salida es puntual, no por cuantiles, porque la pérdida del
   proyecto es el MAE. La representación es el vector de 160 dimensiones de la última semana.
 
-Los hiperparámetros de arquitectura se copiaron de memoria de los artículos; hay que cotejarlos con
-el texto original antes de cerrar el preregistro v2.
+Cotejo con el texto de los artículos (arXiv, 2026-11-17). Coinciden: DLinear, kernel 25 y pesos
+compartidos entre canales (sección 4 y apéndice B.2; el relleno replicado no lo dice el artículo, es
+el de la descomposición de Autoformer). N-BEATS-G, Width 512, Block-layers 4, Stacks 30 de un bloque,
+ReLU y sin pesos compartidos (tabla 18 y apéndice D.3). PatchTST, 3 capas, H = 16, D = 128, F = 256
+con GELU y *dropout* 0,2 (apéndice A.1.4); BatchNorm, posición aprendida y relleno con S repeticiones
+del último valor, N = ⌊(L − P)/S⌋ + 2 (sección 3.1). TFT, Electricity: estado 160, 4 cabezas y
+*dropout* 0,1 (tabla de hiperparámetros, sección 6.3); valores compartidos y cabezas promediadas
+(ecuaciones 13-16); estado inicial de la LSTM desde los contextos estáticos. Desvíos además de los
+dos de arriba: la ventana es de 52 semanas, no la de los artículos (336 en DLinear y PatchTST/42,
+2H a 7H en N-BEATS, 168 en TFT Electricity); N-BEATS fusiona θ y la base lineal en una sola capa
+(misma función, menos parámetros); TFT no usa la tasa ni el recorte de gradiente del artículo,
+porque la tasa se fija en `tasa_publicados.py`.
 """
 from __future__ import annotations
 
