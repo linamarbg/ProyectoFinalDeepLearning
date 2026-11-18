@@ -57,3 +57,41 @@ def test_la_cnn_sigue_siendo_causal():
         ma = modelo.cuerpo(a.x.transpose(1, 2))
         mb = modelo.cuerpo(b.x.transpose(1, 2))
     assert torch.allclose(ma[:, :, :-1], mb[:, :, :-1])
+
+
+@pytest.mark.parametrize("familia", A.FAMILIAS_REFERENCIA)
+def test_la_referencia_de_los_modelos_sin_diseno_publicado(familia):
+    modelo = A.construir(familia, D, *A.REFERENCIA)
+    salida = modelo.eval()(_lote())
+    assert salida.shape == (5,) and torch.isfinite(salida).all()
+    modelo.train()(_lote()).sum().backward()
+    assert all(p.grad is not None for n, p in modelo.named_parameters() if not n.startswith("cabeza"))
+
+
+def test_la_rnn_simple_usa_celdas_de_elman():
+    modelo = A.construir("rnn", D, *A.REFERENCIA)
+    assert all(isinstance(c, nn.RNN) and c.nonlinearity == "tanh" for c in modelo.capas)
+    assert [c.hidden_size for c in modelo.capas] == [64, 64, 64]
+
+
+def test_la_tcn_es_causal_y_dilata_por_bloque():
+    modelo = A.construir("tcn", D, (16, 32, 64), (0, 0, 0)).eval()
+    bloques = [m for m in modelo.cuerpo if isinstance(m, A.BloqueTCN)]
+    assert [b.cuerpo[1].dilation[0] for b in bloques] == [1, 2, 4]
+    assert [b.cuerpo[4].out_channels for b in bloques] == [16, 32, 64]
+    a, b = _lote(), _lote()
+    b.x[:, :-29, :] += 10.0       # fuera del campo receptivo de 29 semanas: no cambia la salida
+    with torch.no_grad():
+        assert torch.allclose(modelo(a), modelo(b), atol=1e-5)
+        c = _lote()
+        c.x[:, -29, :] += 10.0    # dentro del campo receptivo: sí cambia
+        assert not torch.allclose(modelo(a), modelo(c))
+
+
+def test_el_transformer_tiene_tres_capas_y_dropout_segun_el_patron():
+    modelo = A.construir("transformer", D, *A.REFERENCIA)
+    assert len(modelo.capas) == 3 and modelo.capas[0].atencion.num_heads == A.CABEZAS_TRANSFORMER
+    assert [c.abandono.p for c in modelo.capas] == [0.0, A.TASA_DROPOUT, 0.0]
+    assert modelo.capas[0].densa[0].out_features == 256
+    with pytest.raises(ValueError, match="iguales"):
+        A.construir("transformer", D, (16, 64, 256), (0, 0, 0))

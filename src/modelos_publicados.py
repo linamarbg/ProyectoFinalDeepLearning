@@ -1,4 +1,4 @@
-"""Modelos con arquitectura publicada para el Entregable 2: DLinear, N-BEATS, PatchTST y TFT.
+"""Modelos con arquitectura publicada para el Entregable 2: DLinear, N-BEATS, N-HiTS, PatchTST, iTransformer y TFT.
 
 No entran en la búsqueda de 1.000 arquitecturas: sus hiperparámetros de arquitectura son los de los
 artículos originales y quedan fijos. Se adaptan al problema en dos puntos, iguales para los dos y
@@ -19,6 +19,19 @@ declarados como desvío:
   antes del bloque siguiente, y otra aporta al pronóstico, que se suma entre bloques. El artículo es
   univariado; aquí la entrada es la ventana aplanada con sus tres canales, y el *backcast*
   reconstruye esa ventana completa. La representación es el pronóstico sumado.
+* **N-HiTS** (Challu et al., 2023): 3 pilas de un bloque, cada uno con 2 capas densas de 512 y
+  ReLU (tabla A3). Antes de cada bloque, un *max pooling* por canal con *kernel* 8, 4 y 1; de las
+  cinco opciones de la tabla A3 se fija [8, 4, 1], la que va de lo grueso a lo fino, sin buscar. El
+  *backcast* reconstruye la ventana completa y se resta, como en N-BEATS. Con horizonte 1 la
+  interpolación jerárquica del pronóstico es la identidad: cada bloque da un coeficiente. Igual que
+  N-BEATS, la entrada es la ventana con sus tres canales.
+* **iTransformer** (Liu et al., 2024): cada canal, con sus 52 semanas, es un *token*; una capa
+  lineal lo lleva a D = 256, siguen 2 bloques de codificador sin posición (atención entre canales,
+  residuo y LayerNorm, y capa densa compartida, residuo y LayerNorm, algoritmo 1) y una capa lineal
+  pronostica cada canal. D y el número de bloques son los menores de los rangos del apéndice A.2
+  ({256, 512} y {2, 3, 4}). El artículo no da las cabezas, la capa densa, la activación ni el
+  *dropout*: se fijan 8 cabezas, capa densa de 256 con ReLU y *dropout* 0,1, y el *embedding* y la
+  proyección de una sola capa. Como en PatchTST, no se usa la normalización por instancia.
 * **PatchTST** (Nie et al., 2023), configuración PatchTST/42: cada canal se procesa por separado con
   pesos compartidos. La ventana se rellena al final repitiendo la última semana y se corta en
   parches de 16 semanas con paso 8, que con 52 semanas dan 6 parches. Cada parche se proyecta a 128
@@ -36,7 +49,8 @@ declarados como desvío:
   última semana de la ventana; (c) la salida es puntual, no por cuantiles, porque la pérdida del
   proyecto es el MAE. La representación es el vector de 160 dimensiones de la última semana.
 
-Cotejo con el texto de los artículos (arXiv, 2026-11-17). Coinciden: DLinear, kernel 25 y pesos
+Cotejo con el texto de los artículos (arXiv, 2026-11-17). N-HiTS e iTransformer se escribieron con el
+texto a la vista (tabla A3; algoritmo 1 y apéndice A.2). En los otros cuatro coinciden: DLinear, kernel 25 y pesos
 compartidos entre canales (sección 4 y apéndice B.2; el relleno replicado no lo dice el artículo, es
 el de la descomposición de Autoformer). N-BEATS-G, Width 512, Block-layers 4, Stacks 30 de un bloque,
 ReLU y sin pesos compartidos (tabla 18 y apéndice D.3). PatchTST, 3 capas, H = 16, D = 128, F = 256
@@ -64,6 +78,8 @@ BLOQUES_NBEATS, CAPAS_NBEATS, UNIDADES_NBEATS = 30, 4, 512
 PARCHE, PASO_PARCHE = 16, 8
 D_PATCHTST, CABEZAS_PATCHTST, CAPAS_PATCHTST, DENSA_PATCHTST, ABANDONO_PATCHTST = 128, 16, 3, 256, 0.2
 D_TFT, CABEZAS_TFT, ABANDONO_TFT = 160, 4, 0.1
+POOL_NHITS, CAPAS_NHITS, UNIDADES_NHITS = (8, 4, 1), 2, 512
+D_ITR, CAPAS_ITR, CABEZAS_ITR, DENSA_ITR, ABANDONO_ITR = 256, 2, 8, 256, 0.1
 
 
 class PromedioMovil(nn.Module):
@@ -135,6 +151,73 @@ class NBEATS(nn.Module):
             residuo = residuo - backcast
             total = forecast if total is None else total + forecast
         return total
+
+    def forward(self, lote) -> torch.Tensor:
+        return self.cabeza(self.pronostico(lote.x), lote)
+
+
+class BloqueNHITS(nn.Module):
+    """Max pooling por canal, MLP y dos salidas lineales: backcast de la ventana y pronóstico."""
+
+    def __init__(self, ventana: int, canales: int, kernel: int, unidades: int, capas: int) -> None:
+        super().__init__()
+        self.ventana, self.canales = ventana, canales
+        self.pool = nn.MaxPool1d(kernel, stride=kernel, ceil_mode=True)
+        capas_mlp, ancho = [], canales * math.ceil(ventana / kernel)
+        for _ in range(capas):
+            capas_mlp += [nn.Linear(ancho, unidades), nn.ReLU()]
+            ancho = unidades
+        self.cuerpo = nn.Sequential(*capas_mlp)
+        self.backcast = nn.Linear(unidades, ventana * canales)
+        self.forecast = nn.Linear(unidades, HORIZONTE)
+
+    def forward(self, residuo: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """residuo: (lote, ventana · canales), canal por canal."""
+        h = self.cuerpo(self.pool(residuo.view(-1, self.canales, self.ventana)).flatten(1))
+        return self.backcast(h), self.forecast(h)
+
+
+class NHITS(NBEATS):
+    def __init__(self, d: dict, abandono: float = 0.0, kernels=POOL_NHITS,
+                 capas: int = CAPAS_NHITS, unidades: int = UNIDADES_NHITS) -> None:
+        nn.Module.__init__(self)
+        self.bloques = nn.ModuleList(BloqueNHITS(d["ventana"], d["n_canales"], k, unidades, capas) for k in kernels)
+        self.cabeza = Cabeza(HORIZONTE, d["n_covariables"], d["cardinalidades"], abandono)
+
+    def pronostico(self, x: torch.Tensor) -> torch.Tensor:
+        return super().pronostico(x.transpose(1, 2))     # canal por canal, para el pooling
+
+
+class CapaITransformer(nn.Module):
+    """Atención entre tokens de canal y capa densa, cada una con residuo y LayerNorm."""
+
+    def __init__(self, d: int, cabezas: int, densa: int, abandono: float) -> None:
+        super().__init__()
+        self.atencion = nn.MultiheadAttention(d, cabezas, dropout=abandono, batch_first=True)
+        self.norma1, self.norma2 = nn.LayerNorm(d), nn.LayerNorm(d)
+        self.densa = nn.Sequential(nn.Linear(d, densa), nn.ReLU(), nn.Dropout(abandono), nn.Linear(densa, d))
+        self.abandono = nn.Dropout(abandono)
+
+    def forward(self, h: torch.Tensor) -> torch.Tensor:
+        h = self.norma1(h + self.abandono(self.atencion(h, h, h, need_weights=True)[0]))
+        return self.norma2(h + self.abandono(self.densa(h)))
+
+
+class ITransformer(nn.Module):
+    def __init__(self, d: dict, abandono: float = 0.0) -> None:
+        super().__init__()
+        self.embedding = nn.Linear(d["ventana"], D_ITR)
+        self.capas = nn.ModuleList(CapaITransformer(D_ITR, CABEZAS_ITR, DENSA_ITR, ABANDONO_ITR)
+                                   for _ in range(CAPAS_ITR))
+        self.proyeccion = nn.Linear(D_ITR, HORIZONTE)
+        self.cabeza = Cabeza(d["n_canales"] * HORIZONTE, d["n_covariables"], d["cardinalidades"], abandono)
+
+    def pronostico(self, x: torch.Tensor) -> torch.Tensor:
+        """Pronóstico por canal, (lote, n_canales · horizonte): un token por canal."""
+        h = self.embedding(x.transpose(1, 2))
+        for capa in self.capas:
+            h = capa(h)
+        return self.proyeccion(h).flatten(1)
 
     def forward(self, lote) -> torch.Tensor:
         return self.cabeza(self.pronostico(lote.x), lote)
@@ -320,7 +403,21 @@ class TFT(nn.Module):
         return self.cabeza(self.representacion(lote)[0], lote)
 
 
-PUBLICADOS = {"dlinear": DLinear, "nbeats": NBEATS, "patchtst": PatchTST, "tft": TFT}
+PUBLICADOS = {"dlinear": DLinear, "nbeats": NBEATS, "nhits": NHITS, "patchtst": PatchTST,
+              "itransformer": ITransformer, "tft": TFT}
+
+
+REFERENCIA_E2 = ["gru", "rnn", "tcn", "transformer"]   # Top 10 sin diseño publicado
+MODELOS_E2 = [*PUBLICADOS, *REFERENCIA_E2]
+
+
+def construir_e2(nombre: str, dimensiones: dict, abandono: float = 0.0) -> nn.Module:
+    """Crea cualquiera de los diez del Top 10: los publicados con su artículo, los demás con la
+    arquitectura de referencia de la sección 14.3 (su cabeza no lleva abandono)."""
+    if nombre in REFERENCIA_E2:
+        from arquitecturas import REFERENCIA, construir
+        return construir(nombre, dimensiones, *REFERENCIA)
+    return construir_publicado(nombre, dimensiones, abandono)
 
 
 def construir_publicado(nombre: str, dimensiones: dict, abandono: float = 0.0) -> nn.Module:

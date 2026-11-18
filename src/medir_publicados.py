@@ -1,4 +1,4 @@
-"""Mide cuántos segundos tarda una época de los modelos publicados (DLinear, N-BEATS, PatchTST y TFT).
+"""Mide cuántos segundos tarda una época de los diez modelos del Top 10 del Entregable 2.
 
 Uso, en Colab con GPU:
     python src/medir_publicados.py --salida "$DIR_SALIDA" --epocas 3
@@ -21,13 +21,14 @@ from pathlib import Path
 import pandas as pd
 
 from config import CANALES, SALIDA, VENTANA
+from salidas import actualizar_csv
 from entrenamiento import ConfigEntrenamiento, contar_parametros, elegir_dispositivo, entorno, entrenar, fijar_semillas
 from medir_tiempo import (CARDINALIDADES_K4, FILAS_ENTRENAMIENTO, FILAS_PARADA, N_COVARIABLES, TAMANO_LOTE,
                           conjunto_sintetico)
-from modelos_publicados import PUBLICADOS, construir_publicado
+from modelos_publicados import MODELOS_E2, construir_e2
 
 
-def medir(salida: Path, epocas: int, modelos=tuple(PUBLICADOS), filas_tr: int = FILAS_ENTRENAMIENTO,
+def medir(salida: Path, epocas: int, modelos=tuple(MODELOS_E2), filas_tr: int = FILAS_ENTRENAMIENTO,
           filas_parada: int = FILAS_PARADA) -> pd.DataFrame:
     """Entrena cada modelo `epocas` épocas y devuelve una fila por época."""
     dispositivo = elegir_dispositivo()
@@ -42,7 +43,7 @@ def medir(salida: Path, epocas: int, modelos=tuple(PUBLICADOS), filas_tr: int = 
     filas = []
     for nombre in modelos:
         fijar_semillas(0)
-        modelo = construir_publicado(nombre, dimensiones, 0.1)
+        modelo = construir_e2(nombre, dimensiones, 0.1)
         cfg = ConfigEntrenamiento(modelo=f"tiempo_{nombre}", semilla=0, pliegue=4, tasa_aprendizaje=1e-3,
                                   tamano_lote=TAMANO_LOTE, max_epocas=epocas, paciencia=epocas + 1)
         marcas = [time.perf_counter()]
@@ -69,12 +70,12 @@ def main() -> int:
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("--salida", type=Path, default=Path(SALIDA))
     args.add_argument("--epocas", type=int, default=3)
+    args.add_argument("--modelos", nargs="+", default=MODELOS_E2, choices=MODELOS_E2)
     a = args.parse_args()
     print("Entorno:", entorno())
-    tabla = medir(a.salida, a.epocas)
+    tabla = medir(a.salida, a.epocas, a.modelos)
     destino = a.salida / "resultados" / "tiempos_publicados.csv"
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    tabla.to_csv(destino, index=False)
+    actualizar_csv(destino, tabla, clave=["modelo", "epoca"])   # conserva los modelos ya medidos
     with pd.option_context("display.width", 160):
         print(resumir(tabla).round(2).to_string(index=False))
     print("Escrito", destino)

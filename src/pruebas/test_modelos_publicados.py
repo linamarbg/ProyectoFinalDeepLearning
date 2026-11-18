@@ -22,7 +22,7 @@ def _lote(n: int = 5, semilla: int = 0) -> Lote:
     return Lote(torch.randn(n, 52, 3, generator=g), torch.randn(n, 33, generator=g), cat, torch.zeros(n))
 
 
-@pytest.mark.parametrize("nombre", ["dlinear", "nbeats", "patchtst", "tft"])
+@pytest.mark.parametrize("nombre", sorted(P.PUBLICADOS))
 def test_salida_tiene_una_cifra_por_observacion(nombre):
     modelo = P.construir_publicado(nombre, D).eval()
     salida = modelo(_lote())
@@ -70,16 +70,17 @@ def test_nbeats_resta_el_backcast_entre_bloques():
     assert torch.allclose(recibido[0], torch.zeros(3, 156))
 
 
-@pytest.mark.parametrize("nombre", ["dlinear", "nbeats", "patchtst", "tft"])
+@pytest.mark.parametrize("nombre", sorted(P.PUBLICADOS))
 def test_el_gradiente_llega_al_cuerpo(nombre):
     modelo = P.construir_publicado(nombre, D)
     modelo(_lote()).sum().backward()
-    # El backcast del último bloque de N-BEATS no alimenta a nadie: es el único sin gradiente.
-    sin_uso = f"bloques.{P.BLOQUES_NBEATS - 1}.backcast"
+    # El backcast del último bloque de N-BEATS y N-HiTS no alimenta a nadie: es el único sin gradiente.
+    ultimo = {"nbeats": P.BLOQUES_NBEATS, "nhits": len(P.POOL_NHITS)}.get(nombre, 0) - 1
+    sin_uso = f"bloques.{ultimo}.backcast"
     cuerpo = {n: p for n, p in modelo.named_parameters() if not n.startswith("cabeza")}
     usados = [p for n, p in cuerpo.items() if not n.startswith(sin_uso)]
     assert usados and all(p.grad is not None and p.grad.abs().sum() > 0 for p in usados)
-    if nombre == "nbeats":
+    if nombre in ("nbeats", "nhits"):
         assert all(p.grad is None for n, p in cuerpo.items() if n.startswith(sin_uso))
 
 
@@ -127,6 +128,41 @@ def test_el_estado_inicial_de_la_lstm_del_tft_depende_de_las_estaticas():
 def test_la_medicion_de_tiempos_da_una_fila_por_epoca(tmp_path):
     import medir_publicados as MP
     tabla = MP.medir(tmp_path, epocas=2, filas_tr=600, filas_parada=200)
-    assert len(tabla) == 2 * len(P.PUBLICADOS)
-    assert set(MP.resumir(tabla)["modelo"]) == set(P.PUBLICADOS)
+    assert len(tabla) == 2 * len(P.MODELOS_E2)
+    assert set(MP.resumir(tabla)["modelo"]) == set(P.MODELOS_E2)
     assert not (tmp_path / "checkpoints" / "tiempos_publicados").exists()
+
+
+def test_nhits_tiene_tres_bloques_con_pooling_de_ocho_cuatro_y_uno():
+    modelo = P.construir_publicado("nhits", D)
+    assert [b.pool.kernel_size for b in modelo.bloques] == [8, 4, 1]
+    entradas = [b.cuerpo[0].in_features for b in modelo.bloques]
+    assert entradas == [3 * 7, 3 * 13, 3 * 52]
+    assert all(len([m for m in b.cuerpo if isinstance(m, P.nn.Linear)]) == 2 for b in modelo.bloques)
+    assert all(b.cuerpo[0].out_features == 512 for b in modelo.bloques)
+
+
+def test_nhits_hace_el_pooling_dentro_de_cada_canal():
+    """Un pico en un canal no se mezcla con el canal vecino al hacer max pooling."""
+    bloque = P.BloqueNHITS(52, 3, 8, 4, 1)
+    x = torch.zeros(1, 3, 52)
+    x[0, 1, 5] = 9.0
+    pooled = bloque.pool(x.flatten(1).view(-1, 3, 52))
+    assert pooled[0, 1, 0] == 9.0 and pooled[0, 0].abs().sum() == 0 and pooled[0, 2].abs().sum() == 0
+
+
+def test_itransformer_usa_un_token_por_canal():
+    modelo = P.construir_publicado("itransformer", D).eval()
+    assert modelo.embedding.in_features == 52 and modelo.embedding.out_features == 256
+    assert len(modelo.capas) == 2 and modelo.capas[0].atencion.num_heads == 8
+    assert modelo.pronostico(torch.randn(4, 52, 3)).shape == (4, 3)
+    # Sin posición: permutar los canales permuta los pronósticos.
+    x = torch.randn(4, 52, 3)
+    assert torch.allclose(modelo.pronostico(x)[:, [2, 0, 1]], modelo.pronostico(x[:, :, [2, 0, 1]]), atol=1e-5)
+
+
+@pytest.mark.parametrize("nombre", P.MODELOS_E2)
+def test_construir_e2_cubre_los_diez(nombre):
+    salida = P.construir_e2(nombre, D).eval()(_lote())
+    assert salida.shape == (5,) and torch.isfinite(salida).all()
+    assert len(P.MODELOS_E2) == 10

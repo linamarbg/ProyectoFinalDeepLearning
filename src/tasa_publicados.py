@@ -1,7 +1,7 @@
-"""Fija la tasa de aprendizaje de los modelos publicados (DLinear, N-BEATS, PatchTST y TFT).
+"""Fija la tasa de aprendizaje de los diez modelos del Top 10 del Entregable 2.
 
 Uso, en Colab con `--salida "$DIR_SALIDA"`:
-    python src/tasa_publicados.py                      # los cuatro modelos, las tres tasas
+    python src/tasa_publicados.py                      # los diez modelos, las tres tasas
     python src/tasa_publicados.py --modelos tft        # solo uno, para repartir entre sesiones
     python src/tasa_publicados.py --elegir             # muestra la tasa elegida de cada modelo
 
@@ -9,7 +9,8 @@ Mismo protocolo con que se fijó la tasa del MLP en la búsqueda de arquitectura
 las 3 tasas del Entregable 1, tope de 100 épocas, paciencia 10 y lote de 512. Los pesos ven el
 entrenamiento interno y cada tasa se califica con el MAE del bloque interno de parada temprana. El
 bloque externo de k4 y la prueba de 2025 no se tocan. La arquitectura de cada modelo es la de su
-artículo y no se busca; el abandono de la cabeza común queda en 0, como en las arquitecturas que
+artículo o, sin diseño publicado (GRU, RNN simple, TCN, Transformer), la de referencia de la sección
+14.3, y no se busca; el abandono de la cabeza común queda en 0, como en las arquitecturas que
 ganaron la búsqueda del MLP.
 
 Guarda una fila por entrenamiento en `resultados/publicados_tasa.csv` y salta lo ya hecho, así que
@@ -26,7 +27,7 @@ import pandas as pd
 
 from config import SALIDA
 from entrenamiento import ConfigEntrenamiento, contar_parametros, elegir_dispositivo, entorno, entrenar, fijar_semillas
-from modelos_publicados import PUBLICADOS, construir_publicado
+from modelos_publicados import MODELOS_E2, construir_e2
 from salidas import actualizar_csv
 
 PLIEGUE, SEMILLA = 4, 0
@@ -44,7 +45,7 @@ def entrenar_una(nombre: str, tasa: float, datos, salida: Path, dispositivo, max
     cfg = ConfigEntrenamiento(modelo=f"pub_tasa_{nombre}_lr{tasa:g}", semilla=SEMILLA, pliegue=PLIEGUE,
                               tasa_aprendizaje=tasa, tamano_lote=LOTE, max_epocas=max_epocas, paciencia=PACIENCIA)
     fijar_semillas(SEMILLA, cfg.determinismo_estricto)
-    modelo = construir_publicado(nombre, datos.dimensiones, ABANDONO_CABEZA)
+    modelo = construir_e2(nombre, datos.dimensiones, ABANDONO_CABEZA)
     carpeta = Path(salida) / "checkpoints" / "publicados_tasa"
     r = entrenar(modelo, cfg, datos.entrenamiento, datos.parada, carpeta, dispositivo)
     for ckpt in carpeta.glob(f"{cfg.id}*"):      # los de N-BEATS pesan cientos de MB: se borran al terminar
@@ -90,7 +91,7 @@ def elegir(tabla: pd.DataFrame, tasas=TASAS) -> pd.DataFrame:
 def main() -> int:
     args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("--salida", type=Path, default=Path(SALIDA))
-    args.add_argument("--modelos", nargs="+", default=list(PUBLICADOS), choices=list(PUBLICADOS))
+    args.add_argument("--modelos", nargs="+", default=MODELOS_E2, choices=MODELOS_E2)
     args.add_argument("--elegir", action="store_true", help="no entrena: muestra la tasa elegida")
     a = args.parse_args()
     if not a.elegir:
