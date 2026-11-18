@@ -1,0 +1,303 @@
+{
+  "fuga_temporal": {
+    "ok": true,
+    "max_train": "2024-10-21",
+    "min_test": "2025-01-06",
+    "hueco_semanas": 11,
+    "embargo_exigido": 8,
+    "semana_t1_igual_t_mas_7d": true,
+    "max_info_train": "2024-10-21",
+    "criterio": "orden estricto y hueco >= embargo"
+  },
+  "interseccion_corredores": {
+    "ok": true,
+    "aplica": false,
+    "corredores_train": 4305,
+    "corredores_test": 3009,
+    "interseccion": 2815,
+    "solo_en_test": 194,
+    "test_con_historia": 2221,
+    "frac_test_con_historia": 0.7381,
+    "criterio": "no aplica: partición temporal; se declara como desvío del criterio 10.1"
+  },
+  "duplicados_exactos": {
+    "ok": true,
+    "colisiones": 0,
+    "duplicados_clave_dentro": 0,
+    "criterio": "cero colisiones entre particiones"
+  },
+  "casi_duplicados": {
+    "ok": true,
+    "fraccion_casi_duplicados": 0.0,
+    "muestra_test": 5000,
+    "umbral_distancia": 0.001,
+    "tolerancia": 0.01,
+    "nota": "muestra de filas de prueba contra una submuestra de train; solo covariables",
+    "criterio": "fracción por debajo de la tolerancia declarada"
+  },
+  "fuga_por_transformaciones": {
+    "ok": true,
+    "criterio": "estadísticos del Transformador idénticos si se altera la prueba"
+  },
+  "covariables_permitidas": {
+    "ok": true,
+    "columnas_prohibidas_en_entrada": [],
+    "criterio": "ninguna columna derivada del objetivo en la lista de entrada"
+  },
+  "fuga_por_atributos": {
+    "ok": true,
+    "umbral_r2": 0.3,
+    "sospechosos": [],
+    "top5": [
+      [
+        "activas26",
+        0.0402
+      ],
+      [
+        "cv8",
+        0.0318
+      ],
+      [
+        "n_envios8",
+        0.0314
+      ],
+      [
+        "ratio_t",
+        0.0312
+      ],
+      [
+        "activas8",
+        0.0306
+      ]
+    ],
+    "criterio": "ningún atributo con R2 sospechoso sin justificación causal"
+  },
+  "validacion_adversarial": {
+    "ok": false,
+    "auc": 0.9908,
+    "p_permutacion": 0.0099,
+    "B": 100,
+    "sin_calendario": true,
+    "umbral_auc": 0.6,
+    "auc_univariado_top5": [
+      [
+        "frac_caida_nacional_t",
+        0.7535
+      ],
+      [
+        "frac_caida_mercado_t",
+        0.5644
+      ],
+      [
+        "tasa_int_vec26",
+        0.5431
+      ],
+      [
+        "tasa_int_mpio26",
+        0.528
+      ],
+      [
+        "frac_caida_vec_t",
+        0.5268
+      ]
+    ],
+    "covariables_con_auc_ge_0_7": [
+      "frac_caida_nacional_t"
+    ],
+    "auc_sin_esas_covariables": 0.7101,
+    "criterio": "AUC <= umbral, o diferencia explicada y tratada (se documenta en el informe)"
+  },
+  "etiquetas_permutadas": {
+    "ok": true,
+    "mae_permutado": 0.3117,
+    "mae_mediana": 0.3098,
+    "criterio": "con etiquetas permutadas el MAE no mejora la mediana (tolerancia 2 %)"
+  },
+  "contrato_datos": {
+    "log_base8": {
+      "dtype": "float64",
+      "min": 0.0024470036430517842,
+      "max": 6.242390323484631,
+      "faltantes": 0.0
+    },
+    "cv8": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 2.8142875167515147,
+      "faltantes": 0.0
+    },
+    "pend8_rel": {
+      "dtype": "float64",
+      "min": -1.0830252100840336,
+      "max": 0.9525179856115108,
+      "faltantes": 0.0
+    },
+    "activas8": {
+      "dtype": "float64",
+      "min": 4.0,
+      "max": 8.0,
+      "faltantes": 0.0
+    },
+    "activas26": {
+      "dtype": "float64",
+      "min": 0.15384615384615385,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "frac_caida_mercado_t": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 0.9583333333333334,
+      "faltantes": 0.0
+    },
+    "frac_caida_nacional_t": {
+      "dtype": "float64",
+      "min": 0.08508403361344538,
+      "max": 0.4949793266391022,
+      "faltantes": 0.0
+    },
+    "festivos_t1": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 3.0,
+      "faltantes": 0.0
+    },
+    "sem_sin": {
+      "dtype": "float64",
+      "min": -0.9998678766536084,
+      "max": 0.9999853193408178,
+      "faltantes": 0.0
+    },
+    "sem_cos": {
+      "dtype": "float64",
+      "min": -0.9999412777943146,
+      "max": 0.9997651180738534,
+      "faltantes": 0.0
+    },
+    "sh_verduras": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_frutas": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_tuberculos": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_granos": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_lacteos": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_carnes": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "sh_pescados": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "frac_caida_mpio_t": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.15724
+    },
+    "frac_caida_vec_t": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.00987
+    },
+    "tasa_int_vec26": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.00352
+    },
+    "tasa_int_mpio26": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "mismo_depto": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "local": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "pdet_origen": {
+      "dtype": "int64",
+      "min": 0.0,
+      "max": 1.0,
+      "faltantes": 0.0
+    },
+    "n_envios8": {
+      "dtype": "float64",
+      "min": 0.5,
+      "max": 1103.0,
+      "faltantes": 0.0
+    },
+    "n_alimentos8": {
+      "dtype": "float64",
+      "min": 0.5,
+      "max": 96.125,
+      "faltantes": 0.0
+    },
+    "ratio_t": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 7.964989865972715,
+      "faltantes": 0.0
+    },
+    "ratio_t_1": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 7.964989865972715,
+      "faltantes": 0.00031
+    },
+    "dist_km": {
+      "dtype": "float64",
+      "min": 0.0,
+      "max": 1319.5328242389937,
+      "faltantes": 0.0
+    }
+  },
+  "resumen": {
+    "fuga_temporal": true,
+    "interseccion_corredores": true,
+    "duplicados_exactos": true,
+    "casi_duplicados": true,
+    "fuga_por_transformaciones": true,
+    "covariables_permitidas": true,
+    "fuga_por_atributos": true,
+    "validacion_adversarial": false,
+    "etiquetas_permutadas": true
+  }
+}
