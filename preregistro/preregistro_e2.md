@@ -1,7 +1,8 @@
 # Preregistro del Entregable 2
 
-Borrador de Camilo del 2026-11-17, para revisar con Lina. Se cierra con una etiqueta de git
-(`preregistro-e2`) antes de la primera corrida definitiva del Entregable 2. Sigue la plantilla de la
+Redactado por Camilo el 2026-11-17 y aprobado por Lina el 2026-11-17. Cerrado el 2026-11-18 con la
+etiqueta de git `preregistro-e2`, antes de la primera corrida definitiva del Entregable 2;
+`src/definitiva.py` no corre sin esa etiqueta. Sigue la plantilla de la
 sección 9.1 del enunciado. Lo que no cambia respecto del Entregable 1 se hereda de `DECISIONES.md` y
 de `preregistro/borrador_preregistro.md`, y aquí solo se cita.
 
@@ -29,22 +30,31 @@ Elegido con `literatura/top10_e2.py`, que puntúa 14 candidatos con cuatro crite
 (representatividad en los 491 estudios 0,35; recencia 0,25; arquitectura definida en el artículo 0,20;
 implementación disponible 0,20). Tabla completa en `literatura/top10_e2.md`. Cubre cinco familias.
 
-| # | Modelo | Familia | Arquitectura | Estado en `src/` |
+| # | Modelo | Familia | Arquitectura | Tasa fijada |
 | --- | --- | --- | --- | --- |
-| 1 | PatchTST | atención | del artículo | implementado (tasa 3e-4) |
-| 2 | TFT | atención | del artículo | implementado (tasa 3e-4) |
-| 3 | iTransformer | atención | del artículo | por implementar |
-| 4 | DLinear | lineal | del artículo | implementado (tasa 1e-3) |
-| 5 | N-BEATS | descomposición | del artículo | implementado (tasa 1e-3) |
-| 6 | N-HiTS | descomposición | del artículo | por implementar (extensión de N-BEATS) |
-| 7 | Transformer (codificador) | atención | referencia de la sección 14.3 | por implementar |
-| 8 | TCN | convolucional | referencia de la sección 14.3 | por implementar (CNN3 con dilatación) |
-| 9 | GRU | recurrente | referencia de la sección 14.3 | por implementar (`Recurrente3`) |
-| 10 | RNN simple (Elman) | recurrente | referencia de la sección 14.3 | por implementar |
+| 1 | PatchTST | atención | del artículo | 3e-4 |
+| 2 | TFT | atención | del artículo | 3e-4 |
+| 3 | iTransformer | atención | del artículo, con las elecciones de abajo | 1e-4 |
+| 4 | DLinear | lineal | del artículo | 1e-3 |
+| 5 | N-BEATS | descomposición | del artículo | 1e-3 |
+| 6 | N-HiTS | descomposición | del artículo, con las elecciones de abajo | 3e-4 |
+| 7 | Transformer (codificador) | atención | referencia de la sección 14.3 | 1e-3 |
+| 8 | TCN | convolucional | referencia de la sección 14.3 | 1e-4 |
+| 9 | GRU | recurrente | referencia de la sección 14.3 | 1e-3 |
+| 10 | RNN simple (Elman) | recurrente | referencia de la sección 14.3 | 1e-4 |
 
-**Regla de caída, fijada ahora:** un modelo del Top 10 que no esté implementado y probado el jueves
-2026-11-19 a las 23:59 sale del benchmark y se declara. No lo reemplaza el siguiente de la lista
-(DeepAR), para no elegir el reemplazo después de ver tiempos.
+Los diez están implementados y probados en `src/` (rama `lina/entregable2`, commits ee59915 y
+378d690). Las tasas salen de `resultados/publicados_tasa.csv`.
+
+**Elecciones que los artículos no fijan** (tomadas antes de ver la prueba):
+- N-HiTS: pooling [8, 4, 1], de las opciones de la tabla A3 del artículo; 2 capas de 512 unidades.
+- iTransformer: D = 256 y L = 2, los valores más pequeños del rango del artículo; 8 cabezas; capa
+  densa de 256 con ReLU; dropout 0,1; una capa lineal para el embebido y otra para la proyección; sin
+  normalización por instancia.
+
+**Regla de caída:** un modelo del Top 10 cuyas 8 corridas definitivas no terminen antes del domingo
+2026-11-22 sale del análisis confirmatorio y se declara. No lo reemplaza el siguiente de la lista
+(DeepAR).
 
 ### 3.2 Referencias y modelos base
 
@@ -76,9 +86,12 @@ implementación disponible 0,20). Tabla completa en `literatura/top10_e2.md`. Cu
 
 ## 5. Ajuste y entrenamiento (igual para todos)
 
-- **Tasa:** {1e-4, 3e-4, 1e-3} con la semilla 0 en k4; queda la de menor MAE de parada.
-- **Parada:** la misma de la corrida definitiva del Entregable 1 (dos etapas, reentrenamiento con
-  todo el entrenamiento). Mismo lote, misma pérdida (MAE) y mismo optimizador para todos.
+- **Tasa:** {1e-4, 3e-4, 1e-3} con la semilla 0 en k4; queda la de menor MAE de parada. Se aplicó a
+  los diez del Top 10; el MLP del Entregable 2 usa la tasa de su búsqueda (1e-3).
+- **Entrenamiento:** lote 512, hasta 100 épocas, paciencia 10, pérdida MAE, igual que la búsqueda del
+  Entregable 1. La corrida definitiva tiene dos etapas, como en el Entregable 1: parada temprana para
+  fijar la época y reentrenamiento con todo el entrenamiento. **Desvío:** la cabeza común de los
+  modelos del Top 10 va sin abandono.
 - **Semillas:** 8 por modelo (1 a 8), las mismas del Entregable 1.
 
 **Potencia.** Con la mayor desviación de las diferencias pareadas entre redes del Entregable 1,
@@ -145,8 +158,8 @@ variables da interpretabilidad para la sección 4.6.
 - Robustez con tres severidades, interpretabilidad en los tres mejores, ablación del mejor,
   incertidumbre conforme por bloques, techo de desempeño (γ) y frontera de Pareto.
 
-Número de modelos y configuraciones examinados hasta hoy: 1.000 + 105 + 3 del MLP, y 12 de tasa de
-los publicados. Se actualiza en el informe.
+Número de modelos y configuraciones examinados hasta hoy: 1.000 + 105 + 3 del MLP, y 30 corridas de
+tasa del Top 10. Se actualiza en el informe.
 
 ## 10. Congelamiento
 
