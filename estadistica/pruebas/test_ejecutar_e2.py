@@ -42,3 +42,11 @@ def test_punta_a_punta(tmp_path):
     f1 = pd.read_csv(tmp_path / "salida" / "familia_f1_frente_cnn.csv")
     assert len(f1) == 9 and (f1["p_holm_dm"] >= f1["p_dm"] - 1e-12).all()
     assert (tmp_path / "salida" / "adecuacion.csv").exists()
+
+
+def test_lectura_a3():
+    base = {"dif_media": -0.001, "ic95_bloques": (-0.0015, -0.0005), "p_holm_dm": 0.001, "equivalente_tost": True}
+    assert E.lectura_a3(pd.Series(base), 0.0032) == "significativa sin relevancia (mejor)"
+    assert E.lectura_a3(pd.Series({**base, "ic95_bloques": (-0.006, -0.004), "dif_media": -0.005,
+                                   "equivalente_tost": False}), 0.0032) == "significativa y relevante (mejor)"
+    assert E.lectura_a3(pd.Series({**base, "p_holm_dm": 0.3}), 0.0032) == "equivalente"

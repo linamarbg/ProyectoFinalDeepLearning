@@ -86,6 +86,21 @@ def decidir(fila: pd.Series, delta: float) -> str:
     return "no concluyente"
 
 
+def lectura_a3(fila: pd.Series, delta: float) -> str:
+    """Categoría de la plantilla A.3 del enunciado. Es descriptiva: no cambia `decision`, que sigue la
+    regla del preregistro. La regla preregistrada no tiene categoría para una diferencia significativa
+    que cabe dentro de ±δ; aquí se nombra como «significativa sin relevancia»."""
+    lo, hi = fila["ic95_bloques"]
+    signo = "mejor" if fila["dif_media"] < 0 else "peor"
+    if fila["p_holm_dm"] < 0.05:
+        if hi < -delta or lo > delta:
+            return f"significativa y relevante ({signo})"
+        if fila["equivalente_tost"]:
+            return f"significativa sin relevancia ({signo})"
+        return f"significativa, relevancia no concluyente ({signo})"
+    return "equivalente" if fila["equivalente_tost"] else "no concluyente"
+
+
 def familia(semanal: pd.DataFrame, met: pd.DataFrame, modelos: list[str], ref: str, delta: float) -> pd.DataFrame:
     mae_sem = met.pivot(index="semilla", columns="modelo", values="mae")
     filas = []
@@ -98,7 +113,44 @@ def familia(semanal: pd.DataFrame, met: pd.DataFrame, modelos: list[str], ref: s
     t["p_holm_dm"] = K.holm(t["p_dm"].to_numpy())["p_holm"].to_numpy()
     t["p_holm_wilcoxon_semanas"] = K.holm(t["p_wilcoxon_semanas"].to_numpy())["p_holm"].to_numpy()
     t["decision"] = t.apply(decidir, axis=1, delta=delta)
+    t["lectura_a3"] = t.apply(lectura_a3, axis=1, delta=delta)
     return t
+
+
+def escribir_resumen(salida: Path, resumen: pd.DataFrame, f1: pd.DataFrame, f2: pd.DataFrame, fr: dict,
+                     mcs: dict, ade: pd.DataFrame, delta: float) -> None:
+    """Resumen en Markdown con las cifras de los CSV (para el informe y el libro)."""
+    def ic(x):
+        return f"{x[0]:+.5f} a {x[1]:+.5f}"
+    L = ["# Análisis confirmatorio del Entregable 2", "",
+         f"Generado por `estadistica/ejecutar_e2.py`. δ = {delta}. Pérdida: MAE semanal (52 semanas de 2025),",
+         "promediada sobre las semillas. Diferencia = modelo − referencia (negativa: el modelo es mejor).", "",
+         "## Métricas por modelo", "", "| Modelo | Semillas | MAE (media ± DE) | RMSE | MASE | AUC interrupción |",
+         "| --- | --- | --- | --- | --- | --- |"]
+    for m, r in resumen.iterrows():
+        de = "" if pd.isna(r["mae_de"]) else f" ± {r['mae_de']:.4f}"
+        L.append(f"| {m} | {int(r['semillas'])} | {r['mae_media']:.4f}{de} | {r['rmse']:.4f} | "
+                 f"{r['mase']:.4f} | {r['auc']:.4f} |")
+    for titulo, t in (("F1: frente a la CNN del Entregable 1", f1), ("F2: frente a la mediana del entrenamiento", f2)):
+        L += ["", f"## {titulo}", "", "| Modelo | Diferencia | IC 95 % (bloques) | p DM | p Holm | p Wilcoxon semanas | "
+              "dz | Decisión (preregistro) | Lectura A.3 |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+        for r in t.itertuples():
+            L.append(f"| {r.modelo} | {r.dif_media:+.5f} | {ic(r.ic95_bloques)} | {r.p_dm:.2g} | {r.p_holm_dm:.2g} | "
+                     f"{r.p_wilcoxon_semanas:.2g} | {r.cohen_dz:.2f} | {r.decision} | {r.lectura_a3} |")
+    rangos = sorted(fr["rangos_medios"].items(), key=lambda x: x[1])
+    L += ["", "## Global", "",
+          f"- Friedman: χ² = {fr['chi2']:.2f}, p = {fr['p']:.2g}; Iman–Davenport F = {fr['iman_davenport']['F']:.2f}, "
+          f"p = {fr['iman_davenport']['p_F']:.2g}; W de Kendall = {fr['kendall_W']:.2f}; "
+          f"diferencia crítica de Nemenyi = {fr['diferencia_critica']:.2f} rangos.",
+          "- Rangos medios: " + ", ".join(f"{k} {v:.2f}" for k, v in rangos) + ".",
+          f"- Model Confidence Set (α = 0,10): {', '.join(mcs['conjunto'])}.", "",
+          "## Adecuación (residuos semanales)", "",
+          "| Modelo | MZ a | MZ b | p MZ | p Ljung–Box (4) | p ARCH-LM | p BDS (descriptivo) |",
+          "| --- | --- | --- | --- | --- | --- | --- |"]
+    for r in ade.itertuples():
+        L.append(f"| {r.modelo} | {r.mz_a:.3f} | {r.mz_b:.3f} | {r.mz_p:.2g} | {r.ljung_box_p_4:.2f} | "
+                 f"{r.arch_p:.2f} | {r.bds_p_dim2:.2f} |")
+    (salida / "resumen.md").write_text("\n".join(L) + "\n")
 
 
 def adecuacion(df: pd.DataFrame, modelos: list[str]) -> pd.DataFrame:
@@ -173,6 +225,7 @@ def ejecutar(carpeta: Path, salida: Path, escala: float | None, delta: float = D
            "friedman": fr, "mcs": mcs,
            "decisiones_f1": dict(zip(f1["modelo"], f1["decision"])),
            "decisiones_f2": dict(zip(f2["modelo"], f2["decision"]))}
+    escribir_resumen(salida, resumen, f1, f2, fr, mcs, ade, delta)
     (salida / "global.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=a_json))
     return res
 
