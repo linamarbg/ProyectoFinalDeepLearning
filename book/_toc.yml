@@ -23,6 +23,17 @@ parts:
       - file: resultados/capitulo5
       - file: resultados/baseline
       - file: resultados/resultados
+  - caption: Entregable 2
+    chapters:
+      - file: e2/resumen
+      - file: e2/datos
+      - file: e2/trazabilidad
+      - file: e2/top10
+      - file: e2/metodos
+      - file: e2/preregistro
+      - file: e2/resultados
+      - file: e2/discusion
+      - file: e2/reproducibilidad
   - caption: Anexos
     chapters:
       - file: anexos/reproducir
