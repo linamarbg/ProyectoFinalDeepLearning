@@ -542,7 +542,12 @@ def pagina_discusion(d: dict) -> str:
           "mediana y todas comparten dos debilidades: pronósticos comprimidos hacia la media y más error en las "
           "semanas de interrupción. El trabajo futuro debería ir a los datos: variables externas (clima, vías, "
           "precios) y una pérdida o una cabeza que traten las interrupciones de forma explícita, antes que a "
-          "modelos más grandes.", ""]
+          "modelos más grandes.", "",
+          "## Referencia del paper guía", "",
+          "Lim, B., Arık, S. Ö., Loeff, N. y Pfister, T. (2021). Temporal Fusion Transformers for interpretable "
+          "multi-horizon time series forecasting. *International Journal of Forecasting*, 37(4), 1748-1764. "
+          "https://doi.org/10.1016/j.ijforecast.2021.03.012", "",
+          "Las referencias de los demás modelos y de la revisión sistemática están en la parte 3 del libro.", ""]
     return "\n".join(L) + "\n"
 
 
