@@ -10,7 +10,7 @@
   "clientes": 370,
   "epocas": 15,
   "mejor_val_loss": 6.901692867279053,
-  "segundos_entrenamiento": 5026.73656901,
+  "segundos_entrenamiento": 10043,
   "tope_horas": 3.0,
   "config": {
     "hidden_size": 160,
@@ -27,5 +27,9 @@
   "pytorch_forecasting": "1.4.0",
   "pequeno": false,
   "diferencia_relativa_p50": 0.16428827697580511,
-  "diferencia_relativa_p90": 0.4143479918992078
+  "diferencia_relativa_p90": 0.4143479918992078,
+  "segundos_ultima_sesion": 5026.73656901,
+  "segundos_entrenamiento_es_estimado": true,
+  "sesiones": 4,
+  "nota_tiempo": "El entrenamiento se cortó tres veces y se retomó desde last.ckpt. segundos_ultima_sesion es la medición del script en la cuarta sesión (épocas 6-14). Las tres anteriores se estiman desde el inicio del ajuste, visto en la salida de Colab, hasta la hora en Drive del último checkpoint guardado: 15:48 a 16:15:08 UTC del 2026-11-21, épocas 0-1; 20:10 a 20:35:11 UTC, épocas 2-3; 22:07 a 22:38:15 UTC, épocas 4-5. Error aproximado de ±5 minutos."
 }

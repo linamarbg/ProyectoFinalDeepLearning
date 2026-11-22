@@ -366,8 +366,10 @@ def seccion_replica(d: dict) -> list[str]:
         return L + [PENDIENTE.format(rel(REPLICA) + "/replica_s*.json")]
     x = r[0]
     L += [f"Script `src/replica_electricity.py` ({x['clientes']} clientes, {miles(x['ventanas_prueba'])} ventanas de prueba, "
-          f"{len(r)} semilla{'s' if len(r) > 1 else ''}, {x['epocas']} épocas, {n(x['segundos_entrenamiento'] / 3600, 1)} h en una "
-          f"{x['gpu']}, `pytorch-forecasting` {x['pytorch_forecasting']}). Métrica: q-Risk normalizado del artículo.", "",
+          f"{len(r)} semilla{'s' if len(r) > 1 else ''}, {x['epocas']} épocas, {'unas ' if x.get('segundos_entrenamiento_es_estimado') else ''}{n(x['segundos_entrenamiento'] / 3600, 1)} h en una "
+          f"{x['gpu']}, `pytorch-forecasting` {x['pytorch_forecasting']}). Métrica: q-Risk normalizado del artículo."
+          + (f" El tiempo es estimado: el entrenamiento se hizo en {x['sesiones']} sesiones retomadas desde el último "
+             "punto de control, y solo la última se midió con el script." if x.get('segundos_entrenamiento_es_estimado') else ""), "",
           "| Cuantil | Obtenido | Publicado | Diferencia relativa |", "| --- | --- | --- | --- |"]
     for q in ("p50", "p90"):
         L.append(f"| {q.upper()} | {n(x[q])} | {n(x['publicado'][q], 3)} | {s(100 * x[f'diferencia_relativa_{q}'], 0)} % |")

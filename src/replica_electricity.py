@@ -116,7 +116,7 @@ def main() -> int:
 
     import lightning.pytorch as pl
     import torch
-    from lightning.pytorch.callbacks import EarlyStopping, ModelCheckpoint
+    from lightning.pytorch.callbacks import EarlyStopping, ModelCheckpoint, Timer
     from pytorch_forecasting import TemporalFusionTransformer
     from pytorch_forecasting.metrics import QuantileLoss
 
@@ -155,10 +155,15 @@ def main() -> int:
         limit_val_batches=max(1, muestras_val // (lote * 4)), callbacks=[EarlyStopping("val_loss", patience=PACIENCIA), puntos],
         enable_progress_bar=False, logger=False, deterministic=False)
     ultimo = args.salida / f"checkpoints_s{args.semilla}" / "last.ckpt"
+    retomada = ultimo.exists()
     inicio = time.perf_counter()
-    entrenador.fit(modelo, dl_tr, dl_va, ckpt_path=str(ultimo) if ultimo.exists() else None,
+    entrenador.fit(modelo, dl_tr, dl_va, ckpt_path=str(ultimo) if retomada else None,
                    weights_only=False)  # checkpoints propios de esta corrida
-    segundos = time.perf_counter() - inicio
+    segundos_sesion = time.perf_counter() - inicio
+    # El Timer de Lightning (lo crea max_time) guarda en el checkpoint el tiempo ya entrenado; al retomar desde
+    # last.ckpt lo restaura, así que su cuenta incluye las sesiones anteriores.
+    timer = next((c for c in entrenador.callbacks if isinstance(c, Timer)), None)
+    segundos = timer.time_elapsed("train") if timer is not None else segundos_sesion
 
     mejor = TemporalFusionTransformer.load_from_checkpoint(puntos.best_model_path or str(ultimo),
                                                          weights_only=False)
@@ -169,7 +174,8 @@ def main() -> int:
     r = {"semilla": args.semilla, "p50": q_risk(y, pred[..., 1], 0.5), "p90": q_risk(y, pred[..., 2], 0.9),
          "publicado": PUBLICADO, "ventanas_prueba": int(len(y)), "clientes": int(datos["cliente"].nunique()),
          "epocas": int(entrenador.current_epoch), "mejor_val_loss": float(puntos.best_model_score or np.nan),
-         "segundos_entrenamiento": segundos, "tope_horas": args.horas, "config": cfg,
+         "segundos_entrenamiento": segundos, "segundos_ultima_sesion": segundos_sesion, "retomada": retomada,
+         "tope_horas": args.horas, "config": cfg,
          "muestras_epoca": muestras, "muestras_validacion": muestras_val, "paciencia": PACIENCIA,
          "gpu": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
          "pytorch_forecasting": __import__("pytorch_forecasting").__version__, "pequeno": args.pequeno}
