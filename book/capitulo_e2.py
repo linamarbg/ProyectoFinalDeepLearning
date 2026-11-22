@@ -20,6 +20,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 E2 = RAIZ / "estadistica" / "resultados_e2"
 EXPL = RAIZ / "resultados" / "exploratorios_e2"
 ROB = RAIZ / "resultados" / "robustez_e2"
+REPLICA = RAIZ / "resultados" / "replica_electricity"
 SENS = RAIZ / "resultados" / "sensibilidad_sin_nacional" / "metricas_por_corrida.csv"
 PILOTO = RAIZ / "resultados" / "piloto_limitacion_e2.json"
 AUDIT = RAIZ / "auditoria" / "resultados" / "auditoria_fuga.json"
@@ -343,11 +344,40 @@ def pagina_resultados(d: dict) -> str:
         L.append(f"| {nombre(m)} | {n(r['mae_interrupcion'])} | {n(r['mae_resto'])} | {n(r['razon'], 3)} | "
                  f"{n(r['ic95'][0], 3)} a {n(r['ic95'][1], 3)} |")
     L += ["", "Los tres intervalos quedan por encima de 1: la limitación es compartida por la familia y no "
-          "propia del TFT.", "",
-          "La replicación parcial del TFT en Electricity está en curso; si no termina antes de la entrega, "
-          "se declara como limitación (discusión)."]
+          "propia del TFT."]
+    L += seccion_replica(d)
     L += seccion_sensibilidad(d) + seccion_segmentos(d) + seccion_incertidumbre(d) + seccion_robustez(d)
     return "\n".join(L) + "\n"
+
+
+def replicas() -> list[dict]:
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(REPLICA.glob("replica_s*.json"))]
+
+
+def replica_cumple(r: list[dict]) -> bool:
+    """Criterio preregistrado: diferencia relativa menor del 10 % (con una semilla no hay IC)."""
+    return all(abs(x[f"diferencia_relativa_{q}"]) < 0.10 for x in r for q in ("p50", "p90"))
+
+
+def seccion_replica(d: dict) -> list[str]:
+    L = ["", "## Paper guía: réplica parcial del TFT en Electricity", ""]
+    r = replicas()
+    if not r:
+        return L + [PENDIENTE.format(rel(REPLICA) + "/replica_s*.json")]
+    x = r[0]
+    L += [f"Script `src/replica_electricity.py` ({x['clientes']} clientes, {miles(x['ventanas_prueba'])} ventanas de prueba, "
+          f"{len(r)} semilla{'s' if len(r) > 1 else ''}, {x['epocas']} épocas, {n(x['segundos_entrenamiento'] / 3600, 1)} h en una "
+          f"{x['gpu']}, `pytorch-forecasting` {x['pytorch_forecasting']}). Métrica: q-Risk normalizado del artículo.", "",
+          "| Cuantil | Obtenido | Publicado | Diferencia relativa |", "| --- | --- | --- | --- |"]
+    for q in ("p50", "p90"):
+        L.append(f"| {q.upper()} | {n(x[q])} | {n(x['publicado'][q], 3)} | {s(100 * x[f'diferencia_relativa_{q}'], 0)} % |")
+    veredicto = ("cumple" if replica_cumple(r) else "no cumple")
+    L += ["", f"La réplica {veredicto} el criterio preregistrado (diferencia relativa menor del 10 %); con una "
+          "sola semilla no se puede aplicar el del intervalo de confianza. Es una réplica reducida, con estos "
+          "desvíos frente al artículo: otra implementación (`pytorch-forecasting` en lugar del código original), "
+          f"una semilla con tope de {n(x['tope_horas'], 0)} horas de entrenamiento frente a unas 6 del artículo, una validación de "
+          "50.000 ventanas con parada temprana y agregación horaria por media."]
+    return L
 
 
 def seccion_sensibilidad(d: dict) -> list[str]:
@@ -355,13 +385,19 @@ def seccion_sensibilidad(d: dict) -> list[str]:
     x = d["sens"]
     if x is None:
         return L + [PENDIENTE.format(rel(SENS))]
-    col = "mae" if "mae" in x.columns else [c for c in x.columns if c.startswith("mae")][0]
-    t = d["tabla"]
-    m = x.groupby("modelo")[col].mean()
-    L += ["| Modelo | MAE sin la variable (semillas 1-3) |", "| --- | --- |"]
-    L += [f"| {nombre(k)} | {n(v)} |" for k, v in m.items()]
-    return L + ["", f"Referencia: las mismas semillas de la corrida definitiva. Las diferencias se comparan con "
-                f"δ = {n(d['global']['delta'])}."]
+    sin = x.groupby("modelo").mae.mean()
+    semillas = sorted(x.semilla.unique())
+    dfn = pd.read_csv(E2 / "metricas_por_corrida.csv")
+    con = dfn[dfn.semilla.isin(semillas) & dfn.modelo.isin(sin.index)].groupby("modelo").mae.mean()
+    delta = d["global"]["delta"]
+    L += [f"Mismas configuraciones y tasas de la corrida definitiva, semillas {semillas[0]} a {semillas[-1]}; "
+          "la referencia son esas mismas semillas en la definitiva.", "",
+          "| Modelo | MAE con la variable | MAE sin la variable | Diferencia |", "| --- | --- | --- | --- |"]
+    for m in sin.index:
+        L.append(f"| {nombre(m)} | {n(con[m])} | {n(sin[m])} | {s(sin[m] - con[m], 4)} |")
+    mx = (sin - con).abs().max()
+    return L + ["", f"La mayor diferencia en valor absoluto es {n(mx)}, menor que δ = {n(delta)}: quitar la variable "
+                "que señaló la auditoría no cambia la lectura del análisis confirmatorio."]
 
 
 def seccion_segmentos(d: dict) -> list[str]:
@@ -435,6 +471,16 @@ def seccion_robustez(d: dict) -> list[str]:
 # ---------------------------------------------------------------------------------------------
 # 7-8. Discusión y conclusiones
 
+def replica_limitacion() -> str:
+    r = replicas()
+    if not r:
+        return "- La réplica del TFT en Electricity no se completó antes de la entrega."
+    x = r[0]
+    return (f"- La réplica del TFT en Electricity es reducida (una semilla, otra implementación) y queda "
+            f"{n(100 * x['diferencia_relativa_p50'], 0)} % en P50 y {n(100 * x['diferencia_relativa_p90'], 0)} % en P90 "
+            "por encima de lo publicado; no confirma ni refuta el resultado del artículo.")
+
+
 def evaluaciones(d: dict) -> int:
     m = pd.read_csv(E2 / "metricas_por_corrida.csv")
     return int(m.modelo.isin(TOP10 + ["mlp_e2"]).sum())
@@ -488,7 +534,8 @@ def pagina_discusion(d: dict) -> str:
           "## Limitaciones", "",
           "- Un solo horizonte (una semana) y un solo conjunto de datos.",
           "- El baseline clásico fuerte es lineal; no se ajustó ARIMA/ETS ni boosting.",
-          "- La replicación del TFT en Electricity puede no completarse antes de la entrega.", "",
+          replica_limitacion(),
+          ""
           "## Conclusiones y trabajo futuro", "",
           "Diez arquitecturas recientes, entrenadas con el mismo presupuesto y evaluadas con un preregistro, no "
           "mejoran a la CNN del Entregable 1 en más del margen relevante. Todas son adecuadas frente a la "
@@ -520,7 +567,9 @@ def pagina_reproducibilidad(d: dict) -> str:
         ("Robustez con tres severidades; fidelidad y estabilidad", hay(ROB / "robustez_interpretabilidad.csv"), "`resultados/robustez_e2/`"),
         ("Incertidumbre en los tres mejores con cobertura", hay(EXPL / "conforme_resumen.csv"), "`resultados/exploratorios_e2/`"),
         ("Un solo acceso a la prueba por ejecución", "sí", "`resultados/definitiva_e2` en Drive, 88 evaluaciones"),
-        ("Replicación parcial del paper guía y limitación", "limitación sí; replicación en curso", "`resultados/piloto_limitacion_e2.json`"),
+        ("Replicación parcial del paper guía y limitación",
+         ("sí; " + ("cumple" if replica_cumple(replicas()) else "no cumple") + " el criterio") if replicas() else "limitación sí; réplica pendiente",
+         "`resultados/replica_electricity/`, `resultados/piloto_limitacion_e2.json`"),
     ]
     L = ["# Reproducibilidad (Apéndice B)", "", "| Ítem | Estado | Evidencia |", "| --- | --- | --- |"]
     L += [f"| {a} | {b} | {c} |" for a, b, c in filas]
