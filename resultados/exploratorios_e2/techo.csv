@@ -1,0 +1,8 @@
+concepto,valor
+conjunto_mediana,0.2718477531411662
+conjunto_media,0.27192987478052055
+mejor_modelo:tft,0.2729437163616497
+base:cnn,0.2739440751330496
+gamma_frente_a_cnn,0.5228029018094063
+base:mediana_entrenamiento,0.30595401283471546
+gamma_frente_a_mediana_entrenamiento,0.032133785127156145
