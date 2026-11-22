@@ -1,0 +1,31 @@
+{
+  "semilla": 1,
+  "p50": 0.06403585523366928,
+  "p90": 0.03818739578127861,
+  "publicado": {
+    "p50": 0.055,
+    "p90": 0.027
+  },
+  "ventanas_prueba": 53650,
+  "clientes": 370,
+  "epocas": 15,
+  "mejor_val_loss": 6.901692867279053,
+  "segundos_entrenamiento": 5026.73656901,
+  "tope_horas": 3.0,
+  "config": {
+    "hidden_size": 160,
+    "dropout": 0.1,
+    "attention_head_size": 4,
+    "batch_size": 64,
+    "learning_rate": 0.001,
+    "gradient_clip_val": 0.01
+  },
+  "muestras_epoca": 500000,
+  "muestras_validacion": 50000,
+  "paciencia": 5,
+  "gpu": "Tesla T4",
+  "pytorch_forecasting": "1.4.0",
+  "pequeno": false,
+  "diferencia_relativa_p50": 0.16428827697580511,
+  "diferencia_relativa_p90": 0.4143479918992078
+}
