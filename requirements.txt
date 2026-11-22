@@ -6,3 +6,7 @@ pyarrow==23.0.1
 scipy==1.16.3
 scikit-learn==1.6.1
 torch==2.14.1
+# Agregadas para el Entregable 2 (versiones del entorno local donde corren la estadística y el libro).
+statsmodels==0.15.0
+matplotlib==3.11.2
+jupyter-book==1.0.4.post1
