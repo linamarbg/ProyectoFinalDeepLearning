@@ -42,6 +42,9 @@ PAGINAS = {
     "anexos/protocolo_camilo.md": "literatura/protocolo_tamizaje_camilo.md",
     "anexos/protocolo_lina.md": "literatura/protocolo_tamizaje_lina.md",
     "figuras/diagrama_prisma.png": "literatura/diagrama_prisma.png",
+    "e2/trazabilidad.md": "eda/resultados/trazabilidad_hallazgo_decision.md",
+    "e2/top10.md": "literatura/top10_e2.md",
+    "e2/preregistro.md": "preregistro/preregistro_e2.md",
 }
 
 
@@ -180,6 +183,11 @@ def armar() -> None:
         shutil.copytree(RAIZ / "eda" / "figuras", FUENTE / "eda" / "figuras")
     (FUENTE / "resultados").mkdir(exist_ok=True)
     (FUENTE / "resultados" / "resultados.md").write_text(pagina_resultados(), encoding="utf-8")
+    sys.path.insert(0, str(LIBRO))
+    import capitulo_e2  # las páginas del Entregable 2 se generan desde sus archivos de resultados
+    for destino, texto in capitulo_e2.paginas().items():
+        (FUENTE / destino).parent.mkdir(parents=True, exist_ok=True)
+        (FUENTE / destino).write_text(texto, encoding="utf-8")
     for csv in ("resultados/referencias_validacion.csv", "resultados/piloto_metricas_por_corrida.csv",
                 "resultados/busqueda_elegidas.csv"):
         procedencia[csv] = f"`{git('rev-parse', '--abbrev-ref', 'HEAD')}` @ {git('log', '-1', '--format=%h', '--', csv)}"

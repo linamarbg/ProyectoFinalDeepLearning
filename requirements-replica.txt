@@ -1,0 +1,4 @@
+# Solo para la réplica del TFT en Electricity (src/replica_electricity.py), en Colab con GPU.
+# Se instala aparte porque trae lightning y no lo necesita el resto del proyecto.
+-r requirements.txt
+pytorch-forecasting==1.4.0

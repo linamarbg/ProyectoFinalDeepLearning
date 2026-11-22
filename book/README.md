@@ -10,6 +10,7 @@ en `book/_build/html`. Las dos carpetas se generan y no se suben a git.
 | `_config.yml`, `_toc.yml` | Configuración e índice (Jupyter Book 1) |
 | `paginas/` | Las páginas que solo existen en el libro: inicio, estrategia de búsqueda y reproducción |
 | `armar_libro.py` | Reúne, construye y publica |
+| `capitulo_e2.py` | Genera las páginas del Entregable 2 (estructura A.4) desde los archivos de resultados; si falta uno, la página lo marca como pendiente |
 
 Todo se lee de la rama que esté en el árbol de trabajo; para publicar, usar `main`.
 La página de resultados se genera desde `resultados/referencias_validacion.csv`, así que sus cifras
