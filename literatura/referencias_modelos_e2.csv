@@ -1,0 +1,15 @@
+modelo,referencia,identificador,verificado
+mlp,"Rumelhart, Hinton y Williams (1986). Learning representations by back-propagating errors. Nature, 323(6088), 533-536.",https://doi.org/10.1038/323533a0,Crossref 2026-11-23
+cnn,"LeCun, Bottou, Bengio y Haffner (1998). Gradient-based learning applied to document recognition. Proceedings of the IEEE, 86(11), 2278-2324.",https://doi.org/10.1109/5.726791,Crossref 2026-11-23
+lstm,"Hochreiter y Schmidhuber (1997). Long short-term memory. Neural Computation, 9(8), 1735-1780.",https://doi.org/10.1162/neco.1997.9.8.1735,Crossref 2026-11-23
+mlp_e2,"Rumelhart, Hinton y Williams (1986). Learning representations by back-propagating errors. Nature, 323(6088), 533-536.",https://doi.org/10.1038/323533a0,Crossref 2026-11-23
+patchtst,"Nie, Nguyen, Sinthong y Kalagnanam (2023). A time series is worth 64 words: Long-term forecasting with Transformers. arXiv:2211.14730.",https://arxiv.org/abs/2211.14730,arXiv 2026-11-23
+tft,"Lim, Arık, Loeff y Pfister (2021). Temporal Fusion Transformers for interpretable multi-horizon time series forecasting. International Journal of Forecasting, 37(4), 1748-1764.",https://doi.org/10.1016/j.ijforecast.2021.03.012,Crossref 2026-11-22
+itransformer,"Liu et al. (2024). iTransformer: Inverted Transformers are effective for time series forecasting. arXiv:2310.06625.",https://arxiv.org/abs/2310.06625,arXiv 2026-11-23
+dlinear,"Zeng, Chen, Zhang y Xu (2023). Are Transformers effective for time series forecasting? Proceedings of the AAAI Conference on Artificial Intelligence, 37(9), 11121-11128.",https://doi.org/10.1609/aaai.v37i9.26317,Crossref 2026-11-23
+nbeats,"Oreshkin, Carpov, Chapados y Bengio (2020). N-BEATS: Neural basis expansion analysis for interpretable time series forecasting. arXiv:1905.10437.",https://arxiv.org/abs/1905.10437,arXiv 2026-11-23
+nhits,"Challu, Olivares, Oreshkin, Garza Ramirez, Mergenthaler Canseco y Dubrawski (2023). NHITS: Neural hierarchical interpolation for time series forecasting. Proceedings of the AAAI Conference on Artificial Intelligence, 37(6), 6989-6997.",https://doi.org/10.1609/aaai.v37i6.25854,Crossref 2026-11-23
+transformer,"Vaswani et al. (2017). Attention is all you need. arXiv:1706.03762.",https://arxiv.org/abs/1706.03762,arXiv 2026-11-23
+tcn,"Bai, Kolter y Koltun (2018). An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. arXiv:1803.01271.",https://arxiv.org/abs/1803.01271,arXiv 2026-11-23
+gru,"Cho et al. (2014). Learning phrase representations using RNN encoder-decoder for statistical machine translation. EMNLP 2014, 1724-1734.",https://doi.org/10.3115/v1/D14-1179,Crossref 2026-11-23
+rnn,"Elman (1990). Finding structure in time. Cognitive Science, 14(2), 179-211.",https://doi.org/10.1207/s15516709cog1402_1,Crossref 2026-11-23
