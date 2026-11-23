@@ -21,6 +21,8 @@ E2 = RAIZ / "estadistica" / "resultados_e2"
 EXPL = RAIZ / "resultados" / "exploratorios_e2"
 ROB = RAIZ / "resultados" / "robustez_e2"
 REPLICA = RAIZ / "resultados" / "replica_electricity"
+COMP = RAIZ / "estadistica" / "resultados_e2_complementos"
+REFS = RAIZ / "literatura" / "referencias_modelos_e2.csv"
 SENS = RAIZ / "resultados" / "sensibilidad_sin_nacional" / "metricas_por_corrida.csv"
 PILOTO = RAIZ / "resultados" / "piloto_limitacion_e2.json"
 AUDIT = RAIZ / "auditoria" / "resultados" / "auditoria_fuga.json"
@@ -36,6 +38,7 @@ NOMBRE = {
     "persistencia": "Persistencia", "ingenuo_estacional": "Ingenuo estacional",
 }
 GRUPO = {"categoricas": "categóricas"}
+ALFA_E2 = 0.05
 PENDIENTE = "*Pendiente: `{}` todavía no está en esta rama.*"
 
 
@@ -500,8 +503,9 @@ def pagina_discusion(d: dict) -> str:
          f"diferencia es significativa, pero la cota superior del intervalo queda lejos de −δ = {s(-d['global']['delta'], 4)}. "
          "La CNN del E1 sigue siendo un baseline suficiente, con muchos menos parámetros.", "",
          f"**RQ2.** {supera_f2} de 10 superan a la mediana del entrenamiento con diferencias de unas diez veces δ. "
-         "Esa es la condición (i) de adecuación. La condición (iii) falla en todos: Mincer–Zarnowitz rechaza, "
-         "con pendientes menores que 1.", "",
+         "Esa es la condición (i) de adecuación. " + condiciones_ii_iv() + "La condición (iii) falla en todos: "
+         "Mincer–Zarnowitz rechaza, con pendientes menores que 1. Por eso ningún modelo es adecuado en el sentido "
+         "estricto de la sección 7.2.", "",
          "**RQ3.** La razón de error en semanas de interrupción es mayor que 1 en TFT, PatchTST y N-BEATS, con "
          "intervalos que no se tocan con 1. La limitación es de la familia de modelos con estos datos.", ""]
     if d["techo"] is not None:
@@ -537,7 +541,7 @@ def pagina_discusion(d: dict) -> str:
           "- Un solo horizonte (una semana) y un solo conjunto de datos.",
           "- El baseline clásico fuerte es lineal; no se ajustó ARIMA/ETS ni boosting.",
           replica_limitacion(),
-          ""
+          "",
           "## Conclusiones y trabajo futuro", "",
           "Diez arquitecturas recientes, entrenadas con el mismo presupuesto y evaluadas con un preregistro, no "
           "mejoran a la CNN del Entregable 1 en más del margen relevante. Todas son adecuadas frente a la "
@@ -551,6 +555,184 @@ def pagina_discusion(d: dict) -> str:
           "https://doi.org/10.1016/j.ijforecast.2021.03.012", "",
           "Las referencias de los demás modelos y de la revisión sistemática están en la parte 3 del libro.", ""]
     return "\n".join(L) + "\n"
+
+
+# ---------------------------------------------------------------------------------------------
+# Complementos: tabla B, efectos mixtos, sección 14.6 y fichas de modelo
+
+def jcomp(nombre_: str) -> dict | None:
+    f = COMP / nombre_
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+def condiciones_ii_iv() -> str:
+    b, v = leer(COMP / "brecha_sobreajuste.csv"), leer(COMP / "validacion_frente_prueba.csv")
+    if b is None or v is None:
+        return ""
+    bt = b[b.modelo.isin(TOP10)]
+    vt = v[v.modelo.isin(TOP10)]
+    return (f"La condición (ii) se cumple en {int(bt.cumple.sum())} de 10: la brecha entre validación y "
+            f"entrenamiento no pasa de {n(bt.brecha_max.max())}, muy por debajo de δg = 0,032. La condición (iv) no se "
+            f"cumple en el sentido literal: el MAE de 2025 es menor que el de validación en todos, entre "
+            f"{n(vt.diferencia.min())} y {n(vt.diferencia.max())}, lo que apunta a un año de prueba más fácil "
+            "(cambio de distribución, como mostró la validación adversarial) y no a sobreajuste a la validación. ")
+
+
+def repro_estado() -> str:
+    r = jcomp("reproduccion.json")
+    return ("pendiente" if r is None else
+            f"parcial: recálculo desde las predicciones con código separado, no por otro equipo; discrepancia máxima {r['max_dif_tabla']:.0e}")
+
+
+def limpio_estado() -> str:
+    r = jcomp("entorno_limpio.json")
+    return ("pendiente" if r is None else
+            f"sí; {r['pruebas_pasan']} pruebas pasan y {r['pruebas_omitidas']} se omiten por falta del panel")
+
+
+def pagina_complementos(d: dict) -> str:
+    L = ["# Complementos: sobreajuste, efectos mixtos y espacio de arquitecturas", "",
+         f"Generados por `estadistica/complementos_e2.py` (salidas en `{rel(COMP)}/`) después del análisis "
+         "confirmatorio. No cambian ninguna decisión preregistrada.", ""]
+    b = leer(COMP / "brecha_sobreajuste.csv")
+    if b is None:
+        return "\n".join(L + [PENDIENTE.format(rel(COMP))]) + "\n"
+    L += ["## Brecha entre entrenamiento y validación (tabla B, condición ii)", "",
+          "g = MAE de validación − MAE de entrenamiento en la mejor época de la etapa 1, por semilla. H0: g ≥ δg = 0,032; "
+          "Wilcoxon unilateral sobre g − δg, como fija el preregistro. Con 8 semillas el p exacto mínimo es 1/256 = "
+          "0,0039, que no alcanza el primer umbral de Holm con 15 modelos; el p de Holm se informa como dato. La pérdida "
+          "de entrenamiento es la media de la época con abandono activo, como la registra el entrenamiento, por eso "
+          "algunas brechas son negativas.", "",
+          "| Modelo | Brecha mediana | Brecha máxima | p Wilcoxon | p Holm | Cumple |", "| --- | --- | --- | --- | --- | --- |"]
+    for _, r in b.iterrows():
+        L.append(f"| {nombre(r.modelo)} | {s(r.brecha_mediana, 4)} | {s(r.brecha_max, 4)} | {p(r.p_wilcoxon)} | "
+                 f"{p(r.p_holm)} | {'sí' if r.cumple else 'no'} |")
+    v = leer(COMP / "validacion_frente_prueba.csv")
+    L += ["", "## Validación frente a prueba (tabla B, condición iv)", "",
+          "Diferencia por semilla entre el MAE de validación (bloque de parada, 2023-2024) y el de 2025. Positiva: la "
+          "prueba tiene menos error que la validación.", "",
+          "| Modelo | MAE validación | MAE prueba | Diferencia (IC 95 %) | p t | p Wilcoxon |", "| --- | --- | --- | --- | --- | --- |"]
+    for _, r in v.iterrows():
+        L.append(f"| {nombre(r.modelo)} | {n(r.mae_validacion)} | {n(r.mae_prueba)} | {s(r.diferencia, 4)} "
+                 f"({s(r.ic_inf, 4)} a {s(r.ic_sup, 4)}) | {p(r.p_t)} | {p(r.p_wilcoxon)} |")
+    L += ["", "Todos los modelos, incluida la referencia lineal, tienen menos error en 2025 que en validación, y por "
+          "cantidades parecidas. Un sobreajuste a la validación daría la diferencia opuesta; esto es un cambio de "
+          "dificultad entre años. El p mínimo del Wilcoxon bilateral con 8 semillas es 0,0078."]
+    sm = leer(COMP / "sensibilidad_semilla.csv")
+    L += ["", "## Sensibilidad a la semilla (tabla B)", "",
+          "Coeficiente de variación del MAE entre las 8 semillas y Friedman de las semillas con las 52 semanas "
+          "como bloques (las semillas comparten semanas, así que la prueba es pareada).", "",
+          "| Modelo | CV del MAE | DE del MAE | χ² Friedman | p Holm |", "| --- | --- | --- | --- | --- |"]
+    for _, r in sm.iterrows():
+        L.append(f"| {nombre(r.modelo)} | {n(100 * r.cv_mae, 2)} % | {n(r.de_mae, 5)} | {n(r.friedman_chi2, 1)} | {p(r.p_holm)} |")
+    sig = int((sm.p_holm < ALFA_E2).sum())
+    L += ["", f"Las semillas difieren de forma significativa en {sig} de {len(sm)} modelos, pero el CV no pasa de "
+          f"{n(100 * sm.cv_mae.max(), 2)} %: la DE entre semillas es menor que δ = {n(d['global']['delta'])} en todos. Las 8 "
+          "semillas preregistradas alcanzan."]
+    mv, mc = leer(COMP / "mixto_varianza.csv"), leer(COMP / "mixto_contrastes.csv")
+    rep = jcomp("reproduccion.json") or {}
+    L += ["", "## Efectos mixtos y descomposición de la varianza (sección 13.2)", "",
+          f"Modelo lineal de efectos mixtos sobre el MAE semanal de 2025 ({miles(rep.get('observaciones_mixto', 0))} "
+          "observaciones: 14 redes × 8 semillas × 52 semanas), con efecto fijo del modelo y efectos aleatorios cruzados "
+          "de la semana (la unidad) y de la semilla. REML con statsmodels.", "",
+          "| Componente | Varianza | Proporción |", "| --- | --- | --- |"]
+    for _, r in mv.iterrows():
+        L.append(f"| {r.componente} | {r.varianza:.2e} | {n(100 * r.proporcion, 2)} % |")
+    L += ["", "| Modelo − CNN | Diferencia (IC 95 %) | Efecto estandarizado | p Holm |", "| --- | --- | --- | --- |"]
+    for _, r in mc.iterrows():
+        L.append(f"| {nombre(r.modelo)} | {s(r.diferencia)} ({s(r.ic_inf)} a {s(r.ic_sup)}) | {n(r.efecto_estandarizado, 2)} | {p(r.p_holm)} |")
+    prop = mv.set_index("componente").proporcion
+    L += ["", f"La semana explica el {n(100 * prop['semana'], 1)} % de la varianza; el modelo, el "
+          f"{n(100 * prop['modelo'], 2)} %, y la semilla, el {n(100 * prop['semilla'], 3)} %. La varianza por semilla es "
+          "mucho menor que la diferencia entre modelos, así que las conclusiones son estables. Los contrastes coinciden "
+          "en signo y tamaño con los de la familia F1."]
+    an, td, ab = leer(COMP / "busqueda_anova.csv"), leer(COMP / "busqueda_tendencia.csv"), leer(COMP / "busqueda_abandono.csv")
+    bq = jcomp("busqueda_resumen.json")
+    br = leer(COMP / "busqueda_brecha.csv")
+    L += ["", "## Espacio de arquitecturas del MLP (sección 14.6)", "",
+          f"Modelo de efectos principales e interacciones sobre las {miles(bq['n'])} arquitecturas de la fase 1 "
+          f"(R² = {n(bq['r2'], 2)}). ANOVA de tipo II con Holm sobre los factores.", "",
+          "| Factor | F | η² | p Holm |", "| --- | --- | --- | --- |"]
+    for _, r in an.iterrows():
+        L.append(f"| {r.factor} | {n(r.F, 1)} | {n(r.eta2, 3)} | {p(r.p_holm)} |")
+    L += ["", "**Tendencia sobre log2 del ancho** (cambio del MAE de parada al duplicar el ancho de la capa):", ""]
+    L += [f"- Capa {int(r.capa)}: {s(r.pendiente_log2, 5)} (IC {s(r.ic_inf, 5)} a {s(r.ic_sup, 5)})." for _, r in td.iterrows()]
+    pa, it, di = bq["pareado"], bq["interaccion"], bq["dispersion"]
+    L += ["", "**Abandono por posición** (efecto en MAE con IC):", ""]
+    L += [f"- {r.termino}: {s(r.efecto, 5)} ({s(r.ic_inf, 5)} a {s(r.ic_sup, 5)})." for _, r in ab.iterrows()]
+    L += ["", f"**Sin abandono frente a con abandono**, pareado por las {pa['pares']} combinaciones de anchos: el abandono "
+          f"sube el MAE en {s(pa['diferencia_mediana'], 5)} (mediana); Wilcoxon p = {p(pa['p_wilcoxon'])}, correlación "
+          f"rango-biserial {n(pa['rango_biserial'], 2)}. Solo en el {n(100 * pa['frac_con_abandono_mejor'], 1)} % de los "
+          "anchos ayuda.", "",
+          f"**Ancho × abandono:** la interacción es {s(it['efecto'], 5)} por cada duplicación del ancho total (IC "
+          f"{s(it['ic_inf'], 5)} a {s(it['ic_sup'], 5)}): el costo del abandono baja un poco en las redes anchas, sin "
+          "llegar a compensarse.", "",
+          f"**Sensibilidad:** la DE entre arquitecturas en la fase 1 es {n(di['de_entre_arquitecturas_fase1'], 5)} y la DE "
+          f"entre semillas de una misma arquitectura en la fase 2 es {n(di['de_entre_semillas_fase2'], 5)} (razón "
+          f"{n(di['razon'], 2)}). El rango completo del espacio es {n(di['rango_fase1'])}, menor que δ. Como pide la "
+          "sección 14.6, se concluye que la arquitectura del MLP es casi irrelevante para este problema.", "",
+          f"**Frontera de Pareto:** {len(bq['pareto']['parametros'])} arquitecturas no dominadas en MAE frente a parámetros y "
+          f"{len(bq['pareto']['segundos'])} frente a segundos de entrenamiento (listas en `busqueda_resumen.json`).", "",
+          "**Brecha entrenamiento-validación por patrón de abandono y tercil de ancho total** (fase 1):", "",
+          "| Patrón | Ancho bajo | Medio | Alto |", "| --- | --- | --- | --- |"]
+    L += [f"| {r.patron} | {n(r.bajo)} | {n(r.medio)} | {n(r.alto)} |" for _, r in br.iterrows()]
+    g = bq["brecha_ganadora"]
+    L += ["", f"Todas las brechas quedan lejos de δg. En la ganadora (`{g['arquitectura']}`), la prueba de la tabla B con sus "
+          f"{g['semillas']} semillas de la fase 2 da brecha mediana {n(g['brecha_mediana'])} y p = {p(g['p_wilcoxon'])} "
+          f"(el mínimo posible con 5 semillas): {'cumple' if g['cumple'] else 'no cumple'}."]
+    return "\n".join(L) + "\n"
+
+
+ARQUITECTURA = {
+    "mlp": "configuración del Entregable 1", "cnn": "configuración del Entregable 1",
+    "lstm": "configuración del Entregable 1", "mlp_e2": "ganadora de la búsqueda de la sección 14",
+    "patchtst": "del artículo", "tft": "del artículo", "itransformer": "del artículo, con D = 256, L = 2 y 8 cabezas",
+    "dlinear": "del artículo", "nbeats": "del artículo", "nhits": "del artículo, con pooling [8, 4, 1] y 2 capas de 512",
+    "transformer": "referencia de la sección 14.3: (64, 64, 64), abandono (0, 1, 0)",
+    "tcn": "referencia de la sección 14.3: (64, 64, 64), abandono (0, 1, 0)",
+    "gru": "referencia de la sección 14.3: (64, 64, 64), abandono (0, 1, 0)",
+    "rnn": "referencia de la sección 14.3: (64, 64, 64), abandono (0, 1, 0)",
+}
+
+
+def pagina_fichas(d: dict) -> str:
+    refs, reg = leer(REFS), leer(COMP / "registro_corridas.csv")
+    L = ["# Fichas de modelo (sección 11.3)", ""]
+    if refs is None or reg is None or d["costo"] is None:
+        return "\n".join(L + [PENDIENTE.format(rel(COMP / "registro_corridas.csv"))]) + "\n"
+    refs, c = refs.set_index("modelo"), d["costo"].set_index("modelo")
+    met = pd.read_csv(E2 / "metricas_por_corrida.csv")
+    L += ["Campos comunes a todos: sin preentrenamiento; optimizador Adam, lote 512, hasta 100 épocas con paciencia 10 "
+          "sobre el bloque de parada y reentrenamiento con todo el entrenamiento hasta la mejor época; pérdida MAE; "
+          "precisión float32; una Tesla T4 en Colab. En el Top 10, la tasa se eligió entre {1e-4, 3e-4, 1e-3} (3 intentos) "
+          "en k4; los modelos del E1 y el MLP del E2 usan la tasa de su propia búsqueda. "
+          "No se midieron los FLOPs ni la memoria pico; se declara como faltante. Las referencias se verificaron en "
+          "Crossref o arXiv (`literatura/referencias_modelos_e2.csv`).", ""]
+    for m in [x for x in REDES_FICHA if x in refs.index]:
+        g = reg[reg.modelo == m]
+        mm = met[met.modelo == m].sort_values("semilla")
+        reinicios = int((g.sesiones > 1).sum())
+        L += [f"## {nombre(m)}", "",
+              "| Campo | Valor |", "| --- | --- |",
+              f"| Identificación | {refs.loc[m, 'referencia']} {refs.loc[m, 'identificador']}. Código en `src/`, commit {g.commit.dropna().iloc[0] if g.commit.notna().any() else '—'} |",
+              f"| Arquitectura | {ARQUITECTURA[m]}; {miles(c.loc[m, 'parametros'])} parámetros |",
+              f"| Hiperparámetros | tasa {tasa_txt(g.tasa_aprendizaje.iloc[0])} |",
+              f"| Entrenamiento | épocas de la etapa 1: {int(g.epocas_etapa_1.min())} a {int(g.epocas_etapa_1.max())}; mejor época: "
+              f"{int(g.mejor_epoca.min())} a {int(g.mejor_epoca.max())} |",
+              f"| Cómputo | entrenamiento medio {n(c.loc[m, 'segundos_entrenamiento'] / 60, 1)} min por corrida; inferencia en 2025 "
+              f"{n(c.loc[m, 'segundos_inferencia'], 2)} s |",
+              f"| MAE 2025 por semilla | {', '.join(n(x) for x in mm.mae)} |",
+              f"| Incidencias | {reinicios} corrida{'s' if reinicios != 1 else ''} retomada{'s' if reinicios != 1 else ''} desde el punto de control; ninguna divergió |", ""]
+    return "\n".join(L) + "\n"
+
+
+REDES_FICHA = ["tft", "transformer", "patchtst", "itransformer", "dlinear", "nbeats", "nhits", "tcn", "gru", "rnn",
+               "mlp_e2", "cnn", "mlp", "lstm"]
+
+
+def tasa_txt(x: float) -> str:
+    m_, e_ = f"{x:.0e}".split("e")
+    return f"{m_}e{int(e_)}"
 
 
 # ---------------------------------------------------------------------------------------------
@@ -574,6 +756,10 @@ def pagina_reproducibilidad(d: dict) -> str:
         ("Robustez con tres severidades; fidelidad y estabilidad", hay(ROB / "robustez_interpretabilidad.csv"), "`resultados/robustez_e2/`"),
         ("Incertidumbre en los tres mejores con cobertura", hay(EXPL / "conforme_resumen.csv"), "`resultados/exploratorios_e2/`"),
         ("Un solo acceso a la prueba por ejecución", "sí", "`resultados/definitiva_e2` en Drive, 88 evaluaciones"),
+        ("Reproducción independiente de la tabla principal", repro_estado(), "`estadistica/resultados_e2_complementos/reproduccion.json`"),
+        ("Entorno limpio y pruebas", limpio_estado(), "`estadistica/resultados_e2_complementos/entorno_limpio.json`"),
+        ("Brecha entrenamiento-validación (tabla B) y fichas de modelo", hay(COMP / "brecha_sobreajuste.csv"),
+         "páginas «Complementos» y «Fichas de modelo»"),
         ("Replicación parcial del paper guía y limitación",
          ("sí; " + ("cumple" if replica_cumple(replicas()) else "no cumple") + " el criterio") if replicas() else "limitación sí; réplica pendiente",
          "`resultados/replica_electricity/`, `resultados/piloto_limitacion_e2.json`"),
@@ -593,6 +779,8 @@ def paginas() -> dict[str, str]:
         "e2/metodos.md": pagina_metodos(d),
         "e2/resultados.md": pagina_resultados(d),
         "e2/discusion.md": pagina_discusion(d),
+        "e2/complementos.md": pagina_complementos(d),
+        "e2/fichas.md": pagina_fichas(d),
         "e2/reproducibilidad.md": pagina_reproducibilidad(d),
     }
 
