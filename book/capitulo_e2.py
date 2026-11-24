@@ -535,6 +535,10 @@ def pagina_discusion(d: dict) -> str:
           "pueden estar subestimados. Los 21 finalistas del MLP quedaron dentro de δ, lo que sugiere un efecto "
           "pequeño.",
           "- **Vacío de la regla de decisión**, declarado en Métodos.",
+          "- **Estabilidad frente a la semilla.** En el modelo de efectos mixtos con la semilla anidada en el modelo, "
+          "la varianza por semilla es comparable a la que separa a los modelos y la ventaja del TFT sobre la CNN deja "
+          "de ser significativa tras Holm (página «Complementos»). Refuerza la lectura de F1: ninguna diferencia es "
+          "relevante frente a δ.",
           "- **Ablación sin reentrenar.** Mide la dependencia del modelo entrenado, no el aporte de cada grupo "
           "si se entrenara sin él.", "",
           "## Limitaciones", "",
@@ -574,8 +578,9 @@ def condiciones_ii_iv() -> str:
     return (f"La condición (ii) se cumple en {int(bt.cumple.sum())} de 10: la brecha entre validación y "
             f"entrenamiento no pasa de {n(bt.brecha_max.max())}, muy por debajo de δg = 0,032. La condición (iv) no se "
             f"cumple en el sentido literal: el MAE de 2025 es menor que el de validación en todos, entre "
-            f"{n(vt.diferencia.min())} y {n(vt.diferencia.max())}, lo que apunta a un año de prueba más fácil "
-            "(cambio de distribución, como mostró la validación adversarial) y no a sobreajuste a la validación. ")
+            f"{n(vt.diferencia.min())} y {n(vt.diferencia.max())}. Esa diferencia tiene el signo opuesto al de un "
+            "sobreajuste a la validación, pero mezcla dos causas que este diseño no separa: el cambio de año y el "
+            "reentrenamiento de la etapa 2 con todo el entrenamiento, incluido el bloque de validación 2023-2024. ")
 
 
 def repro_estado() -> str:
@@ -616,8 +621,11 @@ def pagina_complementos(d: dict) -> str:
         L.append(f"| {nombre(r.modelo)} | {n(r.mae_validacion)} | {n(r.mae_prueba)} | {s(r.diferencia, 4)} "
                  f"({s(r.ic_inf, 4)} a {s(r.ic_sup, 4)}) | {p(r.p_t)} | {p(r.p_wilcoxon)} |")
     L += ["", "Todos los modelos, incluida la referencia lineal, tienen menos error en 2025 que en validación, y por "
-          "cantidades parecidas. Un sobreajuste a la validación daría la diferencia opuesta; esto es un cambio de "
-          "dificultad entre años. El p mínimo del Wilcoxon bilateral con 8 semillas es 0,0078."]
+          "cantidades parecidas. Un sobreajuste a la validación daría la diferencia opuesta. Pero los dos MAE son de "
+          "modelos distintos: el de validación es del modelo de la etapa 1, y 2025 lo evalúa el de la etapa 2, "
+          "reentrenado con todo el entrenamiento, incluido el bloque 2023-2024. La diferencia puede venir de ese "
+          "reentrenamiento con datos más cercanos a 2025 y no solo de un año más fácil; con este diseño no se separan. "
+          "El p mínimo del Wilcoxon bilateral con 8 semillas es 0,0078."]
     sm = leer(COMP / "sensibilidad_semilla.csv")
     L += ["", "## Sensibilidad a la semilla (tabla B)", "",
           "Coeficiente de variación del MAE entre las 8 semillas y Friedman de las semillas con las 52 semanas "
@@ -633,8 +641,10 @@ def pagina_complementos(d: dict) -> str:
     rep = jcomp("reproduccion.json") or {}
     L += ["", "## Efectos mixtos y descomposición de la varianza (sección 13.2)", "",
           f"Modelo lineal de efectos mixtos sobre el MAE semanal de 2025 ({miles(rep.get('observaciones_mixto', 0))} "
-          "observaciones: 14 redes × 8 semillas × 52 semanas), con efecto fijo del modelo y efectos aleatorios cruzados "
-          "de la semana (la unidad) y de la semilla. REML con statsmodels.", "",
+          "observaciones: 14 redes × 8 semillas × 52 semanas), con efecto fijo del modelo, efecto aleatorio de la semana "
+          "(la unidad) y efecto aleatorio de la semilla anidada en el modelo. REML con statsmodels. Es descriptivo: "
+          "no corrige la autocorrelación entre semanas; las decisiones son las de Diebold–Mariano con HLN de la "
+          "familia F1.", "",
           "| Componente | Varianza | Proporción |", "| --- | --- | --- |"]
     for _, r in mv.iterrows():
         L.append(f"| {r.componente} | {r.varianza:.2e} | {n(100 * r.proporcion, 2)} % |")
@@ -643,9 +653,13 @@ def pagina_complementos(d: dict) -> str:
         L.append(f"| {nombre(r.modelo)} | {s(r.diferencia)} ({s(r.ic_inf)} a {s(r.ic_sup)}) | {n(r.efecto_estandarizado, 2)} | {p(r.p_holm)} |")
     prop = mv.set_index("componente").proporcion
     L += ["", f"La semana explica el {n(100 * prop['semana'], 1)} % de la varianza; el modelo, el "
-          f"{n(100 * prop['modelo'], 2)} %, y la semilla, el {n(100 * prop['semilla'], 3)} %. La varianza por semilla es "
-          "mucho menor que la diferencia entre modelos, así que las conclusiones son estables. Los contrastes coinciden "
-          "en signo y tamaño con los de la familia F1."]
+          f"{n(100 * prop['modelo'], 2)} %, y la semilla dentro de cada modelo, el {n(100 * prop['semilla'], 2)} %. "
+          "La varianza por semilla es comparable a la que separa a los modelos, así que, como advierte la sección "
+          "13.2, las diferencias pequeñas no son estables frente a la semilla. Las diferencias estimadas son las mismas "
+          f"de F1, pero aquí solo quedan significativas tras Holm las de {', '.join(nombre(m) for m in mc[mc.p_holm < ALFA_E2].modelo)}"
+          f", todas peores que la CNN. La ventaja de {nombre(mc.iloc[0].modelo)} ({s(mc.iloc[0].diferencia)}) "
+          f"tiene p de Holm {p(mc.iloc[0].p_holm)}: depende de tratar las 8 semillas como fijas, como hace el "
+          "contraste de F1 al promediarlas. Ninguna de estas diferencias llega a δ."]
     an, td, ab = leer(COMP / "busqueda_anova.csv"), leer(COMP / "busqueda_tendencia.csv"), leer(COMP / "busqueda_abandono.csv")
     bq = jcomp("busqueda_resumen.json")
     br = leer(COMP / "busqueda_brecha.csv")
