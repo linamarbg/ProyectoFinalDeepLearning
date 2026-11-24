@@ -10,7 +10,9 @@ confirmatorias del preregistro v2.
    tendencia sobre log2 del ancho, con y sin abandono pareado por anchos, dispersión entre
    arquitecturas frente a la de semillas, brecha por ancho total y patrón, y frontera de Pareto.
 3. Sección 13.2: modelo de efectos mixtos sobre el MAE semanal de 2025 (efecto fijo del modelo,
-   efectos aleatorios cruzados de la semana y la semilla) y descomposición de la varianza.
+   efecto aleatorio de la semana y de la semilla anidada en el modelo) y descomposición de la varianza.
+   Es descriptivo: no corrige la autocorrelación entre semanas, así que sus IC son más estrechos que
+   los de Diebold–Mariano.
 4. Apéndice B: reproducción independiente de la tabla principal desde las predicciones, sin usar
    `comparacion.py`, con la discrepancia máxima.
 
@@ -239,7 +241,8 @@ def efectos_mixtos(df: pd.DataFrame, modelos: list[str], referencia: str = "cnn"
     sem = K.perdida_semanal(df[df.modelo.isin(modelos)], "abs").stack(["modelo", "semilla"], future_stack=True)
     d = sem.rename("y").reset_index().dropna()
     d["semana"] = d.semana_t1.astype(str)
-    d["semilla"] = d.semilla.astype(str)
+    # La semilla va anidada en el modelo: la semilla 1 del TFT no es la misma unidad que la semilla 1 de la CNN.
+    d["semilla"] = d.modelo + "_s" + d.semilla.astype(str)
     d["unico"] = 1
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
