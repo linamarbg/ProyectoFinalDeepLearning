@@ -4,28 +4,36 @@
  "m": 15,
  "alfa_ajustado": 0.0033333333333333335,
  "potencia_objetivo": 0.9,
+ "fuente": "resultados/semillas_e3/diez_semillas_por_corrida.csv",
+ "semillas_por_modelo": 10,
  "pares_e2": 105,
- "par_sd_maximo": "patchtst-tft",
+ "par_sd_maximo": "nhits-tft",
  "casos": {
   "mediana_e2": {
-   "sd": 0.000977233507948909,
+   "sd": 0.000971157289959457,
    "semillas_para_090": 6,
-   "potencia_con_10": 0.9999999999227264,
-   "potencia_conjunta_con_10": 0.9999999988408955,
-   "potencia_con_r": 0.9999999999227264,
-   "potencia_conjunta_con_r": 0.9999999988408955,
-   "mde_con_10": 0.0017299146932945265,
-   "mde_con_r": 0.0017299146932945265
+   "potencia_con_10": 0.9999979784931561,
+   "potencia_conjunta_con_10": 0.9999696778264189,
+   "potencia_con_r": 0.9999979784931561,
+   "potencia_conjunta_con_r": 0.9999696778264189,
+   "mde_con_10": 0.0017191584731136662,
+   "mde_con_r": 0.0017191584731136662,
+   "potencia_con_12": 0.9999999975594184,
+   "potencia_conjunta_con_12": 0.9999999633912763,
+   "mde_con_12": 0.0014807081365071793
   },
   "maximo_e2": {
-   "sd": 0.0020048697866582154,
-   "semillas_para_090": 12,
-   "potencia_con_10": 0.8125028221780665,
-   "potencia_conjunta_con_10": 0.044398998326374485,
-   "potencia_con_r": 0.9294314376182885,
-   "potencia_conjunta_con_r": 0.3336263723400752,
-   "mde_con_10": 0.0035490531933987206,
-   "mde_con_r": 0.0030567932058319443
+   "sd": 0.0019163322263472144,
+   "semillas_para_090": 11,
+   "potencia_con_10": 0.8542084292635195,
+   "potencia_conjunta_con_10": 0.09407143965463265,
+   "potencia_con_r": 0.9146049790224043,
+   "potencia_conjunta_con_r": 0.262121967803004,
+   "mde_con_10": 0.0033923225601932344,
+   "mde_con_r": 0.0031314991162324354,
+   "potencia_con_12": 0.9522566300136038,
+   "potencia_conjunta_con_12": 0.48007608960124976,
+   "mde_con_12": 0.0029218013900937675
   }
  }
 }

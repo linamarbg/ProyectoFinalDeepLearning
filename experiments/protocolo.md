@@ -60,12 +60,30 @@ versión y el hash. Deben ser pequeños, para que la familia completa con 12 sem
 presupuesto de GPU. Se eligen y se fijan aquí antes de correr cualquier modelo en ellos, y no se usan
 para decisiones de diseño. Se les aplica la misma auditoría de fuga.
 
+**Propuesta de Lina del 2026-11-25** (`preregistro/conjuntos_adicionales.md`, rama `lina/semillas-e3`,
+commit 546dbe6), elegida antes de correr ningún modelo: M4 semanal (Monash, 286 series), Dominick
+(Monash, muestra de 2.000 series) e ILINet por estado (CDC vía Delphi, 50 series). Fuente, licencia,
+versión, hash, selección, adaptador, partición y análisis están en ese archivo y se adoptan aquí por
+referencia. Antes de la etiqueta quedan por cerrar tres puntos:
+
+1. **Semillas:** el preregistro de los conjuntos dice 10 (1 a 10) y este protocolo 12. Se alinea a 12.
+2. **Familia en los conjuntos:** las tres referencias triviales (mediana, persistencia, ingenuo
+   estacional) se corren y se informan, pero no entran a la familia confirmatoria de la sección 7.
+3. **Filtro de negativos y tamaño de Dominick:** el filtro mira la serie completa, incluida la parte de
+   prueba; debe mirar solo el entrenamiento. Y Dominick, con 729.810 semanas, es más grande que el
+   entrenamiento del panel (622.244 filas); con 12 semillas su costo excede el presupuesto (ver la
+   estimación en el correo del 2026-11-25). Propuesta: bajar la muestra antes de correr nada.
+
 ## 5. Ejecuciones, semillas y determinismo
 
 - **12 semillas** (1 a 12) para todos los modelos de la familia y el modelo original. Las semillas 1 a
-  8 ya existen; faltan la 9 a la 12 de cada rival (`src/semillas_e3.py`). Si el piloto del modelo
-  original (al menos 5 semillas en el desarrollo) da un σd mayor que 0,0020 frente a algún rival, se
-  vuelve a correr `experiments/potencia_e3.py --sd` y se aumentan las semillas antes de la etiqueta.
+  10 ya existen (las 9 y 10, de Lina, en `resultados/semillas_e3/`); faltan la 11 y la 12 de cada
+  rival (`src/semillas_e3.py`). Con las diez semillas, el σd máximo entre pares es 0,00192 (N-HiTS
+  frente a TFT): con 10 semillas la potencia por contraste sería 0,85, por debajo del 0,90 del
+  estándar; con 11 llega a 0,91 y con 12 a 0,95 (`experiments/potencia_e3.json`). Si el piloto del
+  modelo original (al menos 5 semillas en el desarrollo) da un σd mayor que 0,0019 frente a algún
+  rival, se vuelve a correr `experiments/potencia_e3.py --sd` y se aumentan las semillas antes de la
+  etiqueta.
 - Determinismo estricto y procedimiento en dos etapas, como en el E2 (`src/definitiva.py`).
 
 ## 6. Presupuesto de ajuste (sección 8.2)
@@ -102,8 +120,8 @@ GPU de cada modelo. Se informan parámetros, FLOPs, memoria pico y latencia de t
   Iman–Davenport y Wilcoxon-Holm por pares), ablación (compuerta fija, sin supervisión de régimen) y
   semanas de interrupción.
 - **Potencia:** se informa la potencia por contraste y la conjunta. Con 12 semillas y el σd del peor
-  caso del E2, la potencia por contraste es de 0,93 y la conjunta de 0,33 (15 contrastes
-  independientes). Un resultado no concluyente no se lee como equivalencia; para eso están TOST y
+  caso de las diez semillas (0,00192), la potencia por contraste es de 0,95 y la conjunta de 0,48
+  (15 contrastes independientes); la diferencia mínima detectable con potencia 0,90 es 0,0029. Un resultado no concluyente no se lee como equivalencia; para eso están TOST y
   ROPE con ±δ.
 - **Lenguaje:** no se habla de «tendencia a la significancia».
 
