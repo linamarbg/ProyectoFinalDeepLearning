@@ -40,8 +40,10 @@ Cifras de las series incluidas; SIPSA solo con su entrenamiento.
 Ejes: M4 difiere en dominio, tamaño y largo de las series (sin ceros, menos ruido intermitente);
 Dominick en dominio y nivel de ceros (ruido intermitente); ILINet en dominio, tamaño (dos órdenes de
 magnitud menor) y estructura temporal (estacionalidad epidémica fuerte). El desbalance (fracción de
-semanas con razón menor que 0,5) se calcula con el adaptador de la sección 4, solo en entrenamiento,
-y se informa.
+semanas con razón menor que 0,5) se calculó con el adaptador de la sección 4, solo en entrenamiento
+(`resultados/conjuntos_adicionales/resumen_paneles.json`): M4 0,0011, Dominick 0,176 e ILINet 0,118.
+En M4 casi no hay interrupciones, así que su AUC de interrupción (secundaria) se informa pero no se
+interpreta.
 
 ## 3. Selección de series (antes de ver resultados)
 
@@ -65,7 +67,9 @@ Mismos canales de la ventana: `nivel`, `observado` e `iniciado`.
 Covariables: solo las que se pueden calcular desde la propia serie, con la definición de
 `src/armado_panel/02_construir_panel.py`: `log_base8`, `cv8`, `pend8_rel`, `activas8`,
 `activas26`, `ratio_t` y `ratio_t_1`; `sem_sin` y `sem_cos` en M4 e ILINet, que tienen fechas.
-Categórica: el identificador de la serie. Las demás covariables del panel (composición por grupo,
+Categórica: el identificador de la serie. Las cabezas de los modelos esperan las cuatro categóricas
+del panel; la serie ocupa la primera y las otras tres reciben una categoría constante, de modo que la
+arquitectura no cambia. Las demás covariables del panel (composición por grupo,
 geografía, festivos, fracciones de caída del mercado o del país) no existen en estos conjuntos y no
 se reemplazan. El escalado se ajusta solo en entrenamiento, como en el panel.
 
@@ -74,8 +78,12 @@ se reemplazan. El escalado se ajusta solo en entrenamiento, como en el panel.
 Por posición en cada serie (M4 y Dominick no tienen calendario común): las últimas 52 semanas
 objetivo son la prueba; antes, 8 semanas de hueco; el resto es entrenamiento. La validación (parada
 temprana y elección de tasa) son las últimas 52 semanas del entrenamiento, separadas por 8 semanas
-de hueco, como el bloque k4 del panel. La prueba de cada conjunto se congela con un hash antes de la
-primera corrida y cada corrida la evalúa una sola vez.
+de hueco, como el bloque k4 del panel. Para eso las series se alinean por su última semana en un
+calendario sintético; la fecha real solo da `sem_sin` y `sem_cos`. La prueba de cada conjunto quedó
+congelada el 2026-11-25 en `preregistro/hash_prueba_adicionales.json` (M4 14.872 filas, Dominick
+51.293, ILINet 2.600) y cada corrida la evalúa una sola vez (`src/panel_adicional.py`). En Dominick, 607
+de las 2.000 series no tienen filas elegibles en la prueba (ceros al final, productos que dejaron de
+venderse) y 13 no tienen ninguna fila elegible; las demás reglas no cambian.
 
 ## 6. Modelos, ajuste y presupuesto
 

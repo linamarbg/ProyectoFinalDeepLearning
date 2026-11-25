@@ -1,0 +1,23 @@
+{
+  "m4_semanal": {
+    "filas_entrenamiento": 344954,
+    "series": 286,
+    "fin_entrenamiento": "2048-11-09",
+    "frac_interrupcion": 0.0011131919038480493,
+    "frac_objetivo_cero": 0.0
+  },
+  "dominick": {
+    "filas_entrenamiento": 442526,
+    "series": 1987,
+    "fin_entrenamiento": "2006-05-15",
+    "frac_interrupcion": 0.17567781328102755,
+    "frac_objetivo_cero": 0.16270908376005025
+  },
+  "ilinet": {
+    "filas_entrenamiento": 35535,
+    "series": 50,
+    "fin_entrenamiento": "2014-01-27",
+    "frac_interrupcion": 0.11833403686506261,
+    "frac_objetivo_cero": 0.014802307584072041
+  }
+}

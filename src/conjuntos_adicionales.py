@@ -16,6 +16,7 @@ Los datos quedan en `datos/adicionales/` (fuera del repositorio). La selección 
 fijadas antes de ver resultados y escribe `resultados/conjuntos_adicionales/seleccion_{conjunto}.csv`
 con cada serie, su largo, si entra y por qué (en Dominick, solo las que entran). Uso:
     python src/conjuntos_adicionales.py descargar
+    python src/conjuntos_adicionales.py descargar --ilinet-desde RUTA/ilinet_estados.csv   # en Colab
     python src/conjuntos_adicionales.py seleccionar
 """
 from __future__ import annotations
@@ -54,6 +55,9 @@ ZENODO = {
 EPIDATA = "https://api.delphi.cmu.edu/epidata/fluview/"
 SEMANA_INICIO_ILI = 201040
 SEMANA_FIN_ILI = 202552
+# Versión preregistrada: las publicaciones hasta la semana 2026w45. La API devuelve siempre la última
+# revisión, así que en Colab se copia este archivo desde Drive en vez de volver a consultarla.
+ILINET_SHA256 = "305df829075c1e4bbaf7ccb16b08a71d079819dc2d8d75d68bf8c2703972ae2e"
 ESTADOS = ("ak al ar az ca co ct dc de fl ga hi ia id il in ks ky la ma md me mi mn mo ms mt nc nd ne "
            "nh nj nm nv ny oh ok or pa ri sc sd tn tx ut va vt wa wi wv wy").split()
 
@@ -84,6 +88,17 @@ def descargar_zenodo(nombre: str) -> Path:
     with zipfile.ZipFile(destino) as f:
         f.extractall(destino.parent)
     return destino.parent
+
+
+def copiar_ilinet(origen: Path) -> Path:
+    """Copia la versión preregistrada de ILINet y verifica su hash."""
+    import shutil
+    destino = CARPETA / "ilinet"
+    destino.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(origen, destino / "ilinet_estados.csv")
+    if sha256(destino / "ilinet_estados.csv") != ILINET_SHA256:
+        raise ValueError(f"{origen}: no es la versión preregistrada de ILINet.")
+    return destino
 
 
 def descargar_ilinet() -> Path:
@@ -193,11 +208,18 @@ def resumen_principal() -> dict:
 
 def main() -> int:
     orden = sys.argv[1:]
-    if orden == ["descargar"]:
+    if orden[:1] == ["descargar"]:
         for n in ZENODO:
             print(n, descargar_zenodo(n))
-        d = descargar_ilinet()
-        print("ilinet", d, sha256(d / "ilinet_estados.csv"))
+        if orden[1:2] == ["--ilinet-desde"] and len(orden) == 3:
+            d = copiar_ilinet(Path(orden[2]))
+        elif len(orden) == 1:
+            d = descargar_ilinet()
+        else:
+            print(__doc__)
+            return 2
+        h = sha256(d / "ilinet_estados.csv")
+        print("ilinet", d, h, "(versión preregistrada)" if h == ILINET_SHA256 else "(VERSIÓN DISTINTA)")
         return 0
     if orden == ["seleccionar"]:
         RESULTADOS.mkdir(parents=True, exist_ok=True)
