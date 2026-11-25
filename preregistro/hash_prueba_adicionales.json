@@ -1,23 +1,44 @@
 {
   "m4_semanal": {
-    "sha256": "9920a890972712282e2aae8977fdb3ee57592f6a69a92a59292475a32a85c239",
+    "sha256": "bed7bd622da2ea0eb239f46a3450d92ab533da3f98ce4a2895a4f256173eac15",
     "filas": 14872,
     "semanas": 52,
-    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
-    "fecha": "2026-11-25"
+    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, solo las columnas cod_mpio, mercado, semana, semana_t1, base8, tasa_t, tasa_t1; orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+    "fecha": "2026-11-25",
+    "anterior": {
+      "sha256": "9920a890972712282e2aae8977fdb3ee57592f6a69a92a59292475a32a85c239",
+      "filas": 14872,
+      "semanas": 52,
+      "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+      "fecha": "2026-11-25"
+    }
   },
   "dominick": {
-    "sha256": "5fd02607d6938ca89856f747bfcbb541d925023490edd3cc30e5161644df23b7",
+    "sha256": "d9da7f0334f6b61d6eec278ac1973715e41c581bb407399f8c790eb517a8c2bf",
     "filas": 51293,
     "semanas": 52,
-    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
-    "fecha": "2026-11-25"
+    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, solo las columnas cod_mpio, mercado, semana, semana_t1, base8, tasa_t, tasa_t1; orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+    "fecha": "2026-11-25",
+    "anterior": {
+      "sha256": "5fd02607d6938ca89856f747bfcbb541d925023490edd3cc30e5161644df23b7",
+      "filas": 51293,
+      "semanas": 52,
+      "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+      "fecha": "2026-11-25"
+    }
   },
   "ilinet": {
-    "sha256": "0e7b3c5ba3cc7eec129328b82690b288148867a70e6330dd7d2d8389c2331559",
+    "sha256": "04b4076c1f1d665200a09d4000fc40cfaf9b29178f0cf1100d1a13234166a86b",
     "filas": 2600,
     "semanas": 52,
-    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
-    "fecha": "2026-11-25"
+    "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, solo las columnas cod_mpio, mercado, semana, semana_t1, base8, tasa_t, tasa_t1; orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+    "fecha": "2026-11-25",
+    "anterior": {
+      "sha256": "0e7b3c5ba3cc7eec129328b82690b288148867a70e6330dd7d2d8389c2331559",
+      "filas": 2600,
+      "semanas": 52,
+      "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
+      "fecha": "2026-11-25"
+    }
   }
 }

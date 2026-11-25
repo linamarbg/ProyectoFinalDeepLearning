@@ -229,12 +229,22 @@ def preparar_reentrenamiento(nombre: str, p: pd.DataFrame, ventana: int) -> Dato
     return _armar(nombre, p, todo_tr, None, prueba, ventana, escala_mase(p, todo_tr))
 
 
+# Columnas del hash: identidad de la fila y valores observados. Las covariables derivadas (cv8 y las
+# demás) salen de estos mismos valores y varían en el último decimal entre procesadores (ARM del Mac
+# y x86 de Colab), así que no entran. El hash anterior, con todas las columnas, queda en
+# `preregistro/hash_prueba_adicionales.json` bajo "anterior".
+COLUMNAS_HASH = ["cod_mpio", "mercado", "semana", "semana_t1", "base8", "tasa_t", "tasa_t1"]
+METODO_HASH = ("sha256 del CSV de las filas de prueba del panel adaptado, solo las columnas "
+               + ", ".join(COLUMNAS_HASH) + "; orden semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; "
+               "decimales %.10g")
+
+
 def hash_prueba(nombre: str) -> tuple[str, int]:
-    """sha256 del CSV de las filas de prueba del panel, sin mostrarlas, con el método del panel SIPSA."""
-    p = pd.read_parquet(ruta_panel(nombre))
+    """sha256 del CSV de las filas de prueba (identidad y valores observados), sin mostrarlas."""
+    p = pd.read_parquet(ruta_panel(nombre), columns=COLUMNAS_HASH)
     _, inicio_prueba = limites(p)
     t = p[p["semana_t1"] >= inicio_prueba].sort_values(["semana_t1", "mercado", "cod_mpio"], kind="mergesort")
-    t = t[sorted(t.columns)]
+    t = t[COLUMNAS_HASH].copy()
     for c in t.columns:
         if pd.api.types.is_datetime64_any_dtype(t[c]):
             t[c] = t[c].dt.strftime("%Y-%m-%d")
@@ -275,16 +285,20 @@ def main() -> int:
         guardado = json.loads(RUTA_HASH.read_text(encoding="utf-8")) if RUTA_HASH.exists() else {}
         for n in CONJUNTOS:
             valor, filas = hash_prueba(n)
-            if n in guardado:
+            if n in guardado and guardado[n]["metodo"] == METODO_HASH:
                 if guardado[n]["sha256"] != valor:
                     print(f"ERROR: la prueba de {n} cambió.")
                     return 1
                 print(f"{n}: hash verificado ({filas} filas)")
             else:
-                guardado[n] = {"sha256": valor, "filas": filas, "semanas": SEMANAS_PRUEBA,
-                               "metodo": "sha256 del CSV de las filas de prueba del panel adaptado, orden "
-                                         "semana_t1, mercado, cod_mpio; fechas %Y-%m-%d; decimales %.10g",
-                               "fecha": str(date.today())}
+                if n in guardado and guardado[n]["filas"] != filas:
+                    print(f"ERROR: la prueba de {n} cambió de tamaño.")
+                    return 1
+                nuevo = {"sha256": valor, "filas": filas, "semanas": SEMANAS_PRUEBA, "metodo": METODO_HASH,
+                         "fecha": str(date.today())}
+                if n in guardado:
+                    nuevo["anterior"] = {k: v for k, v in guardado[n].items() if k != "anterior"}
+                guardado[n] = nuevo
                 print(f"{n}: hash guardado ({filas} filas)")
         RUTA_HASH.write_text(json.dumps(guardado, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         return 0

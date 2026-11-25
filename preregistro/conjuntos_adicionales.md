@@ -81,7 +81,13 @@ temprana y elección de tasa) son las últimas 52 semanas del entrenamiento, sep
 de hueco, como el bloque k4 del panel. Para eso las series se alinean por su última semana en un
 calendario sintético; la fecha real solo da `sem_sin` y `sem_cos`. La prueba de cada conjunto quedó
 congelada el 2026-11-25 en `preregistro/hash_prueba_adicionales.json` (M4 14.872 filas, Dominick
-51.293, ILINet 2.600) y cada corrida la evalúa una sola vez (`src/panel_adicional.py`). En Dominick, 607
+51.293, ILINet 2.600) y cada corrida la evalúa una sola vez (`src/panel_adicional.py`). El hash cubre
+la identidad de cada fila (serie y semanas) y los valores observados (`tasa_t`, `tasa_t1`, `base8`).
+Ese mismo día, antes de evaluar cualquier prueba, se cambió el hash inicial, que incluía todas las
+columnas. La razón fue que `cv8` cambiaba en el último decimal entre el procesador del Mac y el de
+Colab, aunque las versiones de pandas, numpy y pyarrow eran las mismas. Las covariables derivadas
+salen de los valores observados y los archivos de origen tienen su propio hash. El hash inicial
+queda registrado en el mismo archivo, bajo `anterior`. En Dominick, 607
 de las 2.000 series no tienen filas elegibles en la prueba (ceros al final, productos que dejaron de
 venderse) y 13 no tienen ninguna fila elegible; las demás reglas no cambian.
 
