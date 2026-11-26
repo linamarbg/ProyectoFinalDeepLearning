@@ -239,6 +239,9 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
     criterio = {"mae": nn.functional.l1_loss, "huber": nn.functional.huber_loss,
                 "mse": nn.functional.mse_loss}[cfg.perdida]
     generador = torch.Generator().manual_seed(cfg.semilla)
+    # Un modelo puede sumar una pérdida propia al entrenar (no en validación). Los del E1 y el E2 no la
+    # tienen, así que para ellos el bucle es idéntico.
+    auxiliar = getattr(modelo, "perdida_auxiliar", None)
 
     estado = {"epoca": 0, "mejor_validacion": float("inf"), "mejor_epoca": 0, "mejor_pesos": None,
               "sin_mejora": 0, "curvas": [], "segundos": 0.0, "sesiones": [], "terminado": False}
@@ -265,6 +268,8 @@ def entrenar(modelo: nn.Module, cfg: ConfigEntrenamiento, entrenamiento: Conjunt
         for lote in datos_tr.lotes(cfg.tamano_lote, generador):
             optimizador.zero_grad(set_to_none=True)
             perdida = criterio(modelo(lote), lote.y)
+            if auxiliar is not None:   # solo el modelo original del E3: supervisión de la compuerta
+                perdida = perdida + auxiliar(lote)
             if not torch.isfinite(perdida):
                 raise RuntimeError(f"Pérdida no finita en la época {estado['epoca'] + 1}.")
             perdida.backward()
