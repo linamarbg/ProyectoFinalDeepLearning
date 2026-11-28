@@ -1,0 +1,192 @@
+{
+  "formato": 1,
+  "fecha_exportacion": "2026-11-28",
+  "constructor": "proyecto",
+  "argumentos": {
+    "modelo": "tft"
+  },
+  "dimensiones": {
+    "ventana": 52,
+    "n_canales": 3,
+    "n_covariables": 33,
+    "cardinalidades": [
+      33,
+      31,
+      913,
+      9
+    ]
+  },
+  "parametros": 6741870,
+  "entrada": {
+    "ventana": 52,
+    "canales": [
+      "nivel",
+      "observado",
+      "iniciado"
+    ],
+    "covariables_log1p": [
+      "n_envios8",
+      "n_alimentos8",
+      "ratio_t",
+      "ratio_t_1",
+      "dist_km"
+    ],
+    "covariables": [
+      "log_base8",
+      "cv8",
+      "pend8_rel",
+      "activas8",
+      "activas26",
+      "frac_caida_mercado_t",
+      "frac_caida_nacional_t",
+      "festivos_t1",
+      "sem_sin",
+      "sem_cos",
+      "sh_verduras",
+      "sh_frutas",
+      "sh_tuberculos",
+      "sh_granos",
+      "sh_lacteos",
+      "sh_carnes",
+      "sh_pescados",
+      "frac_caida_mpio_t",
+      "frac_caida_vec_t",
+      "tasa_int_vec26",
+      "tasa_int_mpio26",
+      "mismo_depto",
+      "local",
+      "pdet_origen"
+    ],
+    "indicadores_de_ausencia": [
+      "frac_caida_mpio_t",
+      "frac_caida_vec_t",
+      "tasa_int_vec26",
+      "ratio_t_1"
+    ],
+    "categoricas": [
+      "mercado",
+      "depto_origen",
+      "cod_mpio",
+      "grupo_dom"
+    ],
+    "categoria_nueva": 0
+  },
+  "salida": {
+    "objetivo": "y_reg",
+    "definicion": "log1p(tasa_t1 / base8)",
+    "inversa": "razon = expm1(y_reg)",
+    "umbral_interrupcion_y": 0.4054651081081644,
+    "umbral_interrupcion_razon": 0.5
+  },
+  "sha256": {
+    "pesos.pt": "5fa95dfe4ba922e049260390381a2d6cd515af51008cfbdec19e94179fed45eb",
+    "transformador.json": "3f18402712e13922e40616977afe2d063f8d784d67034221be544139387661bc"
+  },
+  "entorno_exportacion": {
+    "python": "3.11.16",
+    "sistema": "macOS-27.2.1-arm64-arm-64bit",
+    "torch": "2.14.1",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "cuda": null,
+    "gpu": null,
+    "commit": "9471a49",
+    "codigo_modificado": false
+  },
+  "modelo": "tft",
+  "corrida": "tft_p0_s1",
+  "semilla": 1,
+  "entrenamiento": {
+    "config": {
+      "modelo": "tft",
+      "semilla": 1,
+      "pliegue": 0,
+      "tasa_aprendizaje": 0.0003,
+      "tamano_lote": 512,
+      "max_epocas": 5,
+      "paciencia": 10,
+      "decaimiento_pesos": 0.0,
+      "perdida": "mae",
+      "factor_plateau": null,
+      "paciencia_plateau": 0,
+      "recorte_gradiente": null,
+      "tamano_lote_evaluacion": 8192,
+      "determinismo_estricto": true
+    },
+    "epocas": 5,
+    "segundos": 1036.9222867940007,
+    "sesiones": [
+      {
+        "python": "3.13.16",
+        "sistema": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "torch": "2.14.1+cu130",
+        "numpy": "2.4.6",
+        "pandas": "2.2.3",
+        "cuda": "13.0",
+        "gpu": "Tesla T4",
+        "commit": "1f8466e",
+        "codigo_modificado": false
+      }
+    ],
+    "filas": 622244,
+    "semana_objetivo_final": "2024-10-21"
+  },
+  "checkpoint": {
+    "ruta": "checkpoints/reentrenamiento/tft_p0_s1.pt",
+    "sha256": "4fadef289bf7a49767c2852864501f37ecfa2f9e9c0408cef6c25ee0e8222790"
+  },
+  "predicciones_referencia_sha256": "bad69185c83fba5fd41f872efe31d6589303b907f186b37e978ad30004462857",
+  "hash_prueba": "988ab7ac22cbfc0e4bac4b0c600959a860e640029748014048abe9a852c78753",
+  "ida_y_vuelta": {
+    "filas": 103466,
+    "diferencia_maxima_y": 1.570582389831543e-05,
+    "tolerancia": 0.0001,
+    "mae_exportado": 0.27360662579204725,
+    "mae_registrado": 0.2736066265404466,
+    "diferencia_mae": -7.483993424983737e-10
+  },
+  "onnx": {
+    "archivo": "modelo.onnx",
+    "sha256": "531e6cc855f419434bc53a1162d7839145f91a96ac65265fa14f7fa2b9514106",
+    "opset": 18,
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "verificacion": {
+      "entradas": 256,
+      "diferencia_maxima_y": 5.364418029785156e-07,
+      "tolerancia": 0.0001
+    },
+    "flops_por_observacion": 100165056,
+    "latencia_cpu_un_hilo": [
+      {
+        "motor": "pytorch",
+        "lote": 1,
+        "mediana_ms": 5.253541487036273,
+        "p95_ms": 6.098908309650142
+      },
+      {
+        "motor": "onnxruntime",
+        "lote": 1,
+        "mediana_ms": 1.8930420046672225,
+        "p95_ms": 2.3258181623532432
+      },
+      {
+        "motor": "pytorch",
+        "lote": 512,
+        "mediana_ms": 518.8744374900125,
+        "p95_ms": 562.1439243492204
+      },
+      {
+        "motor": "onnxruntime",
+        "lote": 512,
+        "mediana_ms": 598.3072709932458,
+        "p95_ms": 624.9889353843173
+      }
+    ],
+    "memoria_pico_mb_lote_512": 341.609375,
+    "equipo": {
+      "procesador": "arm",
+      "sistema": "macOS-27.2.1-arm64-arm-64bit"
+    }
+  }
+}

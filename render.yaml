@@ -1,0 +1,14 @@
+# Despliegue del dashboard en Render (plan gratuito, 512 MB). La app solo carga artefactos ONNX y datos
+# precalculados; nunca entrena. Una sola sesión ONNX a la vez para no pasar la memoria.
+services:
+  - type: web
+    name: abastecimiento-sipsa-dl
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-app.txt
+    startCommand: gunicorn app:server --workers 1 --threads 2 --timeout 120
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.0
+      - key: MAX_SESIONES
+        value: "1"

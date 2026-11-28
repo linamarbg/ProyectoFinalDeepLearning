@@ -1,0 +1,793 @@
+{
+ "objetivo": {
+  "n": 622244,
+  "media": 0.6111447254954477,
+  "de": 0.4182594571344711,
+  "mediana": 0.6398078653735954,
+  "cuantiles": {
+   "0.01": 0.0,
+   "0.05": 0.0,
+   "0.25": 0.34321204437261155,
+   "0.5": 0.6398078653735954,
+   "0.75": 0.8368133460157148,
+   "0.95": 1.3062491847430457,
+   "0.99": 1.7983408696953391
+  },
+  "frac_cero": 0.1756915293679007,
+  "asimetria": 0.5490437781410895,
+  "curtosis_exceso": 1.4613132197615606,
+  "asimetria_razon_sin_log": 411.02668558800013,
+  "curtosis_razon_sin_log": 257422.96191676983,
+  "max": 7.14634403729233,
+  "frac_mayor_ln2": 0.42520779629855815,
+  "prevalencia_interrupcion": 0.282231729032341,
+  "razon_desbalance": 2.5431877323949275,
+  "entropia_bits": 0.8584739053564914,
+  "consistencia_interrupcion": true,
+  "asimetria_sin_ceros": 1.2708230984164202,
+  "curtosis_sin_ceros": 4.3116492913771705
+ },
+ "faltantes": [
+  {
+   "columna": "frac_caida_mpio_t",
+   "faltantes": 97840.0,
+   "fraccion": 0.1572373538354729,
+   "y_media_con_dato": 0.6128650243932869,
+   "y_media_sin_dato": 0.6019242469261256,
+   "p_mann_whitney_y": 2.0301854519418939e-25,
+   "auc_logistica_mar": 0.7540928801310155
+  },
+  {
+   "columna": "frac_caida_vec_t",
+   "faltantes": 6144.0,
+   "fraccion": 0.00987394012638129,
+   "y_media_con_dato": 0.6115928190732066,
+   "y_media_sin_dato": 0.566211383493949,
+   "p_mann_whitney_y": 2.175950566019781e-27,
+   "auc_logistica_mar": 0.7120653887691211
+  },
+  {
+   "columna": "tasa_int_vec26",
+   "faltantes": 2190.0,
+   "fraccion": 0.0035195196739542687,
+   "y_media_con_dato": 0.6114115548165223,
+   "y_media_sin_dato": 0.5355974251075255,
+   "p_mann_whitney_y": 1.6783152630448754e-26,
+   "auc_logistica_mar": 0.8523697257136293
+  },
+  {
+   "columna": "ratio_t_1",
+   "faltantes": 192.0,
+   "fraccion": 0.0003085606289494153,
+   "y_media_con_dato": 0.6111819165244657,
+   "y_media_sin_dato": 0.49065121516890997,
+   "p_mann_whitney_y": 3.939605284505384e-05,
+   "auc_logistica_mar": 0.8594616981368013
+  }
+ ],
+ "reglas": {
+  "y_reg >= 0": 0,
+  "tasa_t >= 0 y tasa_t1 >= 0": 0,
+  "base8 > 0": 0,
+  "y_reg = log1p(tasa_t1 / base8)": 0,
+  "ratio_t = tasa_t / base8": 0,
+  "semana_t1 = semana + 7 días": 0,
+  "semana es lunes": 0,
+  "activas8 entre 4 y 8": 0,
+  "activas26 entre 0 y 1": 0,
+  "participaciones sh_* entre 0 y 1": 0,
+  "participaciones suman 1": 0,
+  "dist_km >= 0": 0,
+  "local = 1 sii dist_km = 0": 0,
+  "coordenadas dentro de Colombia": 0,
+  "festivos_t1 entre 0 y 7": 0,
+  "interrupcion_t1 = [y_reg < ln 1,5]": 0
+ },
+ "duplicados": {
+  "clave_repetida": 0,
+  "fila_repetida": 0,
+  "grupos_series_identicas": 0,
+  "pares_casi_duplicados": 0,
+  "detalle_casi": []
+ },
+ "ruido": {
+  "frac_filas_3_dias_o_menos": 0.012755446416518278
+ },
+ "representacion": {
+  "mercados": [
+   {
+    "mercado": "Bogotá, D.C., Corabastos",
+    "filas": 92238,
+    "corredores": 462,
+    "y_media": 0.6225264544893476,
+    "frac_filas": 0.14823445465123006
+   },
+   {
+    "mercado": "Medellín, Central Mayorista de Antioquia",
+    "filas": 55604,
+    "corredores": 352,
+    "y_media": 0.6261865766496236,
+    "frac_filas": 0.08936044381303797
+   },
+   {
+    "mercado": "Bucaramanga, Centroabastos",
+    "filas": 41897,
+    "corredores": 273,
+    "y_media": 0.6185006500390874,
+    "frac_filas": 0.06733210766194611
+   },
+   {
+    "mercado": "Medellín, Plaza Minorista \"José María Villa\"",
+    "filas": 35518,
+    "corredores": 236,
+    "y_media": 0.61412377916933,
+    "frac_filas": 0.057080502182423616
+   },
+   {
+    "mercado": "Barranquilla, Barranquillita",
+    "filas": 32918,
+    "corredores": 204,
+    "y_media": 0.612842345750965,
+    "frac_filas": 0.052902076998733616
+   },
+   {
+    "mercado": "Cali, Cavasa",
+    "filas": 28706,
+    "corredores": 190,
+    "y_media": 0.618988795610431,
+    "frac_filas": 0.046133028201155814
+   },
+   {
+    "mercado": "Cartagena, Bazurto",
+    "filas": 24519,
+    "corredores": 187,
+    "y_media": 0.599527844702947,
+    "frac_filas": 0.039404156568805804
+   },
+   {
+    "mercado": "Cúcuta, Cenabastos",
+    "filas": 24383,
+    "corredores": 154,
+    "y_media": 0.6340818005674264,
+    "frac_filas": 0.03918559278996664
+   },
+   {
+    "mercado": "Cali, Santa Elena",
+    "filas": 24278,
+    "corredores": 135,
+    "y_media": 0.6177833162852083,
+    "frac_filas": 0.03901684869600992
+   },
+   {
+    "mercado": "Bogotá, D.C., Paloquemao",
+    "filas": 21955,
+    "corredores": 174,
+    "y_media": 0.5626496856313915,
+    "frac_filas": 0.03528358650304382
+   },
+   {
+    "mercado": "Tunja, Complejo de Servicios del Sur",
+    "filas": 21371,
+    "corredores": 136,
+    "y_media": 0.6197593889044679,
+    "frac_filas": 0.034345047923322686
+   },
+   {
+    "mercado": "Neiva, Surabastos",
+    "filas": 19181,
+    "corredores": 120,
+    "y_media": 0.6269799503240874,
+    "frac_filas": 0.030825528249368416
+   },
+   {
+    "mercado": "Villavicencio, CAV",
+    "filas": 17885,
+    "corredores": 118,
+    "y_media": 0.6155833576902324,
+    "frac_filas": 0.02874274400395986
+   },
+   {
+    "mercado": "Manizales, Centro Galerías",
+    "filas": 17156,
+    "corredores": 126,
+    "y_media": 0.6163712931835567,
+    "frac_filas": 0.027571177865917552
+   },
+   {
+    "mercado": "Pereira, Mercasa",
+    "filas": 16499,
+    "corredores": 108,
+    "y_media": 0.6023277339563562,
+    "frac_filas": 0.02651532196373127
+   },
+   {
+    "mercado": "Armenia, Mercar",
+    "filas": 15498,
+    "corredores": 111,
+    "y_media": 0.6254276740715624,
+    "frac_filas": 0.02490662826801062
+   },
+   {
+    "mercado": "Barranquilla, Granabastos",
+    "filas": 14697,
+    "corredores": 101,
+    "y_media": 0.6074111448893039,
+    "frac_filas": 0.023619351894112278
+   },
+   {
+    "mercado": "Ibagué, Plaza La 21",
+    "filas": 13707,
+    "corredores": 102,
+    "y_media": 0.6056041661934385,
+    "frac_filas": 0.022028336151091853
+   },
+   {
+    "mercado": "Sincelejo, Nuevo Mercado",
+    "filas": 12906,
+    "corredores": 131,
+    "y_media": 0.6033856342988653,
+    "frac_filas": 0.020741059777193514
+   },
+   {
+    "mercado": "Bogotá, D.C., Plaza Las Flores",
+    "filas": 12176,
+    "corredores": 143,
+    "y_media": 0.5268389978145654,
+    "frac_filas": 0.019567886552542088
+   },
+   {
+    "mercado": "Pasto, El Potrerillo",
+    "filas": 11976,
+    "corredores": 75,
+    "y_media": 0.6098551751020564,
+    "frac_filas": 0.019246469230719782
+   },
+   {
+    "mercado": "Montería, Mercado del Sur",
+    "filas": 11745,
+    "corredores": 88,
+    "y_media": 0.6058781517420551,
+    "frac_filas": 0.018875232224015017
+   },
+   {
+    "mercado": "Popayán, Plaza de mercado del barrio Bolívar",
+    "filas": 10562,
+    "corredores": 90,
+    "y_media": 0.5969809673946264,
+    "frac_filas": 0.016974048765436067
+   },
+   {
+    "mercado": "Valledupar, Mercado Nuevo",
+    "filas": 8249,
+    "corredores": 91,
+    "y_media": 0.5454788707382561,
+    "frac_filas": 0.013256857438561078
+   },
+   {
+    "mercado": "Cúcuta, La Nueva Sexta",
+    "filas": 8036,
+    "corredores": 50,
+    "y_media": 0.6071796488795587,
+    "frac_filas": 0.012914547990820322
+   },
+   {
+    "mercado": "Bogotá, D.C., Plaza Samper Mendoza",
+    "filas": 7775,
+    "corredores": 80,
+    "y_media": 0.5286520146542358,
+    "frac_filas": 0.01249509838584221
+   },
+   {
+    "mercado": "Santa Marta (Magdalena)",
+    "filas": 5516,
+    "corredores": 67,
+    "y_media": 0.5983092821013708,
+    "frac_filas": 0.008864689735859245
+   },
+   {
+    "mercado": "Valledupar, Mercabastos",
+    "filas": 4878,
+    "corredores": 51,
+    "y_media": 0.5759180288227516,
+    "frac_filas": 0.007839368479246083
+   },
+   {
+    "mercado": "Ipiales (Nariño), Centro de acopio",
+    "filas": 4366,
+    "corredores": 29,
+    "y_media": 0.6459031753381884,
+    "frac_filas": 0.007016540135380976
+   },
+   {
+    "mercado": "Tibasosa (Boyacá), Coomproriente",
+    "filas": 3648,
+    "corredores": 73,
+    "y_media": 0.6327357867187424,
+    "frac_filas": 0.005862651950038891
+   },
+   {
+    "mercado": "Pereira, La 41",
+    "filas": 1227,
+    "corredores": 27,
+    "y_media": 0.613403558392582,
+    "frac_filas": 0.0019718952693798574
+   },
+   {
+    "mercado": "Florencia (Caquetá)",
+    "filas": 1174,
+    "corredores": 21,
+    "y_media": 0.6313111695151941,
+    "frac_filas": 0.0018867196790969458
+   }
+  ],
+  "grupos": [
+   {
+    "grupo_dom": "carnes",
+    "filas": 29640,
+    "y_media": 0.6369846676778957,
+    "frac_cero": 0.1269905533063428,
+    "frac_filas": 0.047634047094066
+   },
+   {
+    "grupo_dom": "frutas",
+    "filas": 215587,
+    "y_media": 0.6045992709128555,
+    "frac_cero": 0.19296154220801812,
+    "frac_filas": 0.34646698079852917
+   },
+   {
+    "grupo_dom": "granos",
+    "filas": 30429,
+    "y_media": 0.5586544362746015,
+    "frac_cero": 0.25275230865292975,
+    "frac_filas": 0.048902038428654995
+   },
+   {
+    "grupo_dom": "lacteos",
+    "filas": 19486,
+    "y_media": 0.6012984509998333,
+    "frac_cero": 0.23539977419685928,
+    "frac_filas": 0.03131568966514743
+   },
+   {
+    "grupo_dom": "pescados",
+    "filas": 14344,
+    "y_media": 0.5439525340316592,
+    "frac_cero": 0.33268265476854436,
+    "frac_filas": 0.023052050321095904
+   },
+   {
+    "grupo_dom": "procesados",
+    "filas": 52999,
+    "y_media": 0.5805898445342819,
+    "frac_cero": 0.23366478612804015,
+    "frac_filas": 0.08517398319630241
+   },
+   {
+    "grupo_dom": "tuberculos",
+    "filas": 125545,
+    "y_media": 0.6261690665067637,
+    "frac_cero": 0.13855589629216616,
+    "frac_filas": 0.20176168834090807
+   },
+   {
+    "grupo_dom": "verduras",
+    "filas": 134214,
+    "y_media": 0.6344750977702028,
+    "frac_cero": 0.12763199070141715,
+    "frac_filas": 0.215693522155296
+   }
+  ],
+  "frac_top5_mercados": 0.4149095853073714,
+  "deptos_top3": {
+   "CUNDINAMARCA": 0.12783249014855907,
+   "ANTIOQUIA": 0.10998900752759368,
+   "BOYACÁ": 0.09738462725233188
+  },
+  "n_deptos": 30,
+  "frac_pdet": 0.10469205006396205,
+  "frac_local": 0.016093365303642942,
+  "mae_mediana_por_mercado": [
+   0.24921769801303795,
+   0.4565656060179963
+  ]
+ },
+ "temporal": {
+  "anual": [
+   {
+    "anio_t1": 2018,
+    "filas": 83578,
+    "corredores": 2705,
+    "y_media": 0.6096529178885725,
+    "frac_cero": 0.1732752638254086,
+    "interrupcion": 0.2821795209265596
+   },
+   {
+    "anio_t1": 2019,
+    "filas": 90450,
+    "corredores": 2722,
+    "y_media": 0.6093382487276627,
+    "frac_cero": 0.1748369264787175,
+    "interrupcion": 0.28129353233830845
+   },
+   {
+    "anio_t1": 2020,
+    "filas": 89438,
+    "corredores": 2712,
+    "y_media": 0.61594975554235,
+    "frac_cero": 0.17517162727252397,
+    "interrupcion": 0.2814351841499139
+   },
+   {
+    "anio_t1": 2021,
+    "filas": 90295,
+    "corredores": 2788,
+    "y_media": 0.6057084279882853,
+    "frac_cero": 0.1863336840356609,
+    "interrupcion": 0.297126086715765
+   },
+   {
+    "anio_t1": 2022,
+    "filas": 92011,
+    "corredores": 2723,
+    "y_media": 0.6053600730986877,
+    "frac_cero": 0.17984806164480333,
+    "interrupcion": 0.28849811435589223
+   },
+   {
+    "anio_t1": 2023,
+    "filas": 94334,
+    "corredores": 2852,
+    "y_media": 0.6173454487607117,
+    "frac_cero": 0.17353234252761465,
+    "interrupcion": 0.2739097250196112
+   },
+   {
+    "anio_t1": 2024,
+    "filas": 82138,
+    "corredores": 2767,
+    "y_media": 0.614754613112152,
+    "frac_cero": 0.1657819766734033,
+    "interrupcion": 0.2703498989505466
+   }
+  ],
+  "kruskal_H": 106.42725421598097,
+  "kruskal_p": 1.1401186667892296e-20,
+  "semanas_mayor_caida_nacional": {
+   "2021-05-03": 0.4949793266391022,
+   "2018-12-31": 0.36627218934911243,
+   "2019-12-30": 0.3654080389768575
+  },
+  "epsilon2": 0.0001613971110942952
+ },
+ "espacial": {
+  "moran_I": 0.18453397016313355,
+  "E_I": -0.0012853470437017994,
+  "z": 11.175464596762062,
+  "p_perm": 0.001,
+  "municipios": 779
+ },
+ "asociacion": [
+  {
+   "variable": "n_envios8",
+   "info_mutua": 0.24070564765945068,
+   "spearman": 0.1751271409435826
+  },
+  {
+   "variable": "cv8",
+   "info_mutua": 0.23483969005419425,
+   "spearman": -0.17740112699225272
+  },
+  {
+   "variable": "log_base8",
+   "info_mutua": 0.21799552543181644,
+   "spearman": 0.1305719627223981
+  },
+  {
+   "variable": "activas26",
+   "info_mutua": 0.20641275224159594,
+   "spearman": 0.20015472918574867
+  },
+  {
+   "variable": "activas8",
+   "info_mutua": 0.20413482092944912,
+   "spearman": 0.17360422054731792
+  },
+  {
+   "variable": "n_alimentos8",
+   "info_mutua": 0.1818156704947569,
+   "spearman": 0.16401598087134436
+  },
+  {
+   "variable": "base8",
+   "info_mutua": 0.17859267564049297,
+   "spearman": 0.13057193367844777
+  },
+  {
+   "variable": "tasa_t",
+   "info_mutua": 0.1626505466289121,
+   "spearman": 0.19374415774828282
+  },
+  {
+   "variable": "ratio_t",
+   "info_mutua": 0.15928376342790873,
+   "spearman": 0.1709689180909831
+  },
+  {
+   "variable": "ratio_t_1",
+   "info_mutua": 0.14679936163793528,
+   "spearman": 0.1343598614633166
+  },
+  {
+   "variable": "dist_km",
+   "info_mutua": 0.10366724332122246,
+   "spearman": -0.07245588560690688
+  },
+  {
+   "variable": "pend8_rel",
+   "info_mutua": 0.09090981718138202,
+   "spearman": 0.16366101689299584
+  },
+  {
+   "variable": "tasa_int_mpio26",
+   "info_mutua": 0.06957498020089581,
+   "spearman": -0.10545721036150121
+  },
+  {
+   "variable": "lat_o",
+   "info_mutua": 0.05796263145984515,
+   "spearman": 0.0044821535580751625
+  },
+  {
+   "variable": "lon_o",
+   "info_mutua": 0.054127144293743434,
+   "spearman": -0.002652211842692996
+  },
+  {
+   "variable": "sh_verduras",
+   "info_mutua": 0.04967030797313665,
+   "spearman": 0.0715302749007247
+  },
+  {
+   "variable": "sh_tuberculos",
+   "info_mutua": 0.04772690052116069,
+   "spearman": 0.06031358148267339
+  },
+  {
+   "variable": "sh_frutas",
+   "info_mutua": 0.04247232456615979,
+   "spearman": 0.002997390053020948
+  },
+  {
+   "variable": "sh_granos",
+   "info_mutua": 0.015267008348772482,
+   "spearman": 0.0026515643789409974
+  },
+  {
+   "variable": "sh_lacteos",
+   "info_mutua": 0.013986934024440068,
+   "spearman": 0.022738223385600474
+  },
+  {
+   "variable": "mismo_depto",
+   "info_mutua": 0.013581689960845633,
+   "spearman": 0.06145415643814357
+  },
+  {
+   "variable": "sh_procesados",
+   "info_mutua": 0.012065719686590981,
+   "spearman": -0.004832873681520623
+  },
+  {
+   "variable": "sh_carnes",
+   "info_mutua": 0.010736824196314831,
+   "spearman": 0.030095120905571947
+  },
+  {
+   "variable": "frac_caida_mercado_t",
+   "info_mutua": 0.009717421022158668,
+   "spearman": -0.06086265176049351
+  },
+  {
+   "variable": "sh_pescados",
+   "info_mutua": 0.009022702464324794,
+   "spearman": -0.020121730863776267
+  },
+  {
+   "variable": "tasa_int_vec26",
+   "info_mutua": 0.00709306963525691,
+   "spearman": -0.04768275225325421
+  },
+  {
+   "variable": "frac_caida_vec_t",
+   "info_mutua": 0.0069100379792281785,
+   "spearman": -0.04507081804045875
+  },
+  {
+   "variable": "sem_sin",
+   "info_mutua": 0.00594617827496613,
+   "spearman": -0.014052269434273488
+  },
+  {
+   "variable": "frac_caida_mpio_t",
+   "info_mutua": 0.00590120122221105,
+   "spearman": -0.03864477373631385
+  },
+  {
+   "variable": "sem_cos",
+   "info_mutua": 0.005226041828472638,
+   "spearman": -0.0048496660584619175
+  },
+  {
+   "variable": "local",
+   "info_mutua": 0.003790886955848949,
+   "spearman": 0.026396932330926468
+  },
+  {
+   "variable": "frac_caida_nacional_t",
+   "info_mutua": 0.00287459555467251,
+   "spearman": -0.030407400084611284
+  },
+  {
+   "variable": "pdet_origen",
+   "info_mutua": 0.0012788640633090154,
+   "spearman": -0.025100308457799324
+  },
+  {
+   "variable": "festivos_t1",
+   "info_mutua": 0.0005572219826159852,
+   "spearman": -0.02170621827897015
+  },
+  {
+   "variable": "antig_sem",
+   "info_mutua": 0.0,
+   "spearman": 0.016051746195971456
+  }
+ ],
+ "desplazamiento": {
+  "entrenamiento_inicio_vs_ultimas52": {
+   "auc_todas": 0.9999996180555556,
+   "auc_sin_tiempo": 0.9999924569444445,
+   "auc_corredor": 0.7265263381944445,
+   "psi": {
+    "antig_sem": 4.026260749613814,
+    "frac_caida_nacional_t": 3.8032020129868522,
+    "tasa_int_vec26": 0.04740403083648,
+    "frac_caida_mercado_t": 0.044746819231885074,
+    "tasa_int_mpio26": 0.013009890385915542,
+    "frac_caida_vec_t": 0.010191143522018794,
+    "pend8_rel": 0.0038248228163326476,
+    "frac_caida_mpio_t": 0.003047175518806378,
+    "cv8": 0.00292347263827674,
+    "log_base8": 0.0027811447490481878,
+    "activas8": 0.002562178346143968,
+    "sem_cos": 0.0019686053523275096,
+    "sh_verduras": 0.0018194605236236565,
+    "ratio_t": 0.0017225345493300267,
+    "sh_frutas": 0.0016659576472839066,
+    "sem_sin": 0.0014649074803877993,
+    "ratio_t_1": 0.001364306450546973,
+    "dist_km": 0.0013077533863532114,
+    "n_envios8": 0.0012914664867445312,
+    "n_alimentos8": 0.0012711944290404332,
+    "activas26": 0.0011427536139452426,
+    "festivos_t1": 0.0010599638842343911,
+    "sh_tuberculos": 0.0008013232702425887,
+    "sh_procesados": 0.0005367293395027578,
+    "sh_carnes": 0.00021146344512192034,
+    "sh_granos": 0.00013361422545463844,
+    "sh_lacteos": 1.202031591529386e-06,
+    "sh_pescados": 0.0
+   },
+   "psi_mayor_0_2": [
+    "antig_sem",
+    "frac_caida_nacional_t"
+   ],
+   "psi_y_reg": 0.0020797608925200582,
+   "media_frac_caida_nacional": [
+    0.24092575303424893,
+    0.22739041608511842
+   ]
+  },
+  "entrenamiento_vs_prueba2025": {
+   "auc_todas": 0.9999993194444444,
+   "auc_sin_tiempo": 0.9999756847222223,
+   "auc_corredor": 0.7167517923611111,
+   "psi": {
+    "antig_sem": 4.119655213839339,
+    "frac_caida_nacional_t": 2.115581928144088,
+    "frac_caida_mercado_t": 0.05646696624679545,
+    "tasa_int_vec26": 0.036194582357152984,
+    "frac_caida_vec_t": 0.01744736171680749,
+    "tasa_int_mpio26": 0.01442222615546557,
+    "pend8_rel": 0.007934255213989556,
+    "cv8": 0.006657371381087999,
+    "frac_caida_mpio_t": 0.005462907752078123,
+    "ratio_t": 0.0035380862892623413,
+    "sh_verduras": 0.003026648853860849,
+    "sem_cos": 0.002811470307952821,
+    "log_base8": 0.0025307735224317333,
+    "ratio_t_1": 0.0024583742928033932,
+    "activas26": 0.002093171784497599,
+    "n_envios8": 0.002000564305676524,
+    "sem_sin": 0.0018668068658056968,
+    "sh_frutas": 0.0016873881271608987,
+    "dist_km": 0.0016169447567856007,
+    "activas8": 0.001555865927051502,
+    "sh_tuberculos": 0.0008562941591060602,
+    "n_alimentos8": 0.0006966642155474096,
+    "sh_lacteos": 0.0005780319149604743,
+    "sh_carnes": 0.0005112051960415614,
+    "festivos_t1": 0.00017695834194954866,
+    "sh_granos": 7.984315056006839e-05,
+    "sh_procesados": 4.660182320531488e-08,
+    "sh_pescados": 0.0
+   },
+   "psi_mayor_0_2": [
+    "antig_sem",
+    "frac_caida_nacional_t"
+   ],
+   "psi_y_reg": 0.004157423918490792,
+   "media_frac_caida_nacional": [
+    0.23840647720186936,
+    0.2215800359538399
+   ]
+  }
+ },
+ "particion": {
+  "tabla": [
+   {
+    "particion": "entrenamiento",
+    "filas": 622244,
+    "semanas": 352,
+    "desde": "2018-01-29",
+    "hasta": "2024-10-21",
+    "corredores": 4305,
+    "fraccion_filas": 0.8353154227092537
+   },
+   {
+    "particion": "hueco",
+    "filas": 19211,
+    "semanas": 10,
+    "desde": "2024-10-28",
+    "hasta": "2024-12-30",
+    "corredores": 2258,
+    "fraccion_filas": 0.02578931188676383
+   },
+   {
+    "particion": "prueba",
+    "filas": 103466,
+    "semanas": 52,
+    "desde": "2025-01-06",
+    "hasta": "2025-12-29",
+    "corredores": 3009,
+    "fraccion_filas": 0.13889526540398245
+   }
+  ],
+  "hueco_semanas": 10,
+  "frac_corredores_prueba_nuevos": 0.064473246925889,
+  "frac_filas_prueba_nuevos": 0.016382193184234433,
+  "objetivo_por_particion": [
+   {
+    "particion": "entrenamiento",
+    "media": 0.6111447254954477,
+    "mediana": 0.6398078653735954,
+    "de": 0.4182594571344786,
+    "frac_cero": 0.1756915293679007,
+    "p95": 1.3062491847430457,
+    "interrupcion": 0.282231729032341
+   },
+   {
+    "particion": "prueba",
+    "media": 0.6214332447739431,
+    "mediana": 0.6529010798893227,
+    "de": 0.40825738535882866,
+    "frac_cero": 0.16555196876268533,
+    "p95": 1.293588133434516,
+    "interrupcion": 0.2604333790810508
+   }
+  ],
+  "ks_D": 0.02451957876297478,
+  "ks_p": 9.130891966284035e-47
+ }
+}
