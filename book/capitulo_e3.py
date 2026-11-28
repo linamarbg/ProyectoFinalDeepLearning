@@ -38,6 +38,10 @@ PENDIENTE = "*Pendiente: `{}` todavía no existe en esta rama.*"
 NOMBRE = {**NOMBRE, "original": "Modelo original"}
 
 
+def nombre(m: str) -> str:
+    return NOMBRE.get(m, m)
+
+
 def rel(ruta: Path) -> str:
     return str(ruta.relative_to(RAIZ))
 
@@ -466,8 +470,104 @@ def pagina_correcciones() -> str:
     return "\n".join(lin)
 
 
+# --- Bloque B: selección de las mejores configuraciones -------------------------------------------
+
+RES = RAIZ / "resultados"
+COSTO = RES / "costo_inferencia.csv"
+MCS_FUENTES = [RAIZ / "estadistica" / "resultados_e3" / "global.json",
+               RES / "semillas_e3" / "comparacion_10" / "global.json",
+               RAIZ / "estadistica" / "resultados_e2" / "global.json"]
+
+
+def _media_ic(v: pd.Series) -> str:
+    """media ± DE [IC 95 % con t] de MAE de validación; con una ejecución, solo el valor."""
+    from scipy import stats
+    v = v.dropna()
+    if len(v) == 1:
+        return f"{n(v.iloc[0])} (1 ejecución)"
+    m, de = v.mean(), v.std(ddof=1)
+    h = stats.t.ppf(0.975, len(v) - 1) * de / len(v) ** 0.5
+    return f"{n(m)} ± {n(de)} [{n(m - h)}, {n(m + h)}] ({len(v)} semillas)"
+
+
+def filas_seleccion() -> list[dict]:
+    """Una fila por modelo con la configuración elegida en validación y su motivo."""
+    filas = []
+    eleg = RES / "busqueda_elegidas.csv"
+    piloto = RES / "piloto_metricas_por_corrida.csv"
+    if eleg.exists():
+        e = pd.read_csv(eleg)
+        b = pd.read_csv(RES / "busqueda_resultados.csv")
+        pi = pd.read_csv(piloto) if piloto.exists() else pd.DataFrame(columns=["modelo", "mae"])
+        for r in e.itertuples():
+            k = int((b["modelo"] == r.modelo).sum())
+            conf = (f"{int(r.unidades)} unidades, {int(r.capas)} capas, dropout {n(r.abandono, 1)}, "
+                    if not pd.isna(r.unidades) else "") + f"tasa {r.tasa_aprendizaje:g}".replace(".", ",")
+            filas.append({"modelo": r.modelo, "configuracion": conf,
+                          "motivo": f"menor MAE en el bloque de parada de k4 entre {k} configuraciones (`busqueda_resultados.csv`)",
+                          "validacion": _media_ic(pi[(pi["modelo"] == r.modelo) & (pi["conjunto"] == "validacion")]["mae"])
+                          if len(pi) else _media_ic(pd.Series([r.mae_parada]))})
+    tasas = RES / "publicados_tasa.csv"
+    if tasas.exists():
+        t = pd.read_csv(tasas)
+        for m, g in t.groupby("modelo"):
+            g = g.sort_values(["mae_parada", "tasa_aprendizaje"])
+            filas.append({"modelo": m, "configuracion": f"configuración publicada, tasa {g.iloc[0]['tasa_aprendizaje']:g}".replace(".", ","),
+                          "motivo": f"menor MAE de parada en k4 entre {len(g)} tasas (`publicados_tasa.csv`)",
+                          "validacion": _media_ic(g["mae_parada"].iloc[:1])})
+    arq = RES / "arquitectura_mlp_elegida.csv"
+    if arq.exists():
+        a = pd.read_csv(arq).iloc[0]
+        f2 = pd.read_csv(RES / "arquitectura_mlp_fase2.csv")
+        filas.append({"modelo": "mlp_e2", "configuracion": f"arquitectura `{a['ganadora']}` ({miles(a['parametros'])} parámetros)",
+                      "motivo": f"la de menos parámetros entre las {int(a['n_indistinguibles'])} indistinguibles de la mejor "
+                                f"(`arquitectura_mlp_elegida.csv`); sesgo del ganador: Spearman fase 1–fase 2 "
+                                f"{n(a['spearman_fase1_fase2'], 2)}",
+                      "validacion": _media_ic(f2[f2["arquitectura"] == a["ganadora"]]["mae_parada"])})
+    tasa_o = RES / "original_tasa.csv"
+    filas.append({"modelo": "original", "configuracion": "CNN con mezcla por régimen (128 unidades, 3 bloques, dropout 0,1)",
+                  "motivo": "tasa con menor MAE de parada en k4 con la semilla 0 (`original_tasa.csv`)",
+                  "validacion": _media_ic(pd.read_csv(tasa_o)["mae_parada"].nsmallest(1)) if tasa_o.exists()
+                  else PENDIENTE.format(rel(tasa_o))})
+    return filas
+
+
+def pagina_seleccion() -> str:
+    lin = ["# Bloque B: selección de las mejores configuraciones", "",
+           "Cada configuración se eligió en validación, nunca en 2025. La tabla da el motivo de cada selección y la "
+           "métrica de validación como media ± DE con su IC 95 % cuando hubo varias semillas. Los modelos publicados "
+           "se compararon en tres tasas con una sola ejecución cada una, así que no tienen DE. Parámetros, FLOPs y "
+           "latencia salen de `resultados/costo_inferencia.csv`, medidos en las mismas condiciones para todos.", ""]
+    k = pd.read_csv(COSTO).set_index("modelo") if COSTO.exists() else None
+    lin += ["| Modelo | Configuración | Motivo de la selección | MAE en validación (k4) | Parámetros | MFLOPs | ms por muestra (p50 / p95) |",
+            "| --- | --- | --- | --- | --- | --- | --- |"]
+    for f in filas_seleccion():
+        c = k.loc[f["modelo"]] if k is not None and f["modelo"] in k.index else None
+        costo = ([miles(c["parametros"]), n(c["mflops_por_observacion"], 2),
+                  f"{n(c['ms_lote_1_mediana'], 3)} / {n(c['ms_lote_1_p95'], 3)}"] if c is not None else ["—"] * 3)
+        lin.append(f"| {nombre(f['modelo'])} | {f['configuracion']} | {f['motivo']} | {f['validacion']} | " + " | ".join(costo) + " |")
+    if k is None:
+        lin += ["", PENDIENTE.format(rel(COSTO))]
+    lin += ["", "## Mejor modelo global", ""]
+    fuente = next((f for f in MCS_FUENTES if f.exists()), None)
+    if fuente is None:
+        lin.append(PENDIENTE.format("global.json"))
+    else:
+        g = json.loads(fuente.read_text())
+        mcs = g["mcs"]["conjunto"]
+        tabla = pd.read_csv(fuente.parent / "tabla_por_modelo.csv")
+        redes = tabla[tabla["semillas"] > 1].sort_values("mae_media")
+        mejor = redes.iloc[0]["modelo"]
+        lin.append(f"Con `{rel(fuente.parent)}`, el de menor MAE en 2025 es {nombre(mejor)} ({n(redes.iloc[0]['mae_media'])}). "
+                   f"El Model Confidence Set (α = {n(g['mcs']['alfa'], 2)}) queda en {{{', '.join(nombre(m) for m in mcs)}}}, "
+                   + ("así que el mejor modelo pertenece al conjunto de finalistas." if mejor in mcs
+                      else "y el mejor modelo no pertenece a él: se declara."))
+    return "\n".join(lin) + "\n"
+
+
 def paginas() -> dict[str, str]:
     return {
+        "e3/seleccion.md": pagina_seleccion(),
         "e3/correcciones.md": pagina_correcciones(),
         "e3/resumen.md": pagina_resumen(),
         "e3/diseno.md": pagina_diseno(),
