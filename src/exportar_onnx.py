@@ -85,7 +85,13 @@ def a_onnx(modelo: nn.Module, dimensiones: dict, ruta: Path, metadatos: dict[str
     for k, v in metadatos.items():
         m.metadata_props.add(key=k, value=str(v))
     onnx.checker.check_model(m)
+    # El exportador deja los pesos en `<ruta>.data`; onnx.load ya los trajo, así que se guardan dentro
+    # del .onnx y se borra ese archivo para no tener los pesos dos veces.
     onnx.save(m, str(ruta))
+    externo = ruta.with_name(ruta.name + ".data")
+    if externo.exists():
+        externo.unlink()
+    onnx.checker.check_model(str(ruta))
     return ruta
 
 

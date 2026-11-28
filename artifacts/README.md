@@ -35,3 +35,24 @@ en `metadata.json`, en la clave `onnx`:
 - la latencia en CPU con un hilo, de PyTorch y de ONNX Runtime, con lotes de 1 y 512.
 
 Las pruebas están en `src/pruebas/test_exportar_onnx.py`.
+
+## Los 15 rivales
+
+`src/exportar.py` exporta cualquier modelo de la definitiva con la misma fábrica que la entrenó
+(`fabricas_proyecto`), con la semilla 1 fijada de antemano. El 2026-11-28 se exportaron los 15 desde los
+checkpoints de Drive. Todos pasan la ida y vuelta: la diferencia máxima con las predicciones
+registradas es de 1,6e-5 en TFT y menor en el resto. ONNX Runtime coincide con PyTorch en todos.
+
+El costo de inferencia de los 15, medido en las mismas condiciones (CPU Apple M5, un hilo de ONNX
+Runtime), está en `resultados/costo_inferencia.csv`.
+
+Solo N-BEATS no cabe en un archivo de GitHub: tiene 28,5 millones de parámetros y su ONNX ocupa 110 MB.
+`src/cuantizar_onnx.py` lo cuantiza a INT8 y queda en 28 MB. El MAE en 2025 pasa de 0,27541 a
+0,27539, y el TOST semanal con ±δ da equivalencia (p = 7,8e-77).
+
+Falta acordar qué archivos van en el repositorio. La propuesta es esta:
+
+- **en el repositorio:** el ONNX (el INT8 en N-BEATS), `transformador.json` y `metadata.json` de cada
+  modelo;
+- **fuera del repositorio:** los `pesos.pt` y los checkpoints completos se quedan en Drive, y su
+  SHA-256 queda en `metadata.json`.
