@@ -16,6 +16,9 @@ Por cada carpeta:
      las capas lineales; las activaciones y los embeddings no suman;
    * la latencia en CPU de PyTorch y de ONNX Runtime con lotes de 1 y de 512, como mediana y
      percentil 95 de `REPETICIONES` llamadas después de `CALENTAMIENTO`;
+   * la memoria pico de inferir un lote de 512 con ONNX Runtime: el máximo de memoria residente de un
+     proceso aparte que carga la sesión y pronostica, menos el de un proceso igual que solo importa
+     onnxruntime y numpy;
 5. agrega todo a `metadata.json`, en la clave `onnx`.
 
 Las entradas son sintéticas: la latencia y los FLOPs no dependen de los valores, y así no hace falta
@@ -144,6 +147,36 @@ def latencias(modelo: nn.Module, ruta: Path, dimensiones: dict, lotes=LOTES_LATE
     return filas
 
 
+_PROCESO_MEMORIA = """
+import resource, sys, numpy as np
+import onnxruntime as ort
+if sys.argv[1] != "-":
+    s = ort.InferenceSession(sys.argv[1], providers=["CPUExecutionProvider"])
+    d = np.load(sys.argv[2])
+    s.run(None, {k: d[k] for k in ("x", "covariables", "categoricas")})
+r = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+print(r * (1 if sys.platform == "darwin" else 1024))
+"""
+
+
+def memoria_pico_mb(ruta: Path, dimensiones: dict, lote: int = 512) -> float:
+    """MB de memoria residente pico que agrega cargar el ONNX e inferir un lote, en un proceso aparte."""
+    import subprocess
+    import tempfile
+
+    x, c, k = entradas_sinteticas(dimensiones, lote)
+    with tempfile.TemporaryDirectory() as tmp:
+        entradas = Path(tmp) / "entradas.npz"
+        np.savez(entradas, x=x.numpy(), covariables=c.numpy(), categoricas=k.numpy())
+
+        def medir(*args: str) -> int:
+            out = subprocess.run([sys.executable, "-c", _PROCESO_MEMORIA, *args], capture_output=True,
+                                 text=True, check=True)
+            return int(out.stdout.strip().splitlines()[-1])
+
+        return (medir(str(ruta), str(entradas)) - medir("-", "-")) / 2**20
+
+
 def exportar_carpeta(carpeta: Path, **kw) -> dict:
     """Escribe `modelo.onnx` en la carpeta del artefacto y devuelve lo que agregó a metadata.json."""
     import onnxruntime as ort
@@ -169,6 +202,7 @@ def exportar_carpeta(carpeta: Path, **kw) -> dict:
         "verificacion": {"entradas": N_VERIFICACION, "diferencia_maxima_y": diferencia, "tolerancia": TOLERANCIA},
         "flops_por_observacion": flops_por_observacion(art.modelo, d),
         "latencia_cpu_un_hilo": latencias(art.modelo, ruta, d, **kw),
+        "memoria_pico_mb_lote_512": memoria_pico_mb(ruta, d),
         "equipo": {"procesador": platform.processor() or platform.machine(), "sistema": platform.platform()},
     }
     meta["onnx"] = info
