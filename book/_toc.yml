@@ -49,6 +49,7 @@ parts:
       - file: e3/protocolo
       - file: e3/evaluacion
       - file: e3/tabla_maestra
+      - file: e3/determinismo
   - caption: Anexos
     chapters:
       - file: anexos/reproducir
