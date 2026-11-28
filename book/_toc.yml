@@ -48,6 +48,7 @@ parts:
       - file: e3/estandar
       - file: e3/protocolo
       - file: e3/evaluacion
+      - file: e3/tabla_maestra
   - caption: Anexos
     chapters:
       - file: anexos/reproducir

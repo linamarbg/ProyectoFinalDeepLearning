@@ -50,6 +50,7 @@ PAGINAS = {
     "e3/procedencia.md": "experiments/procedencia.md",
     "e3/design_log.md": "experiments/design_log.md",
     "e3/lipschitz.md": "experiments/lipschitz.md",
+    "e3/tabla_maestra.md": "experiments/tabla_maestra.md",
 }
 
 
