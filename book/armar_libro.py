@@ -45,6 +45,11 @@ PAGINAS = {
     "e2/trazabilidad.md": "eda/resultados/trazabilidad_hallazgo_decision.md",
     "e2/top10.md": "literatura/top10_e2.md",
     "e2/preregistro.md": "preregistro/preregistro_e2.md",
+    "e3/estandar.md": "experiments/estandar.md",
+    "e3/protocolo.md": "experiments/protocolo.md",
+    "e3/procedencia.md": "experiments/procedencia.md",
+    "e3/design_log.md": "experiments/design_log.md",
+    "e3/lipschitz.md": "experiments/lipschitz.md",
 }
 
 
@@ -185,7 +190,8 @@ def armar() -> None:
     (FUENTE / "resultados" / "resultados.md").write_text(pagina_resultados(), encoding="utf-8")
     sys.path.insert(0, str(LIBRO))
     import capitulo_e2  # las páginas del Entregable 2 se generan desde sus archivos de resultados
-    for destino, texto in capitulo_e2.paginas().items():
+    import capitulo_e3  # y las del Entregable 3, con las secciones sin resultados marcadas como pendientes
+    for destino, texto in {**capitulo_e2.paginas(), **capitulo_e3.paginas()}.items():
         (FUENTE / destino).parent.mkdir(parents=True, exist_ok=True)
         (FUENTE / destino).write_text(texto, encoding="utf-8")
     for csv in ("resultados/referencias_validacion.csv", "resultados/piloto_metricas_por_corrida.csv",

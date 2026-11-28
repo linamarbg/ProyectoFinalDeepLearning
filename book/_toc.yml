@@ -36,6 +36,18 @@ parts:
       - file: e2/complementos
       - file: e2/fichas
       - file: e2/reproducibilidad
+  - caption: Entregable 3
+    chapters:
+      - file: e3/resumen
+      - file: e3/diseno
+      - file: e3/lipschitz
+      - file: e3/design_log
+      - file: e3/implementacion
+      - file: e3/procedencia
+      - file: e3/validacion
+      - file: e3/estandar
+      - file: e3/protocolo
+      - file: e3/evaluacion
   - caption: Anexos
     chapters:
       - file: anexos/reproducir
