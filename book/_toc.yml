@@ -42,6 +42,7 @@ parts:
       - file: e3/correcciones
       - file: e3/seleccion
       - file: e3/diseno
+      - file: e3/novedad
       - file: e3/lipschitz
       - file: e3/design_log
       - file: e3/implementacion

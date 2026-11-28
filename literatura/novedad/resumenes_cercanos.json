@@ -1,0 +1,307 @@
+[
+ {
+  "buscado": "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts",
+  "titulo": "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts",
+  "anio": 2026,
+  "doi": "https://doi.org/10.3390/s26051571",
+  "id": "https://openalex.org/W7133219775",
+  "venue": "Sensors",
+  "autores": [
+   "Jialou Wang",
+   "J.E. Sanderson",
+   "Wai Lok Woo"
+  ],
+  "resumen": "Deep time-series forecasting models can achieve strong average accuracy under normal conditions, yet they often struggle with rare, high-impact extremes, where severe class imbalance biases learning toward majority dynamics. Although infrequent, these extremes frequently correspond to critical events such as natural disasters or power outages. We address this challenge with a weak-label-guided mixture of experts (WL-MoE) that routes each input window to lightweight specialists designed to capture distinct temporal regimes. To prevent routing collapse during early optimisation, WL-MoE follows a two-stage training curriculum. In Stage I, cluster-derived weak labels encourage diverse expert utilisation and promote specialisation under imbalance. In Stage II, guidance is removed and training proceeds solely with the forecasting objective, ensuring that inferences remain fully data-driven. The expert-based structure also supports interpretable routing via expert-usage profiling, enabling regime-level auditing of model behaviour in high-stakes settings. Across seven benchmark datasets, WL-MoE reduces the average MSE by approximately 7.9% and the extreme-case MSE by approximately 23.58% relative to the best baseline. In a UK flood forecasting study, it reduces the all-water MSE by 31.6% and the high-water MSE by approximately 35.0%. These results indicate that weak-label guidance can stabilise specialisation and improve reliability under rare extremes while keeping model behaviour auditable for real-world deployment."
+ },
+ {
+  "buscado": "EAME: Extreme-Aware Mixture-of-Experts for Electricity Forecasting",
+  "titulo": "EAME: Extreme-Aware Mixture-of-Experts for Electricity Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.2139/ssrn.6830308",
+  "id": "https://openalex.org/W7162443228",
+  "venue": "SSRN Electronic Journal",
+  "autores": [
+   "Suyeong Kim",
+   "Seyun Jeong",
+   "Jongbeom Park",
+   "Je Hoon Jeon",
+   "Jongho Im"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "NEST: Tackling Dataset-Level Distribution Shifts via Regime-Oriented Mixture-of-Experts",
+  "titulo": "NEST: Tackling Dataset-Level Distribution Shifts via Regime-Oriented Mixture-of-Experts",
+  "anio": 2026,
+  "doi": "https://doi.org/10.24963/ijcai.2026/308",
+  "id": "https://openalex.org/W7167839892",
+  "venue": "International Joint Conference on Artificial Intelligence",
+  "autores": [
+   "Lanhao Li",
+   "Bingshu Xie",
+   "L G Sun",
+   "Xin Xue",
+   "Haoyi Zhou",
+   "Jianxin Li"
+  ],
+  "resumen": "Accurate long-term forecasting in complex systems is frequently compromised by dataset-level distribution shifts, where diverse underlying behavioral modes and evolving system states drive the dynamic multivariate time-series. While existing methods predominantly focus on local temporal shifts, they fail to explicitly model the global structural challenge where datasets are composites of distinct operational regimes. In this paper, we propose NEST, a specialized framework designed to model and recompose these evolving structures through a two-phase dense MoE architecture. NEST first facilitates structural specialization by partitioning the dataset into distinct operational regimes through unsupervised clustering in a principled moment-entropy space. We introduce a regime-oriented router mechanism that generates initial expert weights based on temporal content, subsequently refined through geometric modulation to regime centroids. Crucially, rather than acting as monolithic predictors, individual experts function as specialized kernels that capture regime-specific dynamics by evolving unique variate-attention patterns. Extensive evaluations on diverse benchmarks, including heterogeneous network traffic and physical phenomena, demonstrate that NEST consistently achieves state-of-the-art performance. Our code and datasets are available at \\url{https://github.com/Aaralshin/NEST}."
+ },
+ {
+  "buscado": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+  "titulo": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2606.24062",
+  "id": "https://openalex.org/W7165742765",
+  "venue": "arXiv",
+  "autores": [
+   "Cheng He",
+   "Zhenyu Guan",
+   "Xijie Liang",
+   "Defu Lian",
+   "Jiajia Li",
+   "Enhong Chen"
+  ],
+  "resumen": "Financial time series forecasting presents structural challenges absent from standard benchmarks. Log-returns are non-stationary, exhibit exceptionally low signal-to-noise (SNR) ratios, and are governed by regime-dependent temporal dependencies. We identify a key limitation of state-of-the-art (SOTA) time series models in financial settings. A fixed context window is mismatched to the time-varying optimal look-back of non-stationary price processes. We propose the Regime-Aware Variable-context Expert Network (RAVEN), a Mixture-of-Experts framework designed to adaptively determine the temporal context for each input sample. Instead of relying on a fixed look-back horizon, RAVEN constructs a hierarchy of nested contiguous windows whose lengths are determined by the data itself. Specifically, RAVEN scores patches by learned importance in reverse chronological order and applies the Cumulative Importance Thresholding (CIT) mechanism to derive nested prefix windows, each routed to a scale-specialized expert. A Global Compressed Representation (GCR) branch runs in parallel over the full context, preserving global temporal coherence that local experts cannot guarantee. Because the nested routing induces structured overlap among expert inputs, we introduce a Correlation-Aware Weighting (CAW) to align variable-length expert outputs and penalize pairwise cosine similarity prior to aggregation. Experiments on cumulative log-return prediction (HS300, S&P500) and fund sales forecasting demonstrate that RAVEN achieves SOTA performances, improves Pearson correlation by 9.2% on HS300 and 20.2% on S&P500, and reduces MSE by 18.2% on fund sales forecasting, while achieving the best results in 14 of 16 metrics on four PEMS traffic benchmarks."
+ },
+ {
+  "buscado": "Fuzzy-MoE: Interpretable Regime-Conditioned Expert Routing for Non-Stationary Multivariate Time Series Forecasting",
+  "titulo": "Fuzzy-MoE: Interpretable Regime-Conditioned Expert Routing for Non-Stationary Multivariate Time Series Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2608.20761",
+  "id": "https://openalex.org/W7204082394",
+  "venue": "arXiv",
+  "autores": [
+   "Lan Guo",
+   "Jie Xiao",
+   "Zhao Su",
+   "Jun Shen",
+   "Haoran Li",
+   "Weixia Ma"
+  ],
+  "resumen": "In non-stationary multivariate time series, different variables and samples often exhibit heterogeneous latent dynamic states, while existing deep forecasting models usually compress them into a unified end-to-end mapping, leading to suboptimal modeling of time-varying dynamics and limited interpretability regarding which forecasting mechanism is activated under different latent states. To overcome these limitations, we reformulate time series forecasting as a unified framework of latent temporal state identification and interpretable expert routing, and propose Fuzzy-MoE, a fuzzy logic-based dynamic Mixture-of-Experts model. Fuzzy-MoE consists of multiple parallel expert mapping networks and a dual-view fuzzy router. By jointly exploiting local convolutional dynamics and global segmented statistics, the router infers latent temporal states and computes expert activation strengths through learnable Gaussian membership functions, enabling explicit IF-THEN rule-based expert selection. This fine-grained routing strategy allows different variables within the same sequence to activate different experts, effectively capturing heterogeneous temporal dynamics while improving model interpretability. Experimental results on multiple public time series benchmark datasets show that Fuzzy-MoE significantly outperforms mainstream forecasting methods in forecasting accuracy. Moreover, fuzzy memberships and rule activations provide interpretable routing diagnostics, demonstrating the effectiveness of the proposed framework in both forecasting performance and mechanism transparency. Unlike traditional MoE models that use black-box routing, Fuzzy-MoE`s routing is based on clear, interpretable fuzzy rules. This makes the expert selection transparent and traceable."
+ },
+ {
+  "buscado": "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift",
+  "titulo": "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift",
+  "anio": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2605.19231",
+  "id": "https://openalex.org/W7161840751",
+  "venue": "arXiv",
+  "autores": [
+   "Kieran Wood",
+   "Stefan Zohren",
+   "Stephen Roberts"
+  ],
+  "resumen": "We introduce DeRegiME -- Deep Regime Mixture of Experts -- a direct multi-horizon probabilistic forecaster that separates latent uncertainty regimes from the underlying signal and softly assigns each forecast location to learned recurring regimes using a sparse variational Gaussian process (GP) whose nonstationary regime-mixing kernel and Student-t likelihood combine per-regime sub-kernels and noise processes via a shared gate. This yields a single sparse-GP posterior, not a mixture of GP experts. DeRegiME addresses a key limitation of neural forecasters: point forecasts discard residual uncertainty, and probabilistic heads -- whether single marginals, uninterpreted mixtures, quantile sets, or diffusion samples -- rarely expose the regime structure of the residual. Yet distribution shift in noisy heteroskedastic time series may be abrupt, gradual, or horizon-dependent and often appears in residual uncertainty rather than the conditional mean. DeRegiME yields an interpretable mean-residual-noise decomposition with a direct-sum feature-space representation that anchors regimes as clusters of residual similarity whose transitions surface as implicit changepoints. The effective number of regimes is pruned by the stick-breaking gate. We prove kernel validity and predictive-density propriety, and across ten benchmarks and three encoder grids DeRegiME improves negative log predictive density (NLPD) by 20.3% over the strongest encoder-matched baseline, a DeepAR/GluonTS-style dynamic Student-t head, with parallel gains on CRPS (3.0%) and MSE (4.7%). Improvements are consistent across all datasets, which span abrupt, gradual, and seasonal shifts."
+ },
+ {
+  "buscado": "Deep Statistical Jump Models: Towards General Mixture-of-Experts Framework for Time Series Learning",
+  "titulo": "Deep Statistical Jump Models: Towards General Mixture-of-Experts Framework for Time Series Learning",
+  "anio": 2025,
+  "doi": "https://doi.org/10.2139/ssrn.5817083",
+  "id": "https://openalex.org/W7108480112",
+  "venue": "SSRN Electronic Journal",
+  "autores": [
+   "Chenyu Yu",
+   "John M. Mulvey",
+   "Petter N. Kolm"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "GPF-EVMoLE: An ETS-Driven Variable Selection and Mixture-of-Experts Framework for Multi-Step Garlic Price Forecasting",
+  "titulo": "GPF-EVMoLE: An ETS-Driven Variable Selection and Mixture-of-Experts Framework for Multi-Step Garlic Price Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.3390/su18094404",
+  "id": "https://openalex.org/W7160196740",
+  "venue": "Sustainability",
+  "autores": [
+   "Xinran Yu",
+   "Ke Zhu",
+   "Honghua Jiang",
+   "Ruofei Chen"
+  ],
+  "resumen": "Predicting garlic prices is difficult because the crop behaves as both an agricultural commodity and a speculative asset. Unlike staple grains, which follow more predictable seasonal supply cycles, garlic can be stored for over a year, its production is geographically concentrated, and its demand remains inelastic. This industry structure makes it susceptible to speculative hoarding, where even minor harvest deficits may trigger sharp price spikes. A typical example is the “Suan Ni Hen” (crazy garlic) phenomenon in the Chinese market: during the 2009–2010 and 2016 periods, speculative capital repeatedly exploited expectations of harvest reduction to engage in large-scale hoarding. According to data released by China’s National Development and Reform Commission (NDRC) at the end of October 2016, national wholesale garlic prices surged by 90% year-on-year, with purchase prices in some major producing areas doubling or multiplying within a short period. Such short-term price bubbles, together with severe volatility and abrupt regime shifts, can make standard forecasting models unreliable in this uncertain environment. Existing methods, ranging from traditional seasonal algorithms to deep learning networks, often overlook the need to decouple the local trend-weekly-seasonal baseline from the dynamic effects of multi-source external signals. This paper proposes GPF-EVMoLE, a compositional multi-step forecasting framework built on an explicit division of labor. The framework first extracts an interpretable local trend and weekly-seasonal baseline through an ETS decomposition module. Two specialized components then process the residual signal: a temporal fusion Transformer-style variable selection network (VSN) uses multi-source external features to identify informative macroeconomic and environmental signals at each forecasting step, while a Mixture of Linear Experts (MoLE) models phase-wise regime shifts within the residual series. Together, these modules adaptively integrate heterogeneous information. This study evaluates the framework on a custom daily evaluation dataset containing 17,685 records across six major producing regions in three provinces. At 7-day and 14-day forecasting horizons, GPF-EVMoLE consistently outperforms eight representative statistical, machine learning, and deep learning baselines across MAE, RMSE, and MAPE metrics. Ablation studies verify the necessity of each component, showing that structural separation of the forecasting tasks helps overcome the limitations of monolithic models and provides an accurate and interpretable solution for complex agricultural markets."
+ },
+ {
+  "buscado": "Dual Mixture-of-Experts with Self-Supervised Gating for Predicting Gastric Cancer Neoadjuvant Chemotherapy Efficacy",
+  "titulo": "Dual Mixture-of-Experts with Self-Supervised Gating for Predicting Gastric Cancer Neoadjuvant Chemotherapy Efficacy",
+  "anio": 2025,
+  "doi": "https://doi.org/10.1109/cac67268.2025.11487533",
+  "id": "https://openalex.org/W7159635992",
+  "venue": "China Automation Congress (CAC)",
+  "autores": [
+   "Yujin Shi",
+   "Lu Wang",
+   "Xiaohu Sun",
+   "Zitian Zhang",
+   "Yuehua Gong",
+   "Jianning Chi"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "Self-Supervised Mixture-of-Experts by Uncertainty Estimation",
+  "titulo": "Self-Supervised Mixture-of-Experts by Uncertainty Estimation",
+  "anio": 2019,
+  "doi": "https://doi.org/10.1609/aaai.v33i01.33015933",
+  "id": "https://openalex.org/W2903685241",
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "autores": [
+   "Zhuobin Zheng",
+   "Chun Yuan",
+   "Xinrui Zhu",
+   "Zhihui Lin",
+   "Yangyang Cheng",
+   "Shi Duang Cheng"
+  ],
+  "resumen": "Learning related tasks in various domains and transferring exploited knowledge to new situations is a significant challenge in Reinforcement Learning (RL). However, most RL algorithms are data inefficient and fail to generalize in complex environments, limiting their adaptability and applicability in multi-task scenarios. In this paper, we propose SelfSupervised Mixture-of-Experts (SUM), an effective algorithm driven by predictive uncertainty estimation for multitask RL. SUM utilizes a multi-head agent with shared parameters as experts to learn a series of related tasks simultaneously by Deep Deterministic Policy Gradient (DDPG). Each expert is extended by predictive uncertainty estimation on known and unknown states to enhance the Q-value evaluation capacity against overfitting and the overall generalization ability. These enable the agent to capture and diffuse the common knowledge across different tasks improving sample efficiency in each task and the effectiveness of expert scheduling across multiple tasks. Instead of task-specific design as common MoEs, a self-supervised gating network is adopted to determine a potential expert to handle each interaction from unseen environments and calibrated completely by the uncertainty feedback from the experts without explicit supervision. To alleviate the imbalanced expert utilization as the crux of MoE, optimization is accomplished via decayedmasked experience replay, which encourages both diversification and specialization of experts during different periods. We demonstrate that our approach learns faster and achieves better performance by efficient transfer and robust generalization, outperforming several related methods on extended OpenAI Gym’s MuJoCo multi-task environments."
+ },
+ {
+  "buscado": "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+  "titulo": "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.48550/arxiv.2605.20678",
+  "id": "https://openalex.org/W7161937467",
+  "venue": "International Conference on Machine Learning",
+  "autores": [
+   "Jiawen Zhu",
+   "Shuhan Liu",
+   "Di Weng",
+   "Yingcai Wu"
+  ],
+  "resumen": "Non-stationary time series forecasting is challenged by evolving distribution shifts that static models struggle to capture. While Mixture-of-Experts (MoE) architectures offer a promising paradigm for decoupling complex drift patterns, existing approaches are limited by fixed expert pools and memoryless routing, hampering their ability to adapt to abrupt regime shifts. To address this, we propose Dynamic TMoE, a framework that unifies architectural evolution with temporal continuity during learning phase. By detecting distribution shifts via Maximum Mean Discrepancy (MMD), we dynamically instantiate heterogeneous experts and prune redundant ones to optimize capacity. Additionally, a temporal memory router leverages recurrent states and an anomaly repository to ensure stable, context-aware expert selection without requiring test-time updates. Experiments on nine benchmarks demonstrate state-of-the-art performance, reducing MSE by 10.4% and MAE by 7.8%. Code is available at https://github.com/andone-07/Dynamic-TMoE."
+ },
+ {
+  "buscado": "A Gaussian Process-based Streaming Algorithm for Prediction of Time Series With Regimes and Outliers",
+  "titulo": "A Gaussian Process-based Streaming Algorithm for Prediction of Time Series With Regimes and Outliers",
+  "anio": 2024,
+  "doi": "https://doi.org/10.23919/fusion59988.2024.10706404",
+  "id": "https://openalex.org/W4403331710",
+  "venue": "International Conference on Information Fusion (FUSION)",
+  "autores": [
+   "Daniel Waxman",
+   "Petar M. Djurić"
+  ],
+  "resumen": "Online prediction of time series under regime switching is a widely studied problem in the literature, with many celebrated approaches. Using the non-parametric flexibility of Gaussian processes, the recently proposed INTEL algorithm provides a product of experts approach to online prediction of time series under possible regime switching, including the special case of outliers. This is achieved by adaptively combining several candidate models, each reporting their predictive distribution at time t. However, the INTEL algorithm uses a finite context window approximation to the predictive distribution, the computation of which scales cubically with the maximum lag, or otherwise scales quartically with exact predictive distributions. We introduce LINTEL, which uses the exact filtering distribution at time t with constant-time updates, making the time complexity of the streaming algorithm optimal. We additionally note that the weighting mechanism of INTEL is better suited to a mixture of experts approach, and propose a fusion policy based on arithmetic averaging for LINTEL. We show experimentally that our proposed approach is over five times faster than INTEL under reasonable settings with better quality predictions."
+ },
+ {
+  "buscado": "Regime-Gated Residual Mixture-of-Experts for Cross-Sectional Volatility Forecasting",
+  "titulo": "Regime-Gated Residual Mixture-of-Experts for Cross-Sectional Volatility Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.1145/3858063.3858798",
+  "id": "https://openalex.org/W7202375631",
+  "venue": "ACM International Conference on AI in Finance (ICAIF)",
+  "autores": [
+   "Junyi Ye",
+   "Gargi Vijay Borde"
+  ],
+  "resumen": "Financial volatility is regime dependent, yet incorporating regime information into neural networks can also destabilize training. This paper asks how such information should enter a neural cross-sectional volatility forecasting model. We study five-day realized-volatility forecasts for 1,027 U.S. equities using a rolling walk-forward evaluation framework in which information, model capacity, hyperparameter tuning, and random seeds are matched across architectures. We propose RG-ResMoE, a regime-gated residual mixture-of-experts architecture in which regime information is used only for expert routing rather than for direct forecasting. RG-ResMoE consistently outperforms a capacity-matched MLP in forecasting accuracy, Value-at-Risk calibration, and training stability in the main U.S. study. Similar gains are observed on an independent Japanese panel. Ablations show that these gains come primarily from the residual design. The integration pathway is decisive: appending the same regime variables directly to the forecasting input degrades both predictive performance and training stability, whereas restricting them to the routing gate keeps accuracy comparable and training stable. Hard routing consistently underperforms soft routing. The results suggest that, in compact neural volatility forecasting models, the primary value of mixture-of-experts models lies less in increasing model capacity than in controlling how nonstationary regime information influences prediction."
+ },
+ {
+  "buscado": "Regime-Routed Residual Mixture of Experts for Multimodal Bitcoin Realized Volatility Forecasting",
+  "titulo": "Regime-Routed Residual Mixture of Experts for Multimodal Bitcoin Realized Volatility Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.2139/ssrn.7439317",
+  "id": "https://openalex.org/W7212036578",
+  "venue": "SSRN Electronic Journal",
+  "autores": [
+   "Bingran Liu"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "A regime-specialized mixture-of-experts framework with event-driven case memory for daily multi-step streamflow",
+  "titulo": "A regime-specialized mixture-of-experts framework with event-driven case memory for daily multi-step streamflow forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.1016/j.jhydrol.2026.136727",
+  "id": "https://openalex.org/W7225005682",
+  "venue": "Journal of Hydrology",
+  "autores": [
+   "Jiamu Chen",
+   "Jiahua Wei",
+   "Minglei Hou",
+   "Zhiming Zhang",
+   "Jinghao Zhang",
+   "Yanqing Shen"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "RegimeMoE-PatchTST: Metocean-Conditioned Mixture of PatchTST Experts for Multi-Step Offshore Wind Power Forecasting",
+  "titulo": "RegimeMoE-PatchTST: Metocean-Conditioned Mixture of PatchTST Experts for Multi-Step Offshore Wind Power Forecasting",
+  "anio": 2026,
+  "doi": "https://doi.org/10.70322/mer.2026.10022",
+  "id": "https://openalex.org/W7223175986",
+  "venue": "Marine Energy Research",
+  "autores": [
+   "Gong Mingju",
+   "Wang Yaming",
+   "Minghao Sun",
+   "Tian Yu",
+   "Linlin Zhu",
+   "Yin Siyuan"
+  ],
+  "resumen": "Offshore wind power forecasting is challenging because rapidly varying metocean conditions induce strong non-stationarity and heterogeneous power-generation dynamics. This study proposes RegimeMoE-PatchTST, a metocean-conditioned mixture-of-experts framework for multi-step offshore wind power forecasting. For each historical window, four statistical descriptors of seven metocean variables are extracted to form a 28-dimensional condition vector. Three independently parameterized PatchTST networks serve as forecasting experts, while a gating network maps the condition vector to sample-dependent weights and softly fuses their multi-step predictions. The entire framework is trained end-to-end without predefined regime labels. Experiments on two offshore wind turbine datasets at 2-, 4-, 8-, and 16-h horizons show that the proposed model achieves the lowest mean squared error (MSE) in all eight turbine–horizon settings and reduces average MSE by 3.69% relative to PatchTST. Ablation results verify the importance of both metocean-conditioned routing and dynamic expert fusion, while regime-wise evaluation shows MSE reductions of 7.7% and 8.1% under high-wind and high-turbulence conditions. These results demonstrate improved adaptability and forecasting accuracy under heterogeneous offshore operating conditions."
+ },
+ {
+  "buscado": "Regime-Aware Gated Ensemble for Monthly Temperature Forecasting in Nineveh Governorate",
+  "titulo": "Regime-Aware Gated Ensemble for Monthly Temperature Forecasting in Nineveh Governorate",
+  "anio": 2026,
+  "doi": "https://doi.org/10.19139/soic-2310-5070-3852",
+  "id": "https://openalex.org/W7172402520",
+  "venue": "Statistics Optimization & Information Computing",
+  "autores": [
+   "Ziadoon Mohand Khaleel",
+   "Safa Jawad Abed",
+   "Jalal Abdulkareem Sultan",
+   "Noor Marwan Ahmeed"
+  ],
+  "resumen": "Accurate monthly temperature forecasting is important for planning in semi-arid regions, where agricultural scheduling, energy management, and heat-risk preparedness depend on reliable seasonal outlooks. This study develops a regime-aware forecasting framework for monthly maximum (MAX) and minimum (MIN) temperature prediction in Nineveh Governorate, Iraq, across four sites: Al-Hamdaniah, Baaj, Mosul, and Rabiaa. Forecasting is formulated as a mixture-of-experts problem in which three complementary experts SARIMA, a stacking ensemble (ARIMA + LSTM + tree-based learner), and a reverse hybrid (LSTM→SARIMA) are combined through a gating network. The gate assigns horizon-dependent weights using regime-relevant diagnostics computed from historical data only, together with a forecast-horizon indicator. To avoid temporal leakage, the framework employs chronological train/validation/test splitting, validation-origin training for the gate, and multi-origin rolling evaluation over an 18-month forecasting horizon. The results show that SARIMA is the strongest practical model on average for MAX series, whereas ETS (Holt–Winters exponential smoothing) is highly competitive for MIN series. The proposed gated model yields modest but repeatable improvements over a simple equal-weight ensemble in several site–series cases, with statistical support in a subset of comparisons. Overall, the findings support a practical forecasting workflow in which strong seasonal statistical baselines serve as default models, while regime-aware gating improves robustness when model suitability varies across conditions."
+ },
+ {
+  "buscado": "Beyond Hard Sharing: Efficient Multi-Task Speech-to-Text Modeling with Supervised Mixture of Experts",
+  "titulo": "Beyond Hard Sharing: Efficient Multi-Task Speech-to-Text Modeling with Supervised Mixture of Experts",
+  "anio": 2025,
+  "doi": "https://doi.org/10.21437/interspeech.2025-643",
+  "id": "https://openalex.org/W4415433893",
+  "venue": "Interspeech (USB)",
+  "autores": [
+   "Hojun Jin",
+   "Eunsoo Hong",
+   "Ziwon Hyung",
+   "Sungjun Lim",
+   "Seungjin Lee",
+   "Keunseok Cho"
+  ],
+  "resumen": "Hard-parameter sharing is a common strategy to train a single model jointly across diverse tasks. However, this often leads to task interference, impeding overall model performance. To address the issue, we propose a simple yet effective Supervised Mixture of Experts (S-MoE). Unlike traditional Mixture of Experts models, S-MoE eliminates the need for training gating functions by utilizing special guiding tokens to route each task to its designated expert. By assigning each task to a separate feedforward network, S-MoE overcomes the limitations of hard-parameter sharing. We further apply S-MoE to a speech-to-text model, enabling the model to process mixed-bandwidth input while jointly performing automatic speech recognition (ASR) and speech translation (ST). Experimental results demonstrate the effectiveness of the proposed S-MoE, achieving a 6.35% relative improvement in Word Error Rate (WER) when applied to both the encoder and decoder."
+ },
+ {
+  "buscado": "DESIRE-ME: Domain-Enhanced Supervised Information Retrieval Using Mixture-of-Experts",
+  "titulo": "DESIRE-ME: Domain-Enhanced Supervised Information Retrieval Using Mixture-of-Experts",
+  "anio": 2024,
+  "doi": "https://doi.org/10.1007/978-3-031-56060-6_8",
+  "id": "https://openalex.org/W4392887224",
+  "venue": "Lecture notes in computer science",
+  "autores": [
+   "Pranav Kasela",
+   "Gabriella Pasi",
+   "Raffaele Perego",
+   "Nicola Tonellotto"
+  ],
+  "resumen": null
+ },
+ {
+  "buscado": "Hierarchical Mixtures of Experts and the EM Algorithm",
+  "titulo": "Hierarchical Mixtures of Experts and the EM Algorithm",
+  "anio": 1994,
+  "doi": "https://doi.org/10.1162/neco.1994.6.2.181",
+  "id": "https://openalex.org/W2025653905",
+  "venue": "Neural Computation",
+  "autores": [
+   "Michael I. Jordan",
+   "Robert A. Jacobs"
+  ],
+  "resumen": "We present a tree-structured architecture for supervised learning. The statistical model underlying the architecture is a hierarchical mixture model in which both the mixture coefficients and the mixture components are generalized linear models (GLIM's). Learning is treated as a maximum likelihood problem; in particular, we present an Expectation-Maximization (EM) algorithm for adjusting the parameters of the architecture. We also develop an on-line learning algorithm in which the parameters are updated incrementally. Comparative simulation results are presented in the robot dynamics domain."
+ }
+]
