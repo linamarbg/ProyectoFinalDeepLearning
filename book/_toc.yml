@@ -36,23 +36,36 @@ parts:
       - file: e2/complementos
       - file: e2/fichas
       - file: e2/reproducibilidad
-  - caption: Entregable 3
+  - caption: "Entregable 3: resumen, correcciones y selección"
     chapters:
       - file: e3/resumen
       - file: e3/correcciones
+      - file: e3/semillas_10
       - file: e3/seleccion
+  - caption: "Entregable 3: modelo original"
+    chapters:
       - file: e3/diseno
       - file: e3/novedad
       - file: e3/lipschitz
       - file: e3/design_log
       - file: e3/implementacion
       - file: e3/procedencia
-      - file: e3/validacion
+  - caption: "Entregable 3: validación y evaluación ampliada"
+    chapters:
       - file: e3/estandar
       - file: e3/protocolo
+      - file: e3/validacion
+      - file: e3/conjuntos_adicionales
       - file: e3/evaluacion
-      - file: e3/tabla_maestra
+      - file: e3/incertidumbre
+  - caption: "Entregable 3: producción y reproducibilidad"
+    chapters:
+      - file: e3/artefactos
+      - file: e3/model_card
+      - file: e3/data_statement
+      - file: e3/dashboard
       - file: e3/determinismo
+      - file: e3/tabla_maestra
       - file: e3/declaracion
   - caption: Anexos
     chapters:

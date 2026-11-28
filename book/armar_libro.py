@@ -54,6 +54,12 @@ PAGINAS = {
     "e3/tabla_maestra.md": "experiments/tabla_maestra.md",
     "e3/determinismo.md": "experiments/determinismo.md",
     "e3/declaracion.md": "book/paginas/declaracion_e3.md",
+    "e3/conjuntos_adicionales.md": "preregistro/conjuntos_adicionales.md",
+    "e3/semillas_10.md": "resultados/semillas_e3/comparacion_10/resumen.md",
+    "e3/model_card.md": "MODEL_CARD.md",
+    "e3/data_statement.md": "DATA_STATEMENT.md",
+    "e3/artefactos.md": "artifacts/README.md",
+    "e3/dashboard.md": "dashboard/README.md",
 }
 
 
@@ -180,6 +186,8 @@ cada bloque tiene su propia mediana. En AUC, la referencia es la persistencia, c
 
 
 def armar() -> None:
+    # La tabla maestra se recalcula con los archivos de la rama antes de copiarla.
+    subprocess.run([sys.executable, str(RAIZ / "experiments" / "tabla_maestra.py")], check=True, capture_output=True)
     if FUENTE.exists():
         shutil.rmtree(FUENTE)
     FUENTE.mkdir()

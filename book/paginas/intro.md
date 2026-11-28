@@ -10,7 +10,7 @@ une un municipio de origen con una central mayorista. Los datos son los microdat
 de 2018 a 2025. El objetivo es `y_reg = log1p(tasa_t1 / base8)`: el abastecimiento de la semana
 siguiente frente a su nivel de las últimas ocho semanas. Una interrupción es `y_reg < ln(1,5)`.
 
-El Entregable 1 fija el nivel mínimo de desempeño (el *baseline*) que cualquier modelo más complejo
+El libro reúne los tres entregables. El Entregable 1 fija el nivel mínimo de desempeño (el *baseline*) que cualquier modelo más complejo
 deberá superar. Para eso, el libro:
 
 1. define el problema y analiza los datos (capítulos 1 y 2);
@@ -32,11 +32,14 @@ deberá superar. Para eso, el libro:
 | 4. Diseño experimental | Preregistro cerrado el 2026-11-13, antes de evaluar 2025 |
 | 5. Resultados e inferencia | Cerrada: corrida definitiva (8 semillas) y comparación preregistrada sobre 2025 |
 | Entregable 2 | Benchmark del Top 10 de la literatura con preregistro v2 (parte «Entregable 2», estructura A.4 del enunciado) |
+| Entregable 3 | Modelo original (mezcla de expertos con compuerta supervisada), validación con la regla R3, conjuntos adicionales, artefactos ONNX y dashboard. El estado de cada parte está en «Entregable 3: resumen y estado» |
 
 **Resultado en una línea.** Las tres redes son equivalentes entre sí y superan a todas las referencias. El
 baseline es la CNN, y un modelo avanzado debe bajar su MAE al menos en el margen preregistrado δ (capítulo 5).
 El Entregable 2 pone a prueba esa cota con diez arquitecturas de la literatura; su resumen abre la parte
-«Entregable 2».
+«Entregable 2». El Entregable 3 propone un modelo original que ataca la limitación encontrada en el E2:
+el error es mayor en las semanas de interrupción. Lo somete a la regla R3 contra los 15 rivales; sus
+cuatro partes siguen los bloques del enunciado.
 
 Ninguna cifra del libro se escribe a mano: cada una sale de un archivo de resultados del
 repositorio, y el texto dice cuál.

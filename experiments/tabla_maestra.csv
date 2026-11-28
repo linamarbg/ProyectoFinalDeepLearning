@@ -15,10 +15,10 @@ E2-6,E2,Robustez a perturbaciones e importancia de variables,SIPSA-A,resultados/
 E2-7,E2,Sensibilidad sin la variable nacional,SIPSA-A,resultados/sensibilidad_sin_nacional/metricas_por_corrida.csv,hecho,9,3,3,Tesla T4,5ec4157
 E2-8,E2,Réplica del TFT en Electricity,Electricity,resultados/replica_electricity/replica_s1.json,hecho,1,,1,Tesla T4,
 E2-9,E2,Limitación: error en semanas de interrupción frente al resto,SIPSA-A,resultados/piloto_limitacion_e2.json,hecho,,,,,
-E3-1,E3,Desarrollo del modelo original y ablaciones (k1 a k3),SIPSA-A,resultados/original_desarrollo.csv,pendiente,,,,,
-E3-2,E3,"Tasa de aprendizaje del modelo original (k4, semilla 0)",SIPSA-A,resultados/original_tasa.csv,pendiente,,,,,
+E3-1,E3,Desarrollo del modelo original y ablaciones (k1 a k3),SIPSA-A,resultados/original_desarrollo.csv,hecho,45,3,5,Apple M5 (MPS),1ce88f9
+E3-2,E3,"Tasa de aprendizaje del modelo original (k4, semilla 0)",SIPSA-A,resultados/original_tasa.csv,hecho,3,1,1,Apple M5 (MPS),1ce88f9
 E3-3,E3,Corrida definitiva del modelo original en 2025,SIPSA-A,estadistica/resultados_e3/metricas_por_corrida.csv,pendiente,,,,,
-E3-4,E3,Conjunto adicional ILINet,ILINet,resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv,pendiente,,,,,
+E3-4,E3,Conjunto adicional ILINet,ILINet,resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv,hecho,150,15,10,Tesla T4,31123c3
 E3-5,E3,Conjunto adicional M4,M4,resultados/conjuntos_adicionales/m4/metricas_por_corrida.csv,pendiente,,,,,
 E3-6,E3,Conjunto adicional Dominick,Dominick,resultados/conjuntos_adicionales/dominick/metricas_por_corrida.csv,pendiente,,,,,
-E3-7,E3,Conformal adaptativo y calibración de los intervalos,SIPSA-A,estadistica/resultados_e3_incertidumbre/conformal_por_corrida.csv,pendiente,,,,,
+E3-7,E3,Conformal adaptativo y calibración de los intervalos,SIPSA-A,estadistica/resultados_e3_incertidumbre/conformal_por_corrida.csv,hecho,240,15,8,,

@@ -351,6 +351,17 @@ def pagina_resumen() -> str:
         (f"Etiqueta `{ETIQUETA}`", etiqueta_existe()),
         ("Corridas del original en 2025", (R3 / "global.json").exists()),
         *[(f"Corridas en {nom}", (ADICIONALES / c / "metricas_por_corrida.csv").exists()) for c, nom in CONJUNTOS.items()],
+        ("Semillas 9 y 10 de los rivales y análisis con diez", (RAIZ / "resultados" / "semillas_e3" / "comparacion_10" / "resumen.md").exists()),
+        ("Desarrollo del original (k1 a k3) y λ fijado", (RAIZ / "resultados" / "original_desarrollo.csv").exists()),
+        ("Tasa del original elegida en k4", (RAIZ / "resultados" / "original_tasa.csv").exists()),
+        ("Matriz de novedad", (EXP / "novedad.md").exists()),
+        ("Artefactos ONNX de los rivales y tabla de costo", (RAIZ / "resultados" / "costo_inferencia.csv").exists()),
+        ("Ficha del modelo y declaración de datos", (RAIZ / "MODEL_CARD.md").exists() and (RAIZ / "DATA_STATEMENT.md").exists()),
+        ("Dashboard en Dash", (RAIZ / "app.py").exists()),
+        ("Dashboard desplegado en Render (URL pública)", False),
+        ("CI, Docker, licencia y CITATION", all((RAIZ / f).exists() for f in (".github/workflows/pruebas.yml", "Dockerfile", "LICENSE", "CITATION.cff"))),
+        ("DOI de Zenodo", "doi:" in (RAIZ / "CITATION.cff").read_text().lower() if (RAIZ / "CITATION.cff").exists() else False),
+        ("Declaración de autoría firmada", False),
     ]
     lin = ["# Entregable 3: resumen y estado", "",
            "El resumen ejecutivo, con sus cifras, se escribe cuando estén las corridas confirmatorias. Mientras "
@@ -565,8 +576,45 @@ def pagina_seleccion() -> str:
     return "\n".join(lin) + "\n"
 
 
+# --- Incertidumbre y costo (evaluación ampliada) ---------------------------------------------------
+
+INCERT = RAIZ / "estadistica" / "resultados_e3_incertidumbre"
+
+
+def pagina_incertidumbre() -> str:
+    lin = ["# Incertidumbre, calibración y costo", "",
+           "Los intervalos conformales en línea y la calibración salen de `estadistica/incertidumbre_e3.py`, con las "
+           "predicciones de 2025 ya registradas (semillas 1 a 8). El costo de inferencia sale de "
+           "`src/costo_artefactos.py`, con los artefactos ONNX medidos en la misma CPU. Nada de esto reentrena ni "
+           "elige modelos.", ""]
+    c = INCERT / "conformal_resumen.csv"
+    if c.exists():
+        t = pd.read_csv(c)
+        t = t[t["variante"] == "adaptativa"].sort_values("ancho_total")
+        lin += ["## Intervalos conformales adaptativos al 90 %", "",
+                "| Modelo | Cobertura | En interrupción | En el resto | Ancho medio |", "| --- | --- | --- | --- | --- |"]
+        lin += [f"| {nombre(r.modelo)} | {n(r.cobertura_total, 3)} | {n(r.cobertura_interrupcion, 3)} | "
+                f"{n(r.cobertura_resto, 3)} | {n(r.ancho_total, 3)} |" for r in t.itertuples()]
+        lin += ["", f"Fuente: `{rel(c)}`.", ""]
+    else:
+        lin += [PENDIENTE.format(rel(c)), ""]
+    k = RAIZ / "resultados" / "costo_inferencia.csv"
+    if k.exists():
+        t = pd.read_csv(k).sort_values("mae_2025_exportado")
+        lin += ["## Costo de inferencia", "",
+                "| Modelo | MAE 2025 (semilla 1) | Parámetros | MFLOPs por observación | ms por muestra (p50 / p95) | Memoria pico (MB) |",
+                "| --- | --- | --- | --- | --- | --- |"]
+        lin += [f"| {nombre(r.modelo)} | {n(r.mae_2025_exportado)} | {miles(r.parametros)} | {n(r.mflops_por_observacion, 2)} | "
+                f"{n(r.ms_lote_1_mediana, 3)} / {n(r.ms_lote_1_p95, 3)} | {n(r.memoria_pico_mb_lote_512, 0)} |" for r in t.itertuples()]
+        lin += ["", f"Fuente: `{rel(k)}`. N-BEATS se sirve en INT8: su TOST semanal frente a δ da equivalencia.", ""]
+    else:
+        lin += [PENDIENTE.format(rel(k)), ""]
+    return "\n".join(lin)
+
+
 def paginas() -> dict[str, str]:
     return {
+        "e3/incertidumbre.md": pagina_incertidumbre(),
         "e3/seleccion.md": pagina_seleccion(),
         "e3/correcciones.md": pagina_correcciones(),
         "e3/resumen.md": pagina_resumen(),
