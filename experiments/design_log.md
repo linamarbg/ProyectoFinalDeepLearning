@@ -17,3 +17,24 @@ declara en el informe.
 Las variantes 2 y 3 son las ablaciones preregistradas. No eligen el diseño, pero se corren en el mismo
 desarrollo para tener la referencia. Si hace falta ajustar λ, las variantes nuevas (por ejemplo,
 λ ∈ {0,1; 1}) cuentan dentro del tope.
+
+## Regla para fijar λ (anotada el 2026-11-28 a las 04:00, con el desarrollo en curso)
+
+Se anota antes de terminar las 45 corridas. A esa hora ya se habían visto las de las semillas 1 y 2,
+y se declara. La regla solo usa k1 a k3:
+
+1. Para cada bloque k y semilla s se calcula la diferencia pareada d = MAE(original) − MAE(ablación),
+   frente a `fija` y frente a `sin_regimen`. Son 15 pares por ablación.
+2. **Se mantiene λ = 0,5** si, frente a cada una de las dos ablaciones, la media de d es negativa en
+   los 15 pares y en al menos 2 de los 3 bloques.
+3. Si no se cumple, se corren dos variantes más, λ = 0,1 y λ = 1, con las mismas semillas y bloques
+   (Nd pasa de 3 a 5). Se elige el λ de menor MAE medio en k1 a k3; si hay empate a 4 decimales, se
+   queda λ = 0,5.
+
+Es una regla de diseño, no una prueba confirmatoria: la confirmación es la regla R3 en 2025.
+
+**Dispositivo.** El desarrollo corre en la GPU de un Apple M5 (MPS), que no es reproducible bit a bit
+(`experiments/determinismo.md`). Solo decide λ.
+
+`python experiments/bitacora_desarrollo.py RESULTADOS.csv` arma la tabla y aplica la regla, a partir del
+CSV del desarrollo (una fila por variante, bloque y semilla, con la columna `mae`).
