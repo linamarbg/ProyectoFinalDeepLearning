@@ -1,0 +1,24 @@
+id,entregable,pregunta,datos,archivo,estado,filas,modelos,semillas,gpu,commits
+E1-1,E1,"Búsqueda de hiperparámetros de MLP, LSTM y CNN",SIPSA-A,resultados/busqueda_resultados.csv,hecho,63,4,,Tesla T4,27281cf
+E1-2,E1,"Arquitectura del MLP, fase 1 (anchos y profundidades)",SIPSA-A,resultados/arquitectura_mlp_fase1.csv,hecho,1000,,1,Tesla T4,1dfcf96
+E1-3,E1,"Arquitectura del MLP, fase 2",SIPSA-A,resultados/arquitectura_mlp_fase2.csv,hecho,105,,5,Tesla T4,1dfcf96
+E1-4,E1,Tasa de aprendizaje del MLP elegido,SIPSA-A,resultados/arquitectura_mlp_tasa.csv,hecho,3,,1,Tesla T4,1dfcf96
+E1-5,E1,Piloto: varianza entre semillas y número de ejecuciones,SIPSA-A,resultados/piloto_metricas_por_corrida.csv,hecho,20,4,5,Tesla T4,9ae367b
+E1-6,E1,Referencias ingenuas en validación,SIPSA-A,resultados/referencias_validacion.csv,hecho,25,5,,,
+E1-7,E1,Corrida definitiva en 2025 de los modelos del E1,SIPSA-A,resultados/definitiva_metricas_por_corrida.csv,hecho,32,4,8,Tesla T4,e56750d
+E2-1,E2,Tasa de aprendizaje de los modelos publicados,SIPSA-A,resultados/publicados_tasa.csv,hecho,30,10,1,Tesla T4,"bd7f0dc, ee59915"
+E2-2,E2,Corrida definitiva en 2025 de los 15 modelos,SIPSA-A,estadistica/resultados_e2/metricas_por_corrida.csv,hecho,123,18,9,,
+E2-3,E2,"Error por segmentos (mercado, régimen, corredores nuevos)",SIPSA-A,resultados/exploratorios_e2/segmentos.csv,hecho,684,18,,,
+E2-4,E2,Intervalos conformales por bloques semanales,SIPSA-A,resultados/exploratorios_e2/conforme_por_corrida.csv,hecho,288,3,8,,
+E2-5,E2,Costo y frente de Pareto,SIPSA-A,resultados/exploratorios_e2/costo_pareto.csv,hecho,15,15,,,
+E2-6,E2,Robustez a perturbaciones e importancia de variables,SIPSA-A,resultados/robustez_e2/robustez_interpretabilidad.csv,hecho,486,3,3,,
+E2-7,E2,Sensibilidad sin la variable nacional,SIPSA-A,resultados/sensibilidad_sin_nacional/metricas_por_corrida.csv,hecho,9,3,3,Tesla T4,5ec4157
+E2-8,E2,Réplica del TFT en Electricity,Electricity,resultados/replica_electricity/replica_s1.json,hecho,1,,1,Tesla T4,
+E2-9,E2,Limitación: error en semanas de interrupción frente al resto,SIPSA-A,resultados/piloto_limitacion_e2.json,hecho,,,,,
+E3-1,E3,Desarrollo del modelo original y ablaciones (k1 a k3),SIPSA-A,resultados/original_desarrollo.csv,pendiente,,,,,
+E3-2,E3,"Tasa de aprendizaje del modelo original (k4, semilla 0)",SIPSA-A,resultados/original_tasa.csv,pendiente,,,,,
+E3-3,E3,Corrida definitiva del modelo original en 2025,SIPSA-A,estadistica/resultados_e3/metricas_por_corrida.csv,pendiente,,,,,
+E3-4,E3,Conjunto adicional ILINet,ILINet,resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv,pendiente,,,,,
+E3-5,E3,Conjunto adicional M4,M4,resultados/conjuntos_adicionales/m4/metricas_por_corrida.csv,pendiente,,,,,
+E3-6,E3,Conjunto adicional Dominick,Dominick,resultados/conjuntos_adicionales/dominick/metricas_por_corrida.csv,pendiente,,,,,
+E3-7,E3,Conformal adaptativo y calibración de los intervalos,SIPSA-A,estadistica/resultados_e3_incertidumbre/conformal_por_corrida.csv,pendiente,,,,,
