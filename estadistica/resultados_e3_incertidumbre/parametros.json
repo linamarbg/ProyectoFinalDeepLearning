@@ -1,0 +1,39 @@
+{
+  "alfa": 0.1,
+  "gamma": 0.005,
+  "semanas_arranque": 8,
+  "niveles": [
+    0.5,
+    0.8,
+    0.9,
+    0.95
+  ],
+  "semillas": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "modelos": [
+    "cnn",
+    "dlinear",
+    "gru",
+    "itransformer",
+    "lineal",
+    "lstm",
+    "mlp",
+    "mlp_e2",
+    "nbeats",
+    "nhits",
+    "patchtst",
+    "rnn",
+    "tcn",
+    "tft",
+    "transformer"
+  ],
+  "nota": "Intervalos causales con residuos de semanas previas de 2025; no reentrena ni elige modelos."
+}
