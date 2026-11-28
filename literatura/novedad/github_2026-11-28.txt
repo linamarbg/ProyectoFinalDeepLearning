@@ -1,0 +1,21 @@
+== mixture of experts food supply: 0
+== mixture of experts supply disruption forecasting: 0
+== supervised gating mixture of experts time series: 0
+== regime mixture of experts forecasting: 6
+   NarraN-0714/R3-MoE | Regime-Routed Residual Mixture of Experts for Multimodal Bitcoin Realized Volatility Forec
+   JunyiYe/rg-resmoe | [ICAIF 2026] Regime-Gated Residual Mixture-of-Experts for Cross-Sectional Volatility Forec
+   chirindaopensource/regime_gated_residual_mixture_of_experts_for_cross_sectional_volatility_forecasting | End-to-end PyTorch cross-sectional volatility forecasting pipeline reproducing Ye and Bord
+   Archish77/Weather-Regime-Aware-Mixture-of-Experts-Transformer-for-Multi-Horizon-Solar-PV-Power-Forecasting- | 
+   DevPatel433/Regime-Aware-Financial-Forecasting-RA-FFM- | A multimodal, regime-aware financial foundation model that combines self-supervised cross-
+   PRAMODA1621/HybridLSTM | Adaptive solar power forecasting using a Mixture-of-Experts model combining Physics, ARIMA
+== SIPSA abastecimiento: 7
+   camilomolinaguerrero-sudo/ml-sipsa-abastecimiento | Entregable 1 ML: interrupciones en corredores de abastecimiento de alimentos (SIPSA-A, DAN
+   JuanDavidgm2026/SIPSA-PASTO | Respaldo reproducible de datos SIPSA-DANE para investigación econométrica sobre precios y 
+   calastrar/tablero-sipsaa | Tablero interactivo del Sistema de Abastecimiento de Alimentos SIPSA_A entre 2018 y 2026 (
+   bonilladavid5d-netizen/sipsa-food-price-forecasting | Pronóstico mensual de precios mayoristas de alimentos en Colombia con datos SIPSA: ingenie
+   camilomolinaguerrero-sudo/Entregable3MachineLearningProject | Proyecto final ML: interrupciones en corredores de abastecimiento (SIPSA) y modelo origina
+   camilomolinaguerrero-sudo/ml-sipsa-dashboard | Entregable 2 ML: dashboard en Dash/Plotly (contexto, EDA y modelos base) sobre interrupcio
+   camilomolinaguerrero-sudo/Entregable2MachineLearningProject | Entregable 2 · Machine Learning (Doctorado en Ingeniería): 140 modelos con validación anid
+== SIPSA forecasting: 2
+   bonilladavid5d-netizen/sipsa-food-price-forecasting | Pronóstico mensual de precios mayoristas de alimentos en Colombia con datos SIPSA: ingenie
+   JohanGB/NowMarket | Precios mayoristas mensuales del SIPSA (DANE) para Bogotá: temporada y pronóstico con rang

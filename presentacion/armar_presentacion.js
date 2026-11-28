@@ -215,6 +215,21 @@ lista(s, ["Fuente: Jacobs et al. (1991), mezcla adaptativa de expertos locales",
           "Cambio: la compuerta aprende del régimen observado, no solo del error",
           "Implementación propia desde la fórmula (src/modelo_original.py)"], { x: 8.4, y: 4.4, w: 4.4, h: 2.3, fontSize: 15 });
 
+// 8b. Novedad ----------------------------------------------------------------------------------------
+s = contenido("Lo nuevo es la pérdida, no la mezcla de expertos", "Modelo original",
+  "experiments/novedad.md: búsqueda del 2026-11-28 en OpenAlex, arXiv y OpenAIRE, 7 cadenas, citación y GitHub. Repetir antes de la entrega.");
+const filasNov = [["Trabajo", "Qué hace", "Diferencia"],
+  ["Jacobs et al. (1991) — fuente", "Mezcla de expertos; compuerta aprendida solo del error", "Función de pérdida"],
+  ["Lim et al. (2021) — paper guía, TFT", "Atención y selección de variables, sin regímenes", "Mecanismo"],
+  ["Wang et al. (2026) — WL-MoE", "Etiquetas débiles de clustering, solo en una primera etapa", "Pérdida y entrenamiento"],
+  ["Ye y Borde (2026); Li et al. (2026)", "Régimen como entrada o como cluster no supervisado", "Función de pérdida"],
+  ["Este trabajo", "Compuerta supervisada con el régimen observado de t+1 durante todo el entrenamiento", "—"]];
+s.addTable(filasNov.map((f, i) => f.map(t => ({ text: t, options: i === 0 ? { bold: true, color: "FFFFFF", fill: { color: HEX.verde } }
+  : (i === filasNov.length - 1 ? { bold: true, fill: { color: HEX.claro } } : {}) }))),
+  { x: 0.6, y: 1.4, w: 12.1, colW: [3.6, 5.8, 2.7], fontSize: 14, color: HEX.texto, rowH: 0.55, border: { type: "solid", pt: 0.5, color: HEX.rejilla } });
+texto(s, [{ text: "Declaración: ", options: { bold: true } }, { text: "no se encontraron estudios que pronostiquen el abastecimiento de alimentos con una mezcla de expertos cuya compuerta se supervise con el régimen de interrupción del objetivo. La contribución es acotada: las mezclas por régimen son un área muy activa en 2025–2026." }],
+      { x: 0.6, y: 5.1, w: 12.1, h: 1.4, fontSize: 15 });
+
 // 9. Demostración ------------------------------------------------------------------------------------
 s = contenido("Garantía formal: la red completa es Lipschitz", "Modelo original",
   "Demostración en experiments/lipschitz.md: lema de la convolución causal, cota de la representación, expertos y compuerta. Verificación numérica en las pruebas.");
