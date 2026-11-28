@@ -21,3 +21,17 @@ corrida con diferencia máxima de `exportar.TOLERANCIA` en y_reg; si no, la carp
 Las pruebas con datos sintéticos están en `src/pruebas/test_exportar.py`.
 
 Todavía no hay carpetas: la corrida definitiva del modelo original no se ha hecho.
+
+## ONNX, latencia y FLOPs
+
+`python src/exportar_onnx.py artifacts/original_s<semilla>` agrega `modelo.onnx` a la carpeta, con el
+lote como eje dinámico y opset 18. Las entradas son `x`, `covariables` y `categoricas`; la salida es
+`y_reg`. Antes de guardarlo compara ONNX Runtime con PyTorch, con tolerancia de 1e-4. Después escribe
+en `metadata.json`, en la clave `onnx`:
+
+- el hash del ONNX y la verificación;
+- los FLOPs por observación, que en el modelo de tamaño real (128 canales, ventana de 52) son unos
+  10,4 millones;
+- la latencia en CPU con un hilo, de PyTorch y de ONNX Runtime, con lotes de 1 y 512.
+
+Las pruebas están en `src/pruebas/test_exportar_onnx.py`.
