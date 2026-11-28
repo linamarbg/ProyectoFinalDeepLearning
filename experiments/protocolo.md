@@ -30,7 +30,7 @@ El de `experiments/estandar.md` (profundidad teórica), con 12 semillas por mode
 - **Fuente (transferido):** mezcla de expertos con compuerta, de Jacobs, R. A., Jordan, M. I.,
   Nowlan, S. J. y Hinton, G. E. (1991). Adaptive mixtures of local experts. *Neural Computation*,
   3(1), 79-87. https://doi.org/10.1162/neco.1991.3.1.79. Las modificaciones algorítmicas se detallan
-  en `experiments/procedencia.md` *(por escribir con Lina)*. La principal es que la compuerta recibe
+  en `experiments/procedencia.md` (borrador de Camilo, por revisar con Lina). La principal es que la compuerta recibe
   supervisión del régimen observado (`y_reg < ln 1,5`) además de la pérdida de pronóstico.
 - **Limitación que ataca (L):** la del paper guía, cuantificada en el piloto del E2: el error en semanas
   de interrupción es de 1,20 a 1,26 veces el del resto en TFT, PatchTST y N-BEATS. A eso se suman los
@@ -45,7 +45,10 @@ El de `experiments/estandar.md` (profundidad teórica), con 12 semillas por mode
   3. Con la compuerta fija en 0,5 (sin régimen), la ventaja desaparece. Es la ablación principal.
   4. La compuerta discrimina las semanas de interrupción mejor que el azar (AUC > 0,5 con IC).
 - **Propiedad demostrada:** cota de Lipschitz del modelo respecto de la entrada, con sus supuestos y
-  su verificación numérica (cociente máximo sobre pares de entradas).
+  su verificación numérica (cociente máximo sobre pares de entradas), en `experiments/lipschitz.md`.
+- **Implementación:** `src/modelo_original.py` y corridas en `src/original_e3.py`. El peso λ de la
+  supervisión de la compuerta quedó en 0,5 el 2026-11-28, con el desarrollo en k1 a k3
+  (`experiments/design_log.md`).
 - **Disciplina de diseño:** bitácora `experiments/design_log.md` con cada variante, su MAE en el
   desarrollo y la decisión. Tope de variantes: **Nd ≤ 10**. El número real se declara.
 - **Criterio de éxito y fracaso (D5):** el de R3 de la sección 7. Si no se cumple, el veredicto es «no
