@@ -1,0 +1,53 @@
+{
+  "m4_semanal": {
+    "series": 359,
+    "incluidas": 286,
+    "motivos": {
+      "incluida": 286,
+      "menos de 300 semanas": 73
+    },
+    "largo_min": 356,
+    "largo_mediana": 1100.0,
+    "largo_max": 2610,
+    "semanas_incluidas": 363258,
+    "frac_ceros_media": 0.0,
+    "faltantes": 0
+  },
+  "dominick": {
+    "series": 115704,
+    "incluidas": 2000,
+    "motivos": {
+      "menos de 300 semanas": 98599,
+      "fuera de la muestra": 9776,
+      "valores negativos": 5329,
+      "incluida": 2000
+    },
+    "largo_min": 301,
+    "largo_mediana": 393.0,
+    "largo_max": 393,
+    "semanas_incluidas": 729810,
+    "frac_ceros_media": 0.3680023589187915,
+    "faltantes": 0
+  },
+  "ilinet": {
+    "series": 51,
+    "incluidas": 50,
+    "motivos": {
+      "incluida": 50,
+      "menos de 300 semanas": 1
+    },
+    "largo_min": 482,
+    "largo_mediana": 795.0,
+    "largo_max": 795,
+    "semanas_incluidas": 39333,
+    "frac_ceros_media": 0.022568088860570316,
+    "faltantes": 1
+  },
+  "sipsa_entrenamiento": {
+    "series": 4305,
+    "filas": 622244,
+    "semanas_calendario": 352,
+    "filas_por_serie_mediana": 85.0,
+    "frac_objetivo_cero_o_faltante": 0.1756915293679007
+  }
+}

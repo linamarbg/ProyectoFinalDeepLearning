@@ -1,0 +1,360 @@
+serie,largo,faltantes,frac_ceros,negativos,motivo,incluida
+T1,2192,0,0.0,False,,True
+T2,1723,0,0.0,False,,True
+T3,2191,0,0.0,False,,True
+T4,2610,0,0.0,False,,True
+T5,1616,0,0.0,False,,True
+T6,1615,0,0.0,False,,True
+T7,1616,0,0.0,False,,True
+T8,1636,0,0.0,False,,True
+T9,1616,0,0.0,False,,True
+T10,947,0,0.0,False,,True
+T11,947,0,0.0,False,,True
+T12,470,0,0.0,False,,True
+T13,734,0,0.0,False,,True
+T14,734,0,0.0,False,,True
+T15,734,0,0.0,False,,True
+T16,734,0,0.0,False,,True
+T17,734,0,0.0,False,,True
+T18,734,0,0.0,False,,True
+T19,1615,0,0.0,False,,True
+T20,1615,0,0.0,False,,True
+T21,1615,0,0.0,False,,True
+T22,1620,0,0.0,False,,True
+T23,1615,0,0.0,False,,True
+T24,1615,0,0.0,False,,True
+T25,1615,0,0.0,False,,True
+T26,1615,0,0.0,False,,True
+T27,1615,0,0.0,False,,True
+T28,1615,0,0.0,False,,True
+T29,1615,0,0.0,False,,True
+T30,1615,0,0.0,False,,True
+T31,1615,0,0.0,False,,True
+T32,1616,0,0.0,False,,True
+T33,1616,0,0.0,False,,True
+T34,1636,0,0.0,False,,True
+T35,1616,0,0.0,False,,True
+T36,947,0,0.0,False,,True
+T37,522,0,0.0,False,,True
+T38,523,0,0.0,False,,True
+T39,1525,0,0.0,False,,True
+T40,1525,0,0.0,False,,True
+T41,1030,0,0.0,False,,True
+T42,1030,0,0.0,False,,True
+T43,1030,0,0.0,False,,True
+T44,1525,0,0.0,False,,True
+T45,1296,0,0.0,False,,True
+T46,1028,0,0.0,False,,True
+T47,1296,0,0.0,False,,True
+T48,1306,0,0.0,False,,True
+T49,1019,0,0.0,False,,True
+T50,1019,0,0.0,False,,True
+T51,1037,0,0.0,False,,True
+T52,1038,0,0.0,False,,True
+T53,1220,0,0.0,False,,True
+T54,837,0,0.0,False,,True
+T55,1620,0,0.0,False,,True
+T56,1141,0,0.0,False,,True
+T57,378,0,0.0,False,,True
+T58,674,0,0.0,False,,True
+T59,356,0,0.0,False,,True
+T60,2297,0,0.0,False,,True
+T61,1718,0,0.0,False,,True
+T62,2192,0,0.0,False,,True
+T63,2192,0,0.0,False,,True
+T64,2191,0,0.0,False,,True
+T65,2191,0,0.0,False,,True
+T66,2191,0,0.0,False,,True
+T67,1324,0,0.0,False,,True
+T68,666,0,0.0,False,,True
+T69,517,0,0.0,False,,True
+T70,497,0,0.0,False,,True
+T71,500,0,0.0,False,,True
+T72,500,0,0.0,False,,True
+T73,500,0,0.0,False,,True
+T74,734,0,0.0,False,,True
+T75,734,0,0.0,False,,True
+T76,260,0,0.0,False,menos de 300 semanas,False
+T77,734,0,0.0,False,,True
+T78,734,0,0.0,False,,True
+T79,734,0,0.0,False,,True
+T80,734,0,0.0,False,,True
+T81,734,0,0.0,False,,True
+T82,1364,0,0.0,False,,True
+T83,497,0,0.0,False,,True
+T84,497,0,0.0,False,,True
+T85,734,0,0.0,False,,True
+T86,734,0,0.0,False,,True
+T87,392,0,0.0,False,,True
+T88,2296,0,0.0,False,,True
+T89,1057,0,0.0,False,,True
+T90,1057,0,0.0,False,,True
+T91,2296,0,0.0,False,,True
+T92,2296,0,0.0,False,,True
+T93,657,0,0.0,False,,True
+T94,288,0,0.0,False,menos de 300 semanas,False
+T95,288,0,0.0,False,menos de 300 semanas,False
+T96,2296,0,0.0,False,,True
+T97,2296,0,0.0,False,,True
+T98,2296,0,0.0,False,,True
+T99,2296,0,0.0,False,,True
+T100,2296,0,0.0,False,,True
+T101,392,0,0.0,False,,True
+T102,2296,0,0.0,False,,True
+T103,2296,0,0.0,False,,True
+T104,392,0,0.0,False,,True
+T105,2296,0,0.0,False,,True
+T106,657,0,0.0,False,,True
+T107,2296,0,0.0,False,,True
+T108,2296,0,0.0,False,,True
+T109,2296,0,0.0,False,,True
+T110,392,0,0.0,False,,True
+T111,392,0,0.0,False,,True
+T112,2296,0,0.0,False,,True
+T113,1057,0,0.0,False,,True
+T114,1057,0,0.0,False,,True
+T115,2296,0,0.0,False,,True
+T116,2296,0,0.0,False,,True
+T117,862,0,0.0,False,,True
+T118,657,0,0.0,False,,True
+T119,288,0,0.0,False,menos de 300 semanas,False
+T120,288,0,0.0,False,menos de 300 semanas,False
+T121,2296,0,0.0,False,,True
+T122,2296,0,0.0,False,,True
+T123,2296,0,0.0,False,,True
+T124,2296,0,0.0,False,,True
+T125,2296,0,0.0,False,,True
+T126,392,0,0.0,False,,True
+T127,2296,0,0.0,False,,True
+T128,2296,0,0.0,False,,True
+T129,392,0,0.0,False,,True
+T130,2296,0,0.0,False,,True
+T131,657,0,0.0,False,,True
+T132,2296,0,0.0,False,,True
+T133,2296,0,0.0,False,,True
+T134,2296,0,0.0,False,,True
+T135,392,0,0.0,False,,True
+T136,392,0,0.0,False,,True
+T137,1657,0,0.0,False,,True
+T138,1057,0,0.0,False,,True
+T139,1057,0,0.0,False,,True
+T140,1657,0,0.0,False,,True
+T141,1657,0,0.0,False,,True
+T142,862,0,0.0,False,,True
+T143,1057,0,0.0,False,,True
+T144,953,0,0.0,False,,True
+T145,953,0,0.0,False,,True
+T146,1657,0,0.0,False,,True
+T147,1657,0,0.0,False,,True
+T148,1657,0,0.0,False,,True
+T149,1657,0,0.0,False,,True
+T150,1657,0,0.0,False,,True
+T151,1657,0,0.0,False,,True
+T152,1657,0,0.0,False,,True
+T153,1657,0,0.0,False,,True
+T154,1057,0,0.0,False,,True
+T155,1057,0,0.0,False,,True
+T156,1657,0,0.0,False,,True
+T157,1057,0,0.0,False,,True
+T158,1657,0,0.0,False,,True
+T159,1657,0,0.0,False,,True
+T160,1657,0,0.0,False,,True
+T161,1057,0,0.0,False,,True
+T162,1057,0,0.0,False,,True
+T163,392,0,0.0,False,,True
+T164,1657,0,0.0,False,,True
+T165,1057,0,0.0,False,,True
+T166,1057,0,0.0,False,,True
+T167,1657,0,0.0,False,,True
+T168,1657,0,0.0,False,,True
+T169,862,0,0.0,False,,True
+T170,1657,0,0.0,False,,True
+T171,657,0,0.0,False,,True
+T172,2296,0,0.0,False,,True
+T173,657,0,0.0,False,,True
+T174,392,0,0.0,False,,True
+T175,1657,0,0.0,False,,True
+T176,1657,0,0.0,False,,True
+T177,1657,0,0.0,False,,True
+T178,392,0,0.0,False,,True
+T179,1657,0,0.0,False,,True
+T180,657,0,0.0,False,,True
+T181,1657,0,0.0,False,,True
+T182,392,0,0.0,False,,True
+T183,1657,0,0.0,False,,True
+T184,1657,0,0.0,False,,True
+T185,1657,0,0.0,False,,True
+T186,392,0,0.0,False,,True
+T187,837,0,0.0,False,,True
+T188,837,0,0.0,False,,True
+T189,837,0,0.0,False,,True
+T190,837,0,0.0,False,,True
+T191,837,0,0.0,False,,True
+T192,837,0,0.0,False,,True
+T193,837,0,0.0,False,,True
+T194,837,0,0.0,False,,True
+T195,837,0,0.0,False,,True
+T196,837,0,0.0,False,,True
+T197,837,0,0.0,False,,True
+T198,837,0,0.0,False,,True
+T199,837,0,0.0,False,,True
+T200,837,0,0.0,False,,True
+T201,837,0,0.0,False,,True
+T202,837,0,0.0,False,,True
+T203,837,0,0.0,False,,True
+T204,1311,0,0.0,False,,True
+T205,947,0,0.0,False,,True
+T206,947,0,0.0,False,,True
+T207,947,0,0.0,False,,True
+T208,947,0,0.0,False,,True
+T209,947,0,0.0,False,,True
+T210,947,0,0.0,False,,True
+T211,947,0,0.0,False,,True
+T212,947,0,0.0,False,,True
+T213,947,0,0.0,False,,True
+T214,947,0,0.0,False,,True
+T215,947,0,0.0,False,,True
+T216,947,0,0.0,False,,True
+T217,459,0,0.0,False,,True
+T218,470,0,0.0,False,,True
+T219,591,0,0.0,False,,True
+T220,445,0,0.0,False,,True
+T221,1100,0,0.0,False,,True
+T222,1100,0,0.0,False,,True
+T223,1220,0,0.0,False,,True
+T224,2609,0,0.0,False,,True
+T225,1615,0,0.0,False,,True
+T226,1615,0,0.0,False,,True
+T227,1615,0,0.0,False,,True
+T228,1620,0,0.0,False,,True
+T229,1615,0,0.0,False,,True
+T230,1615,0,0.0,False,,True
+T231,1615,0,0.0,False,,True
+T232,1615,0,0.0,False,,True
+T233,1615,0,0.0,False,,True
+T234,1615,0,0.0,False,,True
+T235,1615,0,0.0,False,,True
+T236,1615,0,0.0,False,,True
+T237,1616,0,0.0,False,,True
+T238,1615,0,0.0,False,,True
+T239,1615,0,0.0,False,,True
+T240,1616,0,0.0,False,,True
+T241,1616,0,0.0,False,,True
+T242,1616,0,0.0,False,,True
+T243,1636,0,0.0,False,,True
+T244,1636,0,0.0,False,,True
+T245,1616,0,0.0,False,,True
+T246,1616,0,0.0,False,,True
+T247,1616,0,0.0,False,,True
+T248,2192,0,0.0,False,,True
+T249,2192,0,0.0,False,,True
+T250,2191,0,0.0,False,,True
+T251,1926,0,0.0,False,,True
+T252,2191,0,0.0,False,,True
+T253,1887,0,0.0,False,,True
+T254,1324,0,0.0,False,,True
+T255,734,0,0.0,False,,True
+T256,734,0,0.0,False,,True
+T257,734,0,0.0,False,,True
+T258,734,0,0.0,False,,True
+T259,734,0,0.0,False,,True
+T260,734,0,0.0,False,,True
+T261,734,0,0.0,False,,True
+T262,734,0,0.0,False,,True
+T263,288,0,0.0,False,menos de 300 semanas,False
+T264,288,0,0.0,False,menos de 300 semanas,False
+T265,392,0,0.0,False,,True
+T266,392,0,0.0,False,,True
+T267,288,0,0.0,False,menos de 300 semanas,False
+T268,392,0,0.0,False,,True
+T269,392,0,0.0,False,,True
+T270,953,0,0.0,False,,True
+T271,953,0,0.0,False,,True
+T272,392,0,0.0,False,,True
+T273,1461,0,0.0,False,,True
+T274,392,0,0.0,False,,True
+T275,1057,0,0.0,False,,True
+T276,392,0,0.0,False,,True
+T277,1657,0,0.0,False,,True
+T278,392,0,0.0,False,,True
+T279,1057,0,0.0,False,,True
+T280,1657,0,0.0,False,,True
+T281,837,0,0.0,False,,True
+T282,837,0,0.0,False,,True
+T283,837,0,0.0,False,,True
+T284,947,0,0.0,False,,True
+T285,947,0,0.0,False,,True
+T286,947,0,0.0,False,,True
+T287,947,0,0.0,False,,True
+T288,947,0,0.0,False,,True
+T289,1100,0,0.0,False,,True
+T290,1100,0,0.0,False,,True
+T291,1220,0,0.0,False,,True
+T292,1220,0,0.0,False,,True
+T293,1220,0,0.0,False,,True
+T294,1220,0,0.0,False,,True
+T295,93,0,0.0,False,menos de 300 semanas,False
+T296,93,0,0.0,False,menos de 300 semanas,False
+T297,93,0,0.0,False,menos de 300 semanas,False
+T298,93,0,0.0,False,menos de 300 semanas,False
+T299,93,0,0.0,False,menos de 300 semanas,False
+T300,93,0,0.0,False,menos de 300 semanas,False
+T301,93,0,0.0,False,menos de 300 semanas,False
+T302,93,0,0.0,False,menos de 300 semanas,False
+T303,93,0,0.0,False,menos de 300 semanas,False
+T304,93,0,0.0,False,menos de 300 semanas,False
+T305,93,0,0.0,False,menos de 300 semanas,False
+T306,93,0,0.0,False,menos de 300 semanas,False
+T307,93,0,0.0,False,menos de 300 semanas,False
+T308,93,0,0.0,False,menos de 300 semanas,False
+T309,93,0,0.0,False,menos de 300 semanas,False
+T310,93,0,0.0,False,menos de 300 semanas,False
+T311,93,0,0.0,False,menos de 300 semanas,False
+T312,93,0,0.0,False,menos de 300 semanas,False
+T313,93,0,0.0,False,menos de 300 semanas,False
+T314,93,0,0.0,False,menos de 300 semanas,False
+T315,93,0,0.0,False,menos de 300 semanas,False
+T316,93,0,0.0,False,menos de 300 semanas,False
+T317,93,0,0.0,False,menos de 300 semanas,False
+T318,93,0,0.0,False,menos de 300 semanas,False
+T319,93,0,0.0,False,menos de 300 semanas,False
+T320,93,0,0.0,False,menos de 300 semanas,False
+T321,93,0,0.0,False,menos de 300 semanas,False
+T322,93,0,0.0,False,menos de 300 semanas,False
+T323,93,0,0.0,False,menos de 300 semanas,False
+T324,93,0,0.0,False,menos de 300 semanas,False
+T325,93,0,0.0,False,menos de 300 semanas,False
+T326,93,0,0.0,False,menos de 300 semanas,False
+T327,93,0,0.0,False,menos de 300 semanas,False
+T328,93,0,0.0,False,menos de 300 semanas,False
+T329,93,0,0.0,False,menos de 300 semanas,False
+T330,93,0,0.0,False,menos de 300 semanas,False
+T331,93,0,0.0,False,menos de 300 semanas,False
+T332,93,0,0.0,False,menos de 300 semanas,False
+T333,93,0,0.0,False,menos de 300 semanas,False
+T334,93,0,0.0,False,menos de 300 semanas,False
+T335,93,0,0.0,False,menos de 300 semanas,False
+T336,93,0,0.0,False,menos de 300 semanas,False
+T337,93,0,0.0,False,menos de 300 semanas,False
+T338,93,0,0.0,False,menos de 300 semanas,False
+T339,93,0,0.0,False,menos de 300 semanas,False
+T340,93,0,0.0,False,menos de 300 semanas,False
+T341,93,0,0.0,False,menos de 300 semanas,False
+T342,93,0,0.0,False,menos de 300 semanas,False
+T343,93,0,0.0,False,menos de 300 semanas,False
+T344,93,0,0.0,False,menos de 300 semanas,False
+T345,93,0,0.0,False,menos de 300 semanas,False
+T346,93,0,0.0,False,menos de 300 semanas,False
+T347,93,0,0.0,False,menos de 300 semanas,False
+T348,93,0,0.0,False,menos de 300 semanas,False
+T349,93,0,0.0,False,menos de 300 semanas,False
+T350,93,0,0.0,False,menos de 300 semanas,False
+T351,93,0,0.0,False,menos de 300 semanas,False
+T352,93,0,0.0,False,menos de 300 semanas,False
+T353,93,0,0.0,False,menos de 300 semanas,False
+T354,93,0,0.0,False,menos de 300 semanas,False
+T355,93,0,0.0,False,menos de 300 semanas,False
+T356,93,0,0.0,False,menos de 300 semanas,False
+T357,93,0,0.0,False,menos de 300 semanas,False
+T358,93,0,0.0,False,menos de 300 semanas,False
+T359,93,0,0.0,False,menos de 300 semanas,False
