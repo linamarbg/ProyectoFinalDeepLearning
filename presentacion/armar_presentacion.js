@@ -58,10 +58,12 @@ pres.defineSlideMaster({
   slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: HEX.gris },
 });
 
+const GUION = JSON.parse(fs.readFileSync(path.join(__dirname, "guion.json"), "utf8"));
 function contenido(titulo, seccion, notas) {
   const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: seccion });
   s.addText(titulo, { placeholder: "title" });
-  if (notas) s.addNotes(notas);
+  const g = GUION[titulo] || notas;
+  if (g) s.addNotes(g);
   return s;
 }
 function texto(s, runs, o) { s.addText(runs, { isTextBox: true, fontSize: 16, color: HEX.texto, valign: "top", margin: 0.05, ...o }); }
@@ -89,6 +91,19 @@ s.addText("¿Cuánto alimento llegará la próxima semana a cada central mayoris
 s.addText("Pronóstico del abastecimiento semanal con microdatos SIPSA-A y un modelo de mezcla por régimen\n"
   + "Lina Margarita Buelvas y Camilo Molina Guerrero · Deep Learning, doctorado en ingeniería · noviembre de 2026", { placeholder: "body" });
 s.addNotes("20 minutos: problema y EDA (2), benchmark y demo (3), modelo original (5), validación (6), conclusiones (2).");
+
+// 1b. Agenda -----------------------------------------------------------------------------------------
+s = contenido("Agenda: veinte minutos en cinco bloques", "Apertura");
+[["2 min", "Problema, datos y EDA"], ["3 min", "Benchmark, mejores configuraciones y demo en vivo"],
+ ["5 min", "Modelo original: limitación, mecanismo, novedad y demostración"],
+ ["6 min", "Validación estadística y evaluación ampliada"], ["2 min", "Conclusiones, limitaciones y trabajo futuro"]]
+  .forEach(([m, b], i) => {
+    const y = 1.5 + i * 1.0;
+    s.addShape(pres.shapes.OVAL, { x: 0.8, y, w: 0.7, h: 0.7, fill: { color: HEX.verde }, line: { color: HEX.verde }, objectName: `bloque-${i + 1}` });
+    texto(s, String(i + 1), { x: 0.8, y: y + 0.12, w: 0.7, h: 0.45, fontSize: 18, bold: true, color: "FFFFFF", align: "center" });
+    texto(s, [{ text: b, options: { bold: true } }], { x: 1.75, y: y + 0.12, w: 8.5, h: 0.5, fontSize: 20 });
+    texto(s, m, { x: 10.6, y: y + 0.12, w: 1.6, h: 0.5, fontSize: 18, color: HEX.gris, align: "right" });
+  });
 
 // 2. Problema -----------------------------------------------------------------------------------------
 pres.addSection({ title: "Problema y datos" });
@@ -122,6 +137,17 @@ lista(s, [
   `Fuerza de la estacionalidad: ${num(D.fuerza_estacional, 2)}; se modela con seno y coseno de la semana`,
   "Desplazamiento fuerte entre el inicio y el final del entrenamiento: por eso la validación es de origen móvil",
 ], { x: 8.2, y: 1.6, w: 4.6, h: 4.9, fontSize: 15 });
+
+// 3b. Una ruta ----------------------------------------------------------------------------------------
+s = contenido("Así se ve una ruta: caídas abruptas sobre una base estable", "Problema y datos");
+const figEj = path.join(__dirname, "..", "eda", "figuras", "series_corredores_ejemplo.png");
+if (fs.existsSync(figEj)) {
+  s.addImage({ path: figEj, x: 0.6, y: 1.35, w: 9.2, h: 9.2 * 891 / 1635, altText: "Series de ejemplo de corredores con sus semanas de interrupción" });
+  texto(s, "Fuente: eda/figuras/series_corredores_ejemplo.png (capítulo 2 del libro)", { x: 0.6, y: 6.5, w: 9.2, h: 0.35, fontSize: 11, color: HEX.gris });
+}
+lista(s, ["Cada ruta tiene su propio nivel: por eso el objetivo es la razón frente a su promedio de 8 semanas",
+          "Las interrupciones son caídas de un golpe, no tendencias",
+          "La pregunta para el modelo: ¿la semana siguiente es normal o se cae?"], { x: 10.1, y: 1.5, w: 2.7, h: 5.0, fontSize: 15 });
 
 // 4. Benchmark ----------------------------------------------------------------------------------------
 pres.addSection({ title: "Benchmark y demostración" });
@@ -312,11 +338,62 @@ lista(s, ["Cobertura en semanas de interrupción: " + (D.conformal ? `${pct(D.co
 
 // 14. Conclusiones ------------------------------------------------------------------------------------
 pres.addSection({ title: "Cierre" });
+s = contenido("Conclusiones, limitaciones y trabajo futuro", "Cierre");
+const cols = [
+  ["Conclusiones", HEX.verde, [
+    "Los 15 modelos publicados y del E1 empatan en error: las diferencias son menores que δ",
+    "Todos fallan más en las semanas de interrupción",
+    "El modelo original ataca esa limitación con una compuerta supervisada, trazable a Jacobs et al. (1991) y con garantía formal",
+    D.r3 ? (D.r3.r3_principal ? "R3 verificada en el panel SIPSA" : "R3 no se verifica: el original no supera a todos los rivales por más de δ") : "Superioridad (R3): pendiente de la definitiva"]],
+  ["Limitaciones", HEX.rojo, [
+    "2025 ya se usó como prueba en un curso anterior",
+    "Desarrollo y definitiva del original en MPS: no reproducibles bit a bit",
+    "Solo corredores regulares; nada sobre rutas esporádicas",
+    "Búsqueda de novedad sin Scopus, WoS ni IEEE"]],
+  ["Trabajo futuro", HEX.gris, [
+    "Horizontes de más de una semana y pronóstico por cuantiles",
+    "Compuerta con más de dos regímenes (caída parcial, recuperación)",
+    "Validar en los tres conjuntos adicionales y con datos de 2026",
+    "Llevar la alerta de interrupción a un tablero operativo"]],
+];
+cols.forEach(([t0, color, items], i) => {
+  const x = 0.6 + i * 4.15;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.4, w: 3.9, h: 5.3, fill: { color: HEX.claro }, line: { color: HEX.claro }, rectRadius: 0.12, objectName: `col-${t0}` });
+  texto(s, t0, { x: x + 0.25, y: 1.55, w: 3.4, h: 0.5, fontSize: 20, bold: true, color });
+  lista(s, items, { x: x + 0.2, y: 2.15, w: 3.5, h: 4.4, fontSize: 14 });
+});
+
 s = pres.addSlide({ masterName: "SECCION", sectionTitle: "Cierre" });
-s.addText("Conclusiones, limitaciones y trabajo futuro", { placeholder: "title" });
-s.addText("Los modelos publicados empatan en error y fallan más en las interrupciones; el modelo original ataca esa "
-  + "limitación con un mecanismo trazable a la literatura y una garantía formal. Su superioridad se decide con R3.", { placeholder: "body" });
-s.addNotes("2 minutos. Limitaciones: 2025 ya se usó en un curso previo; desarrollo y definitiva en MPS (no bit a bit); corredores regulares solamente. Trabajo futuro: horizontes mayores, más conjuntos, cuantiles.");
+s.addText("Gracias. Preguntas", { placeholder: "title" });
+s.addText("Libro: camilomolinaguerrero-sudo.github.io/proyecto-final-dl-libro\nRepositorio: github.com/linamarbg/ProyectoFinalDeepLearning\nDashboard: URL de Render pendiente", { placeholder: "body" });
+s.addNotes(GUION["Gracias. Preguntas"] || "");
+
+// 15. Respaldo para preguntas ------------------------------------------------------------------------
+pres.addSection({ title: "Respaldo" });
+s = contenido("Respaldo: variantes probadas y control de la selección", "Respaldo");
+lista(s, [
+  "Nd = 3: el original y dos ablaciones preregistradas (compuerta fija en 0,5 y λ = 0); tope declarado Nd ≤ 10",
+  "Todas en k1–k3 con 5 semillas; k4 solo eligió la tasa (semilla 0); 2025 se evaluó una vez por semilla",
+  "La regla para λ se escribió antes de terminar el desarrollo, y se declaró que ya se habían visto 2 de 5 semillas",
+  "Protocolo con la etiqueta protocolo-e3 antes de la definitiva; Holm sobre los 15 contrastes",
+], { x: 0.6, y: 1.5, w: 12.1, h: 5.0, fontSize: 17 });
+
+s = contenido("Respaldo: diferencia mínima detectable y potencia", "Respaldo");
+if (D.potencia) {
+  cifra(s, num(D.potencia.mde_con_10, 4), "diferencia mínima detectable con 10 semillas, α ajustado por Holm", 0.6, 1.5, 4.0);
+  cifra(s, num(D.potencia.delta, 4), "margen δ preregistrado (1 % del MAE de la mediana)", 4.75, 1.5, 4.0);
+  cifra(s, D.potencia.potencia_conjunta_con_12 > 0.999 ? "> 99,9 %" : pct(D.potencia.potencia_conjunta_con_12, 1), "potencia conjunta para detectar δ en los 15 contrastes con 12 semillas", 8.9, 1.5, 3.8);
+}
+lista(s, ["Con esa potencia, un «no superior» no es falta de semillas: las diferencias reales son menores que δ",
+          "Si se usan 10 semillas comunes con los rivales, se declara como desviación"], { x: 0.6, y: 3.8, w: 12.1, h: 2.6, fontSize: 17 });
+
+s = contenido("Respaldo: ¿qué supuesto de la demostración se viola en los datos?", "Respaldo");
+lista(s, [
+  "La cota se demuestra en ℝ: vale aunque los canales observado e iniciado sean 0/1",
+  "Supone el modelo en evaluación (dropout = identidad) y una bola de radio R_z acotada: las entradas reales tienen colas (atípicos en ~2 % de las filas)",
+  "Los embeddings categóricos no son continuos: la cota trata su norma máxima como constante",
+  "Es una cota holgada: garantiza continuidad, no robustez práctica; las pruebas lo verifican numéricamente",
+], { x: 0.6, y: 1.5, w: 12.1, h: 5.0, fontSize: 17 });
 
 (async () => {
   await pres.writeFile({ fileName: SALIDA });

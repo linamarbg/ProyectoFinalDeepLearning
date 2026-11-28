@@ -4,15 +4,15 @@
     "general": "eda/resultados/general_resultados.json (árbol de trabajo)",
     "series": "eda/resultados/series_resultados.json (árbol de trabajo)",
     "limitacion": "resultados/piloto_limitacion_e2.json (árbol de trabajo)",
-    "benchmark": "resultados/semillas_e3/comparacion_10/tabla_por_modelo.csv (origin/lina/semillas-e3)",
-    "costo": "resultados/costo_inferencia.csv (origin/camilo/artefactos-todos)",
-    "desarrollo": "resultados/original_desarrollo.csv (origin/camilo/modelo-original)",
-    "tasa": "resultados/original_tasa.csv (origin/camilo/modelo-original)",
+    "benchmark": "resultados/semillas_e3/comparacion_10/tabla_por_modelo.csv (árbol de trabajo)",
+    "costo": "resultados/costo_inferencia.csv (árbol de trabajo)",
+    "desarrollo": "resultados/original_desarrollo.csv (árbol de trabajo)",
+    "tasa": "resultados/original_tasa.csv (árbol de trabajo)",
     "potencia": "experiments/potencia_e3.json (árbol de trabajo)",
-    "conformal": "estadistica/resultados_e3_incertidumbre/conformal_resumen.csv (origin/camilo/incertidumbre-e3)",
+    "conformal": "estadistica/resultados_e3_incertidumbre/conformal_resumen.csv (árbol de trabajo)",
     "r3": "estadistica/resultados_e3/global.json (pendiente)",
     "original_2025": "/Users/cjmolina/proyecto_dl_corridas/original_def/resultados/metricas_por_corrida.csv (carpeta local)",
-    "ilinet": "resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv (origin/lina/semillas-e3)"
+    "ilinet": "resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv (árbol de trabajo)"
   },
   "panel": {
     "filas": 744921,
