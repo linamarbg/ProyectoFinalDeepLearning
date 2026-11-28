@@ -23,7 +23,7 @@ import pandas as pd
 
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from capitulo_e2 import NOMBRE, miles, n, p, s  # noqa: E402
+from capitulo_e2 import NOMBRE, miles, n, nombre, p, s  # noqa: E402
 
 EXP = RAIZ / "experiments"
 POTENCIA = EXP / "potencia_e3.json"
@@ -361,8 +361,114 @@ def pagina_resumen() -> str:
     return "\n".join(lin)
 
 
+# --- Bloque A: correcciones del E2 ---------------------------------------------------------------
+
+E2_ANTES = RAIZ / "estadistica" / "resultados_e2"
+E2_DESPUES = RAIZ / "resultados" / "semillas_e3" / "comparacion_10"
+AUDITORIA = RAIZ / "auditoria" / "resultados" / "auditoria_fuga.json"
+
+# Una fila por corrección. Las observaciones son de los autores: el docente revisa el proyecto al final,
+# así que no hubo retroalimentación del E2 antes de esta entrega. Columnas del enunciado: observación,
+# acción, ubicación, evidencia e impacto. El impacto con cifras sale de la tabla de antes y después.
+CORRECCIONES = [
+    ("Inferencia (tabla C): el E2 usó 8 semillas por modelo, y el análisis de potencia del E3 (`experiments/potencia_e3.json`) pide más.",
+     "Se corrieron las semillas 9 y 10 de los 15 modelos y se repitió el análisis del E2 con 10.",
+     "Esta página, tabla de antes y después", "`resultados/semillas_e3/comparacion_10/`",
+     "Ver la tabla de antes y después: MAE, posición y decisión de cada contraste."),
+    ("Inferencia: el modelo mixto no anidaba la semilla en el modelo.",
+     "Semilla anidada en el modelo y lectura de la condición (iv) sin atribuirla solo al año (PR #19).",
+     "Capítulo del E2, efectos mixtos", "`estadistica/resultados_e2_complementos/mixto_varianza.csv`",
+     "Contrastes recalculados en `mixto_contrastes.csv`, en la misma carpeta."),
+    ("Inferencia: la t corregida de Nadeau y Bengio era opcional y podía faltar sin aviso.",
+     "Es obligatoria en el análisis del E3, que también exige el mismo conjunto de semillas en todos los modelos (PR #21).",
+     "Validación (e3/validacion)", "`estadistica/ejecutar_e3.py`, `exigir_semillas`",
+     "Solo afecta al E3; si falta una alternativa, la condición 6 queda como no evaluada."),
+    ("Inferencia: el p del bootstrap se calculaba como k/B y podía dar 0.",
+     "Se usa (k + 1)/(B + 1) (PR #21).", "Validación (e3/validacion)", "`estadistica/ejecutar_e3.py`",
+     "Cada p cambia en menos de 1/(B + 1) y ya no puede ser 0."),
+    ("Fuga de información: había que repetir la auditoría antes de congelar.",
+     "Se reutiliza la batería de la sección 10 del E2 sobre el mismo panel.", "Anexo de auditoría",
+     "`auditoria/resultados/auditoria_fuga.json`", "{auditoria}"),
+    ("Determinismo: no estaba documentado qué se fija y qué no es determinista.",
+     "Página de determinismo y semillas, con la variación entre semillas (PR #29).", "e3/determinismo",
+     "`experiments/determinismo.md`", "Documental; no cambia cifras."),
+    ("Calibración e incertidumbre: los intervalos solo cubrían los tres mejores modelos.",
+     "Intervalos conformales en línea de los 15 modelos, en versión de partición y adaptativa, y su curva de calibración (PR #27).",
+     "Evaluación ampliada", "`estadistica/resultados_e3_incertidumbre/`",
+     "Cobertura al 90 % entre 0,902 y 0,903 en los 15 modelos."),
+]
+
+
+def _auditoria() -> str:
+    a = json_o_none(AUDITORIA)
+    if a is None:
+        return PENDIENTE.format(rel(AUDITORIA))
+    pruebas = {k: v for k, v in a.items() if isinstance(v, dict) and isinstance(v.get("ok"), bool)}
+    fallan = [k.replace("_", " ") for k, v in pruebas.items() if not v["ok"]]
+    return (f"Aprueban {len(pruebas) - len(fallan)} de {len(pruebas)}"
+            + (f"; no aprueba: {', '.join(fallan)}, declarado en el anexo." if fallan else "."))
+
+
+def seccion_antes_despues() -> list[str]:
+    antes, despues = E2_ANTES / "tabla_por_modelo.csv", E2_DESPUES / "tabla_por_modelo.csv"
+    if not despues.exists():
+        return [PENDIENTE.format(rel(despues))]
+    a, d = pd.read_csv(antes), pd.read_csv(despues)
+    redes = a["semillas"] > 1
+    a, d = a[redes].reset_index(drop=True), d[d["semillas"] > 1].reset_index(drop=True)
+    a["pos"], d["pos"] = a["mae_media"].rank(method="min").astype(int), d["mae_media"].rank(method="min").astype(int)
+    t = a.merge(d, on="modelo", suffixes=("_a", "_d")).sort_values("pos_d")
+    lin = ["| Modelo | MAE, 8 semillas | MAE, 10 semillas | Diferencia | Posición antes | Posición después |",
+           "| --- | --- | --- | --- | --- | --- |"]
+    for _, r in t.iterrows():
+        lin.append(f"| {nombre(r['modelo'])} | {n(r['mae_media_a'])} | {n(r['mae_media_d'])} | "
+                   f"{s(r['mae_media_d'] - r['mae_media_a'], 5)} | {r['pos_a']} | {r['pos_d']} |")
+    cambian = t[t["pos_a"] != t["pos_d"]]
+    lin += ["", f"Cambian de posición {len(cambian)} de {len(t)} modelos"
+            + (": " + ", ".join(f"{nombre(m)} ({x} → {y})" for m, x, y in
+                                zip(cambian["modelo"], cambian["pos_a"], cambian["pos_d"])) if len(cambian) else "")
+            + f". La mayor diferencia absoluta de MAE es {n((t['mae_media_d'] - t['mae_media_a']).abs().max(), 5)}, "
+            f"frente a δ = 0,0032.", ""]
+    for fam, archivo in [("F1, frente a la CNN", "familia_f1_frente_cnn.csv"),
+                         ("F2, frente a la mediana", "familia_f2_frente_mediana.csv")]:
+        fa, fd = pd.read_csv(E2_ANTES / archivo), pd.read_csv(E2_DESPUES / archivo)
+        u = fa[["modelo", "decision"]].merge(fd[["modelo", "decision"]], on="modelo", suffixes=("_a", "_d"))
+        dif = u[u["decision_a"] != u["decision_d"]]
+        lin.append(f"- **{fam}:** cambia la decisión en {len(dif)} de {len(u)} contrastes"
+                   + (": " + "; ".join(f"{nombre(m)}, de «{x}» a «{y}»" for m, x, y in
+                                       zip(dif["modelo"], dif["decision_a"], dif["decision_d"])) if len(dif) else "")
+                   + ".")
+    return lin + [""]
+
+
+def pagina_correcciones() -> str:
+    lin = ["# Bloque A: correcciones del Entregable 2", "",
+           "El docente revisa el proyecto completo al final, así que no hubo retroalimentación del E2 antes de "
+           "esta entrega. Esta tabla registra las correcciones que identificamos nosotros al revisar el E2, con "
+           "las columnas que pide el enunciado. Si llegan observaciones del docente, cada una entra como una "
+           "fila más.", "",
+           "## Trazabilidad", "",
+           "| Observación | Acción | Ubicación en el libro | Evidencia | Impacto en los resultados |",
+           "| --- | --- | --- | --- | --- |"]
+    for obs, accion, ubicacion, evidencia, impacto in CORRECCIONES:
+        impacto = impacto.format(auditoria=_auditoria()) if "{auditoria}" in impacto else impacto
+        lin.append(f"| {obs} | {accion} | {ubicacion} | {evidencia} | {impacto} |")
+    lin += ["", "## Antes y después: 8 frente a 10 semillas", "",
+            f"Antes: `{rel(E2_ANTES)}`. Después: `{rel(E2_DESPUES)}`. Solo redes; las referencias ingenuas "
+            "son deterministas y no cambian.", ""]
+    lin += seccion_antes_despues()
+    lin += ["## Congelamiento de los benchmarks", "",
+            "Al cerrar el bloque A, los resultados de los rivales y de las referencias se congelan con el hash de "
+            "sus archivos y la etiqueta `e3-benchmarks`. "
+            + ("La etiqueta ya existe." if subprocess.run(["git", "-C", str(RAIZ), "rev-parse", "-q", "--verify",
+                                                          "refs/tags/e3-benchmarks"], capture_output=True).returncode == 0
+               else "*Pendiente: la etiqueta `e3-benchmarks` todavía no existe.*"), ""]
+    return "\n".join(lin)
+
+
 def paginas() -> dict[str, str]:
     return {
+        "e3/correcciones.md": pagina_correcciones(),
         "e3/resumen.md": pagina_resumen(),
         "e3/diseno.md": pagina_diseno(),
         "e3/implementacion.md": pagina_implementacion(),

@@ -39,6 +39,7 @@ parts:
   - caption: Entregable 3
     chapters:
       - file: e3/resumen
+      - file: e3/correcciones
       - file: e3/diseno
       - file: e3/lipschitz
       - file: e3/design_log
