@@ -1,0 +1,8 @@
+# Dependencias de la app (app.py, pages/, dashboard/): solo inferencia en CPU, sin torch.
+# El entrenamiento y la preparación de datos usan requirements.txt.
+dash==3.2.0
+plotly==7.2.0
+numpy==2.4.6
+pandas==2.2.3
+onnxruntime==1.32.0
+gunicorn==27.0.1
