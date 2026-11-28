@@ -25,5 +25,6 @@ RUN python -m pip install "torch==$(grep -E '^torch==' requirements.txt | cut -d
     && python -m pip install -r requirements.txt pytest==9.2.0
 
 COPY . .
+RUN if [ -f requirements-app.txt ]; then python -m pip install -r requirements-app.txt; fi
 
-CMD ["python", "-m", "pytest", "-q", "src/pruebas", "estadistica/pruebas", "auditoria/pruebas"]
+CMD ["sh", "-c", "for d in $(find . -type d -name pruebas | sort); do python -m pytest -q $d || exit 1; done"]

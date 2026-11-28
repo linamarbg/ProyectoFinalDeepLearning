@@ -31,12 +31,15 @@ jobs:
           python -m pip install "torch==$(grep -E '^torch==' requirements.txt | cut -d= -f3)" \
             --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt pytest==9.2.0
-      - name: Pruebas de src
-        run: python -m pytest -q src/pruebas
-      - name: Pruebas de estadistica
-        run: python -m pytest -q estadistica/pruebas
-      - name: Pruebas de auditoria
-        run: python -m pytest -q auditoria/pruebas
+          if [ -f requirements-app.txt ]; then python -m pip install -r requirements-app.txt; fi
+      - name: Pruebas de cada carpeta pruebas/ del repositorio
+        # src, estadistica, auditoria y, cuando existan en la rama, experiments y dashboard.
+        run: |
+          for d in $(find . -type d -name pruebas -not -path "./.git/*" | sort); do
+            echo "::group::$d"
+            python -m pytest -q "$d"
+            echo "::endgroup::"
+          done
 
   libro:
     runs-on: ubuntu-latest
