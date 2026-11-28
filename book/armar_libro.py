@@ -52,6 +52,7 @@ PAGINAS = {
     "e3/lipschitz.md": "experiments/lipschitz.md",
     "e3/tabla_maestra.md": "experiments/tabla_maestra.md",
     "e3/determinismo.md": "experiments/determinismo.md",
+    "e3/declaracion.md": "book/paginas/declaracion_e3.md",
 }
 
 
