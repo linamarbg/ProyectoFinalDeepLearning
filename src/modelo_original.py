@@ -34,7 +34,7 @@ from torch import nn
 from modelos import DIM_EMBEDDING, KERNEL_CNN, UNIDADES_CABEZA
 
 UMBRAL_INTERRUPCION = math.log(1.5)   # y_reg < ln 1,5  ⇔  tasa_t1/base8 < 0,5
-PESO_REGIMEN = 0.5                    # λ provisional; se fija en experiments/design_log.md con k1 a k3
+PESO_REGIMEN = 0.5                    # λ fijado el 2026-11-28 con k1 a k3 (experiments/design_log.md)
 NOMBRE = "original"
 
 

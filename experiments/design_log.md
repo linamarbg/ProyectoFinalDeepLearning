@@ -6,13 +6,13 @@ el MAE medio por bloque, la decisión y la fecha, y se anota antes de correr la 
 k4 y 2025 no intervienen en ninguna decisión. El tope es de Nd ≤ 10 variantes, y el número real se
 declara en el informe.
 
-## Punto de partida (sin corridas todavía)
+## Desarrollo (2026-11-28, 45 corridas)
 
 | # | Variante | Cambio frente a la anterior | MAE k1 | MAE k2 | MAE k3 | Decisión | Fecha |
 |---|---|---|---|---|---|---|---|
-| 1 | `original` | CNN del E1 (128 unidades, 3 bloques, *dropout* 0,1) con compuerta supervisada, λ = 0,5, tasa 1e-4 | | | | | |
-| 2 | `fija` | Ablación: compuerta fija en 0,5 | | | | | |
-| 3 | `sin_regimen` | Ablación: λ = 0 (mezcla de Jacobs et al. sin supervisión) | | | | | |
+| 1 | `original` | CNN del E1 (128 unidades, 3 bloques, *dropout* 0,1) con compuerta supervisada, λ = 0,5, tasa 1e-4 | 0,29331 | 0,28890 | 0,28487 | Se mantiene λ = 0,5 (regla de abajo) | 2026-11-28 |
+| 2 | `fija` | Ablación: compuerta fija en 0,5 | 0,29400 | 0,28968 | 0,28572 | Referencia | 2026-11-28 |
+| 3 | `sin_regimen` | Ablación: λ = 0 (mezcla de Jacobs et al. sin supervisión) | 0,29355 | 0,28907 | 0,28500 | Referencia | 2026-11-28 |
 
 Las variantes 2 y 3 son las ablaciones preregistradas. No eligen el diseño, pero se corren en el mismo
 desarrollo para tener la referencia. Si hace falta ajustar λ, las variantes nuevas (por ejemplo,
@@ -38,3 +38,16 @@ Es una regla de diseño, no una prueba confirmatoria: la confirmación es la reg
 
 `python experiments/bitacora_desarrollo.py RESULTADOS.csv` arma la tabla y aplica la regla, a partir del
 CSV del desarrollo (una fila por variante, bloque y semilla, con la columna `mae`).
+
+## Decisión (2026-11-28, 07:30)
+
+Las 45 corridas terminaron. Con la regla de arriba, aplicada por `experiments/bitacora_desarrollo.py`
+sobre `resultados/original_desarrollo.csv`:
+
+- original − `fija`: media de d = −0,00077 en los 15 pares; el original es mejor en los 3 bloques;
+- original − `sin_regimen`: media de d = −0,00018 en los 15 pares; el original es mejor en los 3
+  bloques.
+
+**Se mantiene λ = 0,5.** Nd = 3 (el original y las dos ablaciones); no se corrieron variantes nuevas.
+Las diferencias son de diseño, no confirmatorias, y quedan por debajo de δ = 0,0032. La confirmación es
+la regla R3 en 2025.

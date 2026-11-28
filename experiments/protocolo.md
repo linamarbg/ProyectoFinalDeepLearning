@@ -47,7 +47,8 @@ El de `experiments/estandar.md` (profundidad teórica), con 12 semillas por mode
 - **Propiedad demostrada:** cota de Lipschitz del modelo respecto de la entrada, con sus supuestos y
   su verificación numérica (cociente máximo sobre pares de entradas), en `experiments/lipschitz.md`.
 - **Implementación:** `src/modelo_original.py` y corridas en `src/original_e3.py`. El peso λ de la
-  supervisión de la compuerta es provisional (0,5) y se fija en el desarrollo con k1 a k3.
+  supervisión de la compuerta quedó en 0,5 el 2026-11-28, con el desarrollo en k1 a k3
+  (`experiments/design_log.md`).
 - **Disciplina de diseño:** bitácora `experiments/design_log.md` con cada variante, su MAE en el
   desarrollo y la decisión. Tope de variantes: **Nd ≤ 10**. El número real se declara.
 - **Criterio de éxito y fracaso (D5):** el de R3 de la sección 7. Si no se cumple, el veredicto es «no
