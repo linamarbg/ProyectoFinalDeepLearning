@@ -1,23 +1,27 @@
-"""Exporta el modelo original de la corrida definitiva a `artifacts/` y lo vuelve a cargar.
+"""Exporta los modelos de la corrida definitiva a `artifacts/` y los vuelve a cargar.
 
-Uso, después de `src/original_e3.py definitiva`:
-    python src/exportar.py --salida "$DIR_DRIVE/original_def" --semillas 1-12
+Uso, después de la definitiva de cada modelo:
+    python src/exportar.py --raices R1 R2 ... --modelos original tft cnn ... --semillas 1
 
-No entrena nada ni calcula métricas. Por cada semilla:
+`--raices` son las carpetas de salida de las definitivas (la del E1, las dos del E2 y la del original).
+Cada modelo se busca en todas y debe estar en una sola. Se exporta la semilla 1 de cada modelo, fijada
+de antemano para no elegirla mirando 2025; `--semillas` permite exportar otras. No entrena nada. Por
+cada modelo y semilla:
 
-1. toma los pesos del checkpoint de la segunda etapa (`checkpoints/reentrenamiento/original_p0_s<s>.pt`).
+1. toma los pesos del checkpoint de la segunda etapa (`checkpoints/reentrenamiento/<modelo>_p0_s<s>.pt`).
    Esa etapa no tiene parada temprana, así que los pesos de la última época son los del modelo que
    evaluó 2025;
-2. vuelve a ajustar el `Transformador` con las filas de entrenamiento hasta FIN_TRAIN, igual que
+2. arma el modelo con la misma fábrica de la definitiva (`fabricas_proyecto`, que lee la configuración
+   elegida en validación de los archivos del repositorio);
+3. vuelve a ajustar el `Transformador` con las filas de entrenamiento hasta FIN_TRAIN, igual que
    `correr.preparar_reentrenamiento`. El ajuste es determinista: medianas, medias, desvíos y
    vocabularios ordenados;
-3. escribe `artifacts/original_s<s>/` con `pesos.pt`, `transformador.json` y `metadata.json`;
-4. hace la ida y vuelta: carga la carpeta con `cargar`, pronostica las filas de 2025 y compara con las
-   predicciones que la corrida ya guardó en `resultados/predicciones/prueba/original_s<s>.parquet`. Si
-   la diferencia pasa de `TOLERANCIA`, borra la carpeta y falla.
-
-El paso 4 vuelve a pronosticar 2025, pero solo para comparar con predicciones ya registradas: no
-calcula ni imprime ninguna métrica.
+4. escribe `artifacts/<modelo>_s<s>/` con `pesos.pt`, `transformador.json` y `metadata.json`;
+5. hace la ida y vuelta: carga la carpeta con `cargar`, pronostica las filas de 2025 y compara con las
+   predicciones que la corrida ya guardó en `resultados/predicciones/prueba/<modelo>_s<s>.parquet`. Si
+   la diferencia pasa de `TOLERANCIA`, borra la carpeta y falla. Como pide el bloque B, también
+   reporta el MAE del modelo exportado y su diferencia con el registrado. Es un control de la
+   exportación, no una evaluación nueva: 2025 ya se evaluó en la definitiva.
 
 `cargar` es lo que usa cualquier otro código (el dashboard, la reproducción) para pronosticar con un
 artefacto sin el checkpoint ni el panel de entrenamiento.
@@ -47,7 +51,17 @@ from ventanas import ConjuntoVentanas, Transformador, construir_conjunto
 ARTEFACTOS = RAIZ / "artifacts"
 FORMATO = 1
 TOLERANCIA = 1e-4   # en y_reg; la corrida fue en GPU y la ida y vuelta puede ser en CPU
-CONSTRUCTORES = {"modelo_original.construir_original": construir_original}
+def fabricas_proyecto() -> dict:
+    """Las fábricas de la definitiva de cada modelo: E1, E2 y el original."""
+    from robustez_interpretabilidad import fabricas
+    return {**fabricas(), NOMBRE: construir_original}
+
+
+def _desde_proyecto(dimensiones: dict, modelo: str) -> nn.Module:
+    return fabricas_proyecto()[modelo](dimensiones)
+
+
+CONSTRUCTORES = {"modelo_original.construir_original": construir_original, "proyecto": _desde_proyecto}
 
 
 def _sha256(ruta: Path) -> str:
@@ -162,51 +176,71 @@ def diferencia_maxima(artefacto: Artefacto, p: pd.DataFrame, filas: np.ndarray,
     return float(np.max(np.abs(nueva.loc[ref.index].to_numpy() - ref.to_numpy())))
 
 
-def exportar_semilla(salida: Path, semilla: int, p: pd.DataFrame, destino: Path = ARTEFACTOS,
-                     ventana: int = VENTANA) -> dict:
-    """Exporta una semilla de la definitiva y hace la ida y vuelta contra sus predicciones."""
-    from correr import _filas_prueba
-    from salidas import ruta_predicciones
+def _unico(raices: list[Path], relativa: str) -> Path:
+    candidatos = [Path(r) / relativa for r in raices if (Path(r) / relativa).exists()]
+    if len(candidatos) != 1:
+        raise FileNotFoundError(f"{relativa}: se esperaba en una sola raíz y está en {candidatos}.")
+    return candidatos[0]
 
-    corrida = f"{NOMBRE}_p0_s{semilla}"
-    checkpoint = Path(salida) / "checkpoints" / "reentrenamiento" / f"{corrida}.pt"
+
+def exportar_semilla(raices: list[Path], modelo: str, semilla: int, p: pd.DataFrame,
+                     destino: Path = ARTEFACTOS, ventana: int = VENTANA) -> dict:
+    """Exporta un modelo y una semilla de la definitiva y hace la ida y vuelta contra sus predicciones."""
+    from correr import _filas_prueba
+
+    raices = [Path(r) for r in raices]
+    corrida = f"{modelo}_p0_s{semilla}"
+    checkpoint = _unico(raices, f"checkpoints/reentrenamiento/{corrida}.pt")
+    # Las predicciones se toman de la misma raíz que el checkpoint: otras carpetas pueden tener copias.
+    ruta_ref = checkpoint.parents[2] / "resultados" / "predicciones" / "prueba" / f"{modelo}_s{semilla}.parquet"
     guardado = torch.load(checkpoint, map_location="cpu", weights_only=False)
     if not guardado["estado"]["terminado"]:
-        raise RuntimeError(f"{checkpoint} no terminó: la corrida definitiva de la semilla {semilla} sigue a medias.")
-    referencia = pd.read_parquet(ruta_predicciones(NOMBRE, semilla, salida, "prueba"))
+        raise RuntimeError(f"{checkpoint} no terminó: la definitiva de {modelo}, semilla {semilla}, sigue a medias.")
+    referencia = pd.read_parquet(ruta_ref)
 
     todo_tr, prueba = _filas_prueba(p)
     transformador = Transformador().ajustar(p, todo_tr)
     dimensiones = {"ventana": ventana, "n_canales": len(CANALES),
                    "n_covariables": transformador.covariables(p.iloc[:1]).shape[1],
                    "cardinalidades": transformador.cardinalidades()}
-    modelo = construir_original(dimensiones)
-    modelo.load_state_dict(guardado["modelo"])
+    red = _desde_proyecto(dimensiones, modelo)
+    red.load_state_dict(guardado["modelo"])
     estado = guardado["estado"]
     extra = {
-        "corrida": corrida, "semilla": semilla,
+        "modelo": modelo, "corrida": corrida, "semilla": semilla,
         "entrenamiento": {"config": guardado["config"], "epocas": estado["epoca"],
                           "segundos": estado["segundos"], "sesiones": estado["sesiones"],
                           "filas": len(todo_tr), "semana_objetivo_final": str(FIN_TRAIN.date())},
-        "checkpoint_sha256": _sha256(checkpoint),
-        "predicciones_referencia_sha256": _sha256(ruta_predicciones(NOMBRE, semilla, salida, "prueba")),
+        "checkpoint": {"ruta": f"checkpoints/reentrenamiento/{corrida}.pt", "sha256": _sha256(checkpoint)},
+        "predicciones_referencia_sha256": _sha256(ruta_ref),
     }
     from congelar_prueba import RUTA_HASH
     if RUTA_HASH.exists():
         extra["hash_prueba"] = json.loads(RUTA_HASH.read_text(encoding="utf-8"))["sha256"]
 
-    carpeta = exportar(modelo, transformador, dimensiones, Path(destino) / f"{NOMBRE}_s{semilla}",
-                       "modelo_original.construir_original", {}, extra)
+    carpeta = exportar(red, transformador, dimensiones, Path(destino) / f"{modelo}_s{semilla}",
+                       "proyecto", {"modelo": modelo}, extra)
     try:
-        diferencia = diferencia_maxima(cargar(carpeta), p, prueba, referencia)
+        art = cargar(carpeta)
+        nueva = art.predecir(p, prueba).set_index("fila")["y_pred"]
+        ref = referencia.set_index("fila")
+        if set(ref.index) != set(nueva.index):
+            raise ValueError("El artefacto y la referencia no pronostican las mismas filas.")
+        nueva = nueva.loc[ref.index].to_numpy()
+        diferencia = float(np.max(np.abs(nueva - ref["y_pred"].to_numpy())))
         if not diferencia <= TOLERANCIA:
-            raise RuntimeError(f"Ida y vuelta de la semilla {semilla}: diferencia {diferencia:.2e} > {TOLERANCIA}.")
+            raise RuntimeError(f"Ida y vuelta de {corrida}: diferencia {diferencia:.2e} > {TOLERANCIA}.")
     except Exception:
         shutil.rmtree(carpeta)
         raise
+    y = ref["y_real"].to_numpy()
+    mae_exportado = float(np.mean(np.abs(y - nueva)))
+    mae_registrado = float(np.mean(np.abs(y - ref["y_pred"].to_numpy())))
     metadata = json.loads((carpeta / "metadata.json").read_text(encoding="utf-8"))
     metadata["ida_y_vuelta"] = {"filas": len(referencia), "diferencia_maxima_y": diferencia,
-                                "tolerancia": TOLERANCIA}
+                                "tolerancia": TOLERANCIA, "mae_exportado": mae_exportado,
+                                "mae_registrado": mae_registrado,
+                                "diferencia_mae": mae_exportado - mae_registrado}
     (carpeta / "metadata.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2, default=str),
                                            encoding="utf-8")
     return metadata["ida_y_vuelta"]
@@ -221,8 +255,9 @@ def _semillas(texto: str) -> list[int]:
 
 def main() -> int:
     a = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    a.add_argument("--salida", type=Path, default=SALIDA, help="carpeta de la corrida definitiva")
-    a.add_argument("--semillas", type=_semillas, default=list(range(1, 13)))
+    a.add_argument("--raices", type=Path, nargs="+", default=[SALIDA], help="carpetas de las definitivas")
+    a.add_argument("--modelos", nargs="+", default=[NOMBRE])
+    a.add_argument("--semillas", type=_semillas, default=[1])
     a.add_argument("--destino", type=Path, default=ARTEFACTOS)
     args = a.parse_args()
 
@@ -230,9 +265,11 @@ def main() -> int:
     from datos import cargar_panel
     verificar_hash()
     p = cargar_panel(incluir_prueba=True)
-    for s in args.semillas:
-        r = exportar_semilla(args.salida, s, p, args.destino)
-        print(f"semilla {s}: {r['filas']} filas, diferencia máxima {r['diferencia_maxima_y']:.2e}")
+    for modelo in args.modelos:
+        for s in args.semillas:
+            r = exportar_semilla(args.raices, modelo, s, p, args.destino)
+            print(f"{modelo} s{s}: diferencia máxima {r['diferencia_maxima_y']:.2e}, "
+                  f"MAE exportado − registrado {r['diferencia_mae']:+.2e}", flush=True)
     return 0
 
 
