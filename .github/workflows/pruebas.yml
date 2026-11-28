@@ -1,0 +1,79 @@
+# Pruebas y construcción del libro en cada push y en cada pull request.
+# torch se instala desde el índice de CPU de PyTorch para no bajar las bibliotecas de CUDA; la versión es
+# la de requirements.txt. Ninguna prueba lee 2025 ni el panel real: las de src/pruebas/test_panel_real.py
+# se saltan solas cuando no está datos/.
+name: pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==$(grep -E '^torch==' requirements.txt | cut -d= -f3)" \
+            --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt pytest==9.2.0
+          if [ -f requirements-app.txt ]; then python -m pip install -r requirements-app.txt; fi
+      - name: Pruebas de cada carpeta pruebas/ del repositorio
+        # src, estadistica, auditoria y, cuando existan en la rama, experiments y dashboard.
+        run: |
+          for d in $(find . -type d -name pruebas -not -path "./.git/*" | sort); do
+            echo "::group::$d"
+            python -m pytest -q "$d"
+            echo "::endgroup::"
+          done
+
+  libro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # armar_libro.py anota en la portada el commit de cada archivo, y para eso necesita la historia.
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Dependencias
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install "torch==$(grep -E '^torch==' requirements.txt | cut -d= -f3)" \
+            --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements.txt
+      - name: Construir el libro
+        run: python book/armar_libro.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libro-html
+          path: book/_build/html
+          retention-days: 7
+
+  imagen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir la imagen del Dockerfile
+        run: docker build -t proyecto-dl .
+      - name: Correr las pruebas dentro de la imagen
+        run: docker run --rm proyecto-dl

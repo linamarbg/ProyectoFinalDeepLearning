@@ -1,0 +1,11 @@
+.git
+datos/
+interno/
+checkpoints/
+resultados/predicciones/
+book/_fuente/
+book/_build/
+**/__pycache__/
+**/.ipynb_checkpoints/
+.venv/
+.DS_Store

@@ -1,5 +1,7 @@
 # Proyecto Final de Deep Learning
 
+[![pruebas](https://github.com/linamarbg/ProyectoFinalDeepLearning/actions/workflows/pruebas.yml/badge.svg)](https://github.com/linamarbg/ProyectoFinalDeepLearning/actions/workflows/pruebas.yml)
+
 Pronóstico del abastecimiento semanal de corredores de alimentos en Colombia (municipio de origen a central mayorista), con microdatos SIPSA-DANE de 2018 a 2025.
 
 Autores: Lina Margarita Buelvas y Camilo Molina Guerrero.
@@ -31,3 +33,27 @@ El script copia los archivos a `datos/` desde la carpeta privada de los autores 
 - Cada persona trabaja en su rama (`lina/...`, `camilo/...`) y solo en sus carpetas.
 - La otra persona revisa cada pull request antes de fusionarla.
 - Los checkpoints y las predicciones van en la carpeta compartida de Drive, no en git.
+
+## Pruebas y entorno
+
+Las pruebas corren en GitHub Actions con cada push a `main` y con cada pull request
+([.github/workflows/pruebas.yml](.github/workflows/pruebas.yml)); el mismo flujo construye el libro.
+Para correrlas en local en CPU, sin instalar nada fuera de Docker:
+
+```bash
+docker build -t proyecto-dl .
+docker run --rm proyecto-dl
+```
+
+La imagen trae las versiones de `requirements.txt`, con torch para CPU. El panel no viene en ella;
+para la prueba de humo con datos reales hay que montarlo:
+
+```bash
+docker run --rm -v "$PWD/datos:/proyecto/datos" proyecto-dl python3 src/prueba_humo.py
+```
+
+## Licencia y cita
+
+El código está bajo licencia MIT ([LICENSE](LICENSE)); los microdatos de SIPSA-A siguen las
+condiciones del DANE. Para citar el repositorio, ver [CITATION.cff](CITATION.cff). Las referencias
+que citan el código, los documentos y el libro están en [references.bib](references.bib).
