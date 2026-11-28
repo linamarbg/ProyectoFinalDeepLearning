@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Si usa este código, cítelo con estos datos."
+title: "Pronóstico del abastecimiento semanal de corredores de alimentos en Colombia con microdatos SIPSA-A"
+type: software
+authors:
+  - family-names: Buelvas
+    given-names: Lina Margarita
+  - family-names: Molina Guerrero
+    given-names: Camilo
+repository-code: "https://github.com/linamarbg/ProyectoFinalDeepLearning"
+license: MIT
+keywords:
+  - pronóstico de series de tiempo
+  - aprendizaje profundo
+  - abastecimiento de alimentos
+  - SIPSA
+# El DOI y la versión se agregan cuando se archive la entrega en Zenodo.
