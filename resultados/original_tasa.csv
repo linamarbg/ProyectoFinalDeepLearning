@@ -1,0 +1,4 @@
+modelo,tasa_aprendizaje,semilla,pliegue,mae_parada,mejor_epoca,epocas,segundos,parametros,gpu,commit
+original,0.0001,0,4,0.2852246035768676,45,55,979.1869412500528,159078,Apple M5 (MPS),1ce88f9
+original,0.0003,0,4,0.2853025943781765,17,27,478.6913009599666,159078,Apple M5 (MPS),1ce88f9
+original,0.001,0,4,0.2855937795424259,7,17,286.21068383194506,159078,Apple M5 (MPS),1ce88f9
