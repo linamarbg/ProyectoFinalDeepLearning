@@ -197,7 +197,7 @@ pasos.forEach(([t, d], i) => {
   texto(s, [{ text: `${i + 1}. ${t}\n`, options: { bold: true, fontSize: 20, color: HEX.verde } }, { text: d, options: { fontSize: 15 } }],
         { x: x + 0.25, y: 1.8, w: 3.4, h: 2.2 });
 });
-pendiente(s, "URL pública en Render: falta decidir qué artefactos y datos se suben y conectar la cuenta. Mientras tanto, la app corre en local (python app.py).", 0.6, 4.6, 12.1, 1.6);
+texto(s, [{ text: "URL pública: ", options: { bold: true } }, { text: "https://abastecimiento-sipsa-dl.onrender.com", options: { color: HEX.verde, hyperlink: { url: "https://abastecimiento-sipsa-dl.onrender.com" } } }, { text: "\nRender, plan gratuito: la primera carga tras inactividad puede tardar unos 50 segundos. Plan B: python app.py en local.", options: { fontSize: 14, color: HEX.gris } }], { x: 0.6, y: 4.6, w: 12.1, h: 1.4, fontSize: 20 });
 
 // 7. Limitación --------------------------------------------------------------------------------------
 pres.addSection({ title: "Modelo original" });
@@ -365,7 +365,7 @@ cols.forEach(([t0, color, items], i) => {
 
 s = pres.addSlide({ masterName: "SECCION", sectionTitle: "Cierre" });
 s.addText("Gracias. Preguntas", { placeholder: "title" });
-s.addText("Libro: camilomolinaguerrero-sudo.github.io/proyecto-final-dl-libro\nRepositorio: github.com/linamarbg/ProyectoFinalDeepLearning\nDashboard: URL de Render pendiente", { placeholder: "body" });
+s.addText("Libro: camilomolinaguerrero-sudo.github.io/proyecto-final-dl-libro\nRepositorio: github.com/linamarbg/ProyectoFinalDeepLearning\nDashboard: abastecimiento-sipsa-dl.onrender.com", { placeholder: "body" });
 s.addNotes(GUION["Gracias. Preguntas"] || "");
 
 // 15. Respaldo para preguntas ------------------------------------------------------------------------

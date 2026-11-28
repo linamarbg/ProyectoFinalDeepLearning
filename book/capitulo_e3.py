@@ -358,7 +358,7 @@ def pagina_resumen() -> str:
         ("Artefactos ONNX de los rivales y tabla de costo", (RAIZ / "resultados" / "costo_inferencia.csv").exists()),
         ("Ficha del modelo y declaración de datos", (RAIZ / "MODEL_CARD.md").exists() and (RAIZ / "DATA_STATEMENT.md").exists()),
         ("Dashboard en Dash", (RAIZ / "app.py").exists()),
-        ("Dashboard desplegado en Render (URL pública)", False),
+        ("Dashboard desplegado en Render (URL pública)", (RAIZ / "resultados" / "humo_dashboard.json").exists()),
         ("CI, Docker, licencia y CITATION", all((RAIZ / f).exists() for f in (".github/workflows/pruebas.yml", "Dockerfile", "LICENSE", "CITATION.cff"))),
         ("DOI de Zenodo", "doi:" in (RAIZ / "CITATION.cff").read_text().lower() if (RAIZ / "CITATION.cff").exists() else False),
         ("Declaración de autoría firmada", False),

@@ -1,0 +1,40 @@
+{
+  "url": "https://abastecimiento-sipsa-dl.onrender.com",
+  "fecha": "2026-11-28T16:49:16+00:00",
+  "pasos": [
+    {
+      "paso": "GET /",
+      "ok": true,
+      "estado": 200,
+      "segundos": 0.32126887497724965
+    },
+    {
+      "paso": "GET /eda",
+      "ok": true,
+      "estado": 200,
+      "segundos": 0.5200761249870993
+    },
+    {
+      "paso": "GET /modelos",
+      "ok": true,
+      "estado": 200,
+      "segundos": 0.27789008303079754
+    },
+    {
+      "paso": "GET /_dash-dependencies",
+      "ok": true,
+      "estado": 200,
+      "callbacks": 6,
+      "segundos": 0.24932708399137482
+    },
+    {
+      "paso": "Predicción en vivo",
+      "ok": true,
+      "estado": 200,
+      "segundos": 2.890709625033196,
+      "trazas": 3,
+      "modelo": "tft"
+    }
+  ],
+  "aprueba": true
+}

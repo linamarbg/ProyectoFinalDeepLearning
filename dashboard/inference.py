@@ -20,7 +20,7 @@ import numpy as np
 
 RAIZ = Path(__file__).resolve().parents[1]
 ARTEFACTOS = Path(os.environ.get("DIR_ARTEFACTOS", RAIZ / "artifacts"))
-MAX_SESIONES = 2
+MAX_SESIONES = int(os.environ.get("MAX_SESIONES", "2"))
 UMBRAL_Y = math.log(1.5)
 _SESIONES: "OrderedDict[str, object]" = OrderedDict()
 
