@@ -52,6 +52,7 @@ parts:
       - file: e3/evaluacion
       - file: e3/tabla_maestra
       - file: e3/determinismo
+      - file: e3/declaracion
   - caption: Anexos
     chapters:
       - file: anexos/reproducir
