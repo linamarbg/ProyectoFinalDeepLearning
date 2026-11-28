@@ -10,3 +10,7 @@ torch==2.14.1
 statsmodels==0.15.0
 matplotlib==3.11.2
 jupyter-book==1.0.4.post1
+# Agregadas para el Entregable 3: exportación a ONNX y su verificación (src/exportar_onnx.py).
+onnx==1.23.2
+onnxruntime==1.32.0
+onnxscript==0.7.2
