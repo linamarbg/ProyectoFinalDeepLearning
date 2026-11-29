@@ -22,7 +22,7 @@ completa.
 - las corridas en GPU de Colab de la familia y de los conjuntos adicionales;
 - [Lina: completar].
 
-**Camilo Molina Guerrero** (ramas `camilo/*`, PR #20 a #33):
+**Camilo Molina Guerrero** (ramas `camilo/*`, PR #20 a #37):
 - estándar, protocolo y análisis de potencia del E3 (`experiments/`);
 - modelo original, demostración de la cota de Lipschitz y script de corridas
   (`src/modelo_original.py`, `experiments/lipschitz.md`, `src/original_e3.py`);
@@ -32,8 +32,11 @@ completa.
 - dashboard (`app.py`, `pages/`, `dashboard/`);
 - infraestructura (CI, Docker, licencia, CITATION y referencias);
 - fichas, tabla maestra, bloque A y bloque B, y capítulo del E3 en el libro;
-- desarrollo del modelo original corrido en su computador;
-- [Camilo: completar].
+- desarrollo, tasa y corrida definitiva del modelo original, y el original en ILINet, corridos en su
+  computador;
+- revisión de literatura y matriz de novedad (`experiments/novedad.md`);
+- despliegue del dashboard en Render y publicación del libro;
+- presentación de la sustentación (`presentacion/`).
 
 ## Uso de herramientas de inteligencia artificial
 
@@ -41,11 +44,29 @@ completa.
 entregables 1 y 2.
 
 **Lado de Camilo.** En el Entregable 3, la herramienta hizo lo siguiente por encargo de Camilo:
-- escribió el código, las pruebas y los documentos de las ramas `camilo/*` (PR #20 a #33);
-- corrió las verificaciones y las corridas de desarrollo del modelo original en su computador;
+- escribió el código, las pruebas y los documentos de las ramas `camilo/*` (PR #20 a #37), entre
+  ellos el modelo original, la demostración, los análisis, el libro, el dashboard y la presentación;
+- corrió en su computador las verificaciones, el desarrollo, la tasa y la definitiva del original y el
+  original en ILINet, y desplegó el dashboard en Render;
+- hizo la búsqueda de literatura en OpenAlex, arXiv y OpenAIRE para la matriz de novedad;
 - redactó los correos de coordinación con Lina enviados desde su cuenta.
 
-[Camilo: decir qué decidió, qué revisó y qué cambió de lo que hizo la herramienta.]
+Las decisiones fueron de Camilo, y quedaron registradas en la conversación con la herramienta y en
+los correos:
+- mantener Dominick como tercer conjunto adicional, sin excluirlo;
+- correr la definitiva del original en su computador y no en el Colab de Lina;
+- hacer el análisis R3 con las 10 semillas comunes, como desviación declarada, en lugar de correr las
+  semillas 11 y 12 de los rivales;
+- correr en su computador solo lo liviano (ILINet) y dejar a Lina M4 y Dominick;
+- publicar el libro, desplegar el dashboard desde una rama del repositorio y reservar el DOI en Zenodo
+  sin publicarlo hasta que Lina esté de acuerdo.
+
+La herramienta no tomó decisiones de diseño ni de análisis por su cuenta. Las reglas de decisión, como
+la de λ, la R3 y la selección en validación, quedaron escritas antes de ver los resultados que
+deciden, y lo que se vio antes se declara.
+
+[Camilo: completar qué partes revisó personalmente, línea por línea o en sus resultados, y qué
+corrigió de lo que hizo la herramienta.]
 
 **Lado de Lina.** [Lina: describir el uso de herramientas de IA en su parte.]
 
