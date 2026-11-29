@@ -566,7 +566,11 @@ def pagina_seleccion() -> str:
     else:
         g = json.loads(fuente.read_text())
         mcs = g["mcs"]["conjunto"]
-        tabla = pd.read_csv(fuente.parent / "tabla_por_modelo.csv")
+        if (fuente.parent / "tabla_por_modelo.csv").exists():
+            tabla = pd.read_csv(fuente.parent / "tabla_por_modelo.csv")
+        else:   # el análisis del E3 deja las métricas por corrida
+            m = pd.read_csv(fuente.parent / "metricas_por_corrida.csv")
+            tabla = m.groupby("modelo").agg(semillas=("semilla", "nunique"), mae_media=("mae", "mean")).reset_index()
         redes = tabla[tabla["semillas"] > 1].sort_values("mae_media")
         mejor = redes.iloc[0]["modelo"]
         lin.append(f"Con `{rel(fuente.parent)}`, el de menor MAE en 2025 es {nombre(mejor)} ({n(redes.iloc[0]['mae_media'])}). "
