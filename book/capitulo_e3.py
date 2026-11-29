@@ -325,13 +325,19 @@ def pagina_evaluacion() -> str:
             continue
         alguno = True
         m = pd.read_csv(ruta)
-        m = m[m["conjunto"] == "prueba"]
+        orig_ruta = RAIZ / "resultados" / "conjuntos_adicionales_original" / clave / "metricas_por_corrida.csv"
+        if orig_ruta.exists():   # el original se corrió aparte, en la Mac (MPS), con el mismo protocolo
+            m = pd.concat([m, pd.read_csv(orig_ruta)], ignore_index=True)
+        m = m[(m["conjunto"] == "prueba") & m["semilla"].between(1, 10)]
         medias = m.groupby("modelo")["mae"].mean().sort_values()
-        orig = n(medias["original"]) if "original" in medias else "*pendiente*"
+        orig = (f"{n(medias['original'])} (puesto {list(medias.index).index('original') + 1} de {len(medias)})"
+                if "original" in medias else "*pendiente*")
         filas.append(f"| {nom} | {len(m)} | {m['semilla'].nunique()} | {NOMBRE.get(medias.index[0], medias.index[0])} "
                      f"({n(medias.iloc[0])}) | {orig} |")
     lin += filas + [""]
-    lin.append("Fuente: `resultados/conjuntos_adicionales/<conjunto>/metricas_por_corrida.csv`." if alguno else
+    lin.append("Fuente: `resultados/conjuntos_adicionales/<conjunto>/metricas_por_corrida.csv` (rivales, en T4) y "
+               "`resultados/conjuntos_adicionales_original/<conjunto>/` (el original, en MPS, con las mismas tres tasas "
+               "y semillas 1 a 10)." if alguno else
                PENDIENTE.format("resultados/conjuntos_adicionales/"))
     lin += ["", "La condición 4 de R3 se decide dentro de cada conjunto, con contrastes por semillas y Holm "
             "(`consistencia_por_conjunto`). La prueba entre conjuntos (Friedman con Iman–Davenport y la prueba "
