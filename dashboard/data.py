@@ -62,7 +62,22 @@ def limitacion() -> dict | None:
 
 @lru_cache(maxsize=None)
 def tabla_modelos() -> tuple[pd.DataFrame | None, str]:
-    """La tabla de 2025 con más semillas que haya en la rama, y de dónde salió."""
+    """La tabla de 2025 con más semillas que haya en la rama, y de dónde salió.
+
+    Si está el análisis del E3, se arma de sus métricas por corrida (incluye el modelo original) y se le
+    agregan las referencias ingenuas de la tabla de diez semillas.
+    """
+    e3 = RAIZ / "estadistica" / "resultados_e3" / "metricas_por_corrida.csv"
+    if e3.exists():
+        m = pd.read_csv(e3)
+        auc = "auc_interrupcion" if "auc_interrupcion" in m else "auc"
+        t = (m.groupby("modelo").agg(semillas=("semilla", "nunique"), mae_media=("mae", "mean"), mae_de=("mae", "std"),
+                                     auc=(auc, "mean")).reset_index())
+        ref = RAIZ / "resultados" / "semillas_e3" / "comparacion_10" / "tabla_por_modelo.csv"
+        if ref.exists():
+            r = pd.read_csv(ref)
+            t = pd.concat([t, r[r["semillas"] == 1][["modelo", "semillas", "mae_media", "mae_de", "auc"]]], ignore_index=True)
+        return t, str(e3.relative_to(RAIZ))
     for ruta in [RAIZ / "estadistica" / "resultados_e3" / "tabla_por_modelo.csv",
                  RAIZ / "resultados" / "semillas_e3" / "comparacion_10" / "tabla_por_modelo.csv",
                  RAIZ / "estadistica" / "resultados_e2" / "tabla_por_modelo.csv"]:
