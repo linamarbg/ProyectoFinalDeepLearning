@@ -34,6 +34,33 @@ def _tabla_lideres() -> html.Div:
         html.Div(f"Fuente: {fuente}. MAE de y_reg en 2025; menor es mejor.", className="fuente")])
 
 
+def _estado_original() -> str:
+    import json
+    g = data.RAIZ / "estadistica" / "resultados_e3" / "global.json"
+    if not g.exists():
+        return "La corrida definitiva en 2025, sus pruebas y su artefacto aparecen aquí cuando existan."
+    v = json.loads(g.read_text())
+    mcs = ", ".join(data.nombre(m) for m in v.get("mcs", {}).get("conjunto", []))
+    ver = v["veredicto"]
+    return (f"Regla R3 en 2025 ({v.get('semillas', 10) if isinstance(v.get('semillas'), int) else len(v.get('semillas', [])) or 10} semillas): "
+            f"supera a {ver['contrastes_superados']} de {ver['contrastes']} rivales por más de δ; "
+            f"R3 {'se verifica' if ver['r3_principal'] else 'no se verifica'}. Model Confidence Set: {{{mcs}}}." + _detalle())
+
+
+def _detalle() -> str:
+    import pandas as pd
+    f = data.RAIZ / "estadistica" / "resultados_e3" / "familia_principal.csv"
+    if not f.exists():
+        return ""
+    t = pd.read_csv(f)
+    redes = t[t["rival"] != "lineal"]
+    menor = redes[redes["dif_media_semillas"] < 0]
+    sig = menor[menor["p_max_holm"] < 0.05]
+    eq = redes[redes["equivalente_tost"]]
+    return (f" Tiene menor MAE que {len(menor)} de las {len(redes)} redes; la diferencia es significativa en "
+            f"{len(sig)}, pero menor que δ: el TOST declara equivalencia práctica con {len(eq)}.")
+
+
 def layout():
     m = data.muestra()
     opciones_corr, semanas = [], []
@@ -119,9 +146,7 @@ def layout():
             ]),
             html.Div(className="tarjeta", children=[
                 html.H3("Estado"),
-                html.P("Las corridas de desarrollo (k1 a k3) están en curso. La corrida definitiva en 2025, sus "
-                       "pruebas y su artefacto aparecen aquí cuando existan."
-                       if not inference.disponible("original") else "Disponible para predicción en vivo."),
+                html.P(_estado_original()),
                 html.P("Garantía teórica: una cota de Lipschitz demostrada para toda la red (experiments/lipschitz.md), "
                        "verificada numéricamente en las pruebas.", className="nota")]),
         ]),
