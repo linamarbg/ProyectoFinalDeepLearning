@@ -73,6 +73,14 @@ corrigió de lo que hizo la herramienta.]
 **Lo que no hizo ninguna herramienta.** [Completar entre los dos; por ejemplo, la elección del
 problema, las decisiones registradas en `DECISIONES.md` y la sustentación.]
 
+## Archivo y cita
+
+El repositorio de esta entrega está archivado en Zenodo con el DOI
+[10.5281/zenodo.24640997](https://doi.org/10.5281/zenodo.24640997), versión `e3-2026-11-28`, licencia
+MIT. Lo creó Camilo el 2026-11-28 como borrador con el DOI reservado, y se publica cuando los dos
+autores lo aprueben. Hasta entonces, el enlace del DOI no resuelve. La forma de citarlo está en
+`CITATION.cff`.
+
 ## Firmas
 
 | Autor | Firma | Fecha |

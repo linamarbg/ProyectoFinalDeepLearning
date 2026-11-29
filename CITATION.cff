@@ -14,4 +14,6 @@ keywords:
   - aprendizaje profundo
   - abastecimiento de alimentos
   - SIPSA
-# El DOI y la versión se agregan cuando se archive la entrega en Zenodo.
+version: "e3-2026-11-28"
+doi: "10.5281/zenodo.24640997"
+# DOI reservado en Zenodo el 2026-11-28; el registro se publica cuando los dos autores lo aprueben.
