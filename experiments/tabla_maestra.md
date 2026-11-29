@@ -22,7 +22,7 @@ Generada por `experiments/tabla_maestra.py` con los archivos de resultados de la
 | E2-9 | Limitación: error en semanas de interrupción frente al resto | SIPSA-A | hecho |  |  |  |  |  | `resultados/piloto_limitacion_e2.json` |
 | E3-1 | Desarrollo del modelo original y ablaciones (k1 a k3) | SIPSA-A | hecho | 45 | 3 | 5 | Apple M5 (MPS) | 1ce88f9 | `resultados/original_desarrollo.csv` |
 | E3-2 | Tasa de aprendizaje del modelo original (k4, semilla 0) | SIPSA-A | hecho | 3 | 1 | 1 | Apple M5 (MPS) | 1ce88f9 | `resultados/original_tasa.csv` |
-| E3-3 | Corrida definitiva del modelo original en 2025 | SIPSA-A | pendiente |  |  |  |  |  | `estadistica/resultados_e3/metricas_por_corrida.csv` |
+| E3-3 | Corrida definitiva del modelo original en 2025 | SIPSA-A | hecho | 160 | 16 | 10 |  |  | `estadistica/resultados_e3/metricas_por_corrida.csv` |
 | E3-4 | Conjunto adicional ILINet | ILINet | hecho | 150 | 15 | 10 | Tesla T4 | 31123c3 | `resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv` |
 | E3-5 | Conjunto adicional M4 | M4 | pendiente |  |  |  |  |  | `resultados/conjuntos_adicionales/m4/metricas_por_corrida.csv` |
 | E3-6 | Conjunto adicional Dominick | Dominick | pendiente |  |  |  |  |  | `resultados/conjuntos_adicionales/dominick/metricas_por_corrida.csv` |

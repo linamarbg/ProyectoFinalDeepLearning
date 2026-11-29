@@ -71,8 +71,30 @@ def main() -> int:
     d["limitacion"] = {m: {"razon": lim[m]["razon"], "ic95": lim[m]["ic95"], "mae_interrupcion": lim[m]["mae_interrupcion"],
                            "mae_resto": lim[m]["mae_resto"]} for m in ("tft", "patchtst", "nbeats")} if lim else None
 
-    for ruta in ["estadistica/resultados_e3/tabla_por_modelo.csv", "resultados/semillas_e3/comparacion_10/tabla_por_modelo.csv",
-                 "estadistica/resultados_e2/tabla_por_modelo.csv"]:
+    e3, oe3 = csv("estadistica/resultados_e3/metricas_por_corrida.csv")
+    ref10, _ = csv("resultados/semillas_e3/comparacion_10/tabla_por_modelo.csv")
+    if e3 is not None:
+        auc = "auc_interrupcion" if "auc_interrupcion" in e3 else "auc"
+        b = e3.groupby("modelo").agg(semillas=("semilla", "nunique"), mae_media=("mae", "mean"), mae_de=("mae", "std"),
+                                     auc=(auc, "mean")).reset_index()
+        if ref10 is not None:
+            b = pd.concat([b, ref10[ref10["semillas"] == 1][["modelo", "semillas", "mae_media", "mae_de", "auc"]]])
+        d["benchmark"] = b.to_dict("records")
+        fuente("benchmark", "estadistica/resultados_e3/metricas_por_corrida.csv", oe3)
+        g, _ = js("estadistica/resultados_e3/global.json")
+        if g:
+            d["mcs"] = {"conjunto": g["mcs"]["conjunto"], "alfa": g["mcs"]["alfa"]}
+        fam, _ = csv("estadistica/resultados_e3/familia_principal.csv")
+        if fam is not None:
+            redes = fam[fam["rival"] != "lineal"]
+            menor = redes[redes["dif_media_semillas"] < 0]
+            d["r3_detalle"] = {"redes": int(len(redes)), "menor": int(len(menor)),
+                               "significativas": int((menor["p_max_holm"] < 0.05).sum()),
+                               "equivalentes": int(redes["equivalente_tost"].sum()),
+                               "dif_tft": float(fam.loc[fam["rival"] == "tft", "dif_media_semillas"].iloc[0]),
+                               "p_tft": float(fam.loc[fam["rival"] == "tft", "p_max_holm"].iloc[0])}
+    for ruta in ([] if e3 is not None else ["estadistica/resultados_e3/tabla_por_modelo.csv", "resultados/semillas_e3/comparacion_10/tabla_por_modelo.csv",
+                 "estadistica/resultados_e2/tabla_por_modelo.csv"]):
         t, o = csv(ruta)
         if t is not None:
             fuente("benchmark", ruta, o)

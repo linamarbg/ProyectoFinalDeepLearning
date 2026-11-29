@@ -151,7 +151,7 @@ lista(s, ["Cada ruta tiene su propio nivel: por eso el objetivo es la razón fre
 
 // 4. Benchmark ----------------------------------------------------------------------------------------
 pres.addSection({ title: "Benchmark y demostración" });
-s = contenido("Quince redes empatadas a la milésima; el mejor es TFT", "Benchmark y demostración",
+s = contenido("Las redes empatan a la milésima; TFT y el original, al frente", "Benchmark y demostración",
   "3 minutos para benchmark, configuraciones y demo. Los 10 del Top 10, el MLP del E2 y los 4 del E1; referencias aparte.");
 if (D.benchmark) {
   const redes = D.benchmark.filter(r => r.semillas > 1).sort((a, b) => b.mae_media - a.mae_media);
@@ -162,7 +162,7 @@ if (D.benchmark) {
       valAxisMinVal: 0.27, valAxisMaxVal: 0.285, valAxisLabelFormatCode: "0.000", ...ejes, catAxisLabelFontSize: 11 });
   const refs = D.benchmark.filter(r => r.semillas === 1);
   lista(s, [
-    `Rango de las 14 redes: ${num(redes[redes.length - 1].mae_media)} a ${num(redes[1].mae_media)}; la referencia lineal queda en ${num(redes[0].mae_media)}`,
+    `Rango de las ${redes.length - 1} redes: ${num(redes[redes.length - 1].mae_media)} a ${num(redes[1].mae_media)}; la referencia lineal queda en ${num(redes[0].mae_media)}`,
     `Referencias ingenuas: ${refs.map(r => `${nom(r.modelo)} ${num(r.mae_media)}`).join(", ")}`,
     D.mcs ? `Model Confidence Set (α = ${num(D.mcs.alfa, 2)}): {${D.mcs.conjunto.map(nom).join(", ")}}` : "MCS: pendiente",
     "Configuraciones elegidas en validación (k4), nunca en 2025",
@@ -319,8 +319,15 @@ if (D.r3) {
 } else {
   pendiente(s, "La definitiva del original (12 semillas en 2025) termina hacia las 14:15 del 28 de noviembre. Después corre estadistica/ejecutar_e3.py, que escribe la tabla de 15 contrastes, los p ajustados por Holm, los tamaños de efecto, la potencia conjunta y el veredicto.", 0.6, 1.6, 12.1, 2.4);
 }
-if (D.original_2025) {
-  texto(s, `Referencia provisional, sin pruebas: ${D.original_2025.semillas} de 12 semillas del original evaluadas en 2025.`, { x: 0.6, y: 4.4, w: 12.1, h: 0.5, fontSize: 14, color: HEX.gris });
+if (D.r3_detalle) {
+  const r = D.r3_detalle;
+  lista(s, [
+    `Frente a TFT: ${num(r.dif_tft, 5)} de MAE (p de Holm ${num(r.p_tft, 2)}): empate; el MCS incluye a ambos`,
+    `Menor MAE que ${r.menor} de las ${r.redes} redes; significativo con Holm en ${r.significativas}, pero ninguna diferencia supera δ`,
+    `TOST con ±δ: equivalencia práctica con las ${r.equivalentes} redes; solo frente a la referencia lineal la ventaja es relevante`,
+    (() => { const b = D.benchmark || []; const o = b.find(x => x.modelo === "original"), f = b.find(x => x.modelo === "tft");
+      return o && f ? `Lectura: iguala al mejor publicado y varía menos que TFT entre semillas (DE ${num(o.mae_de, 5)} frente a ${num(f.mae_de, 5)}), pero no da superioridad verificada` : "Lectura: iguala al mejor publicado, sin superioridad verificada"; })(),
+  ], { x: 0.6, y: 3.8, w: 12.1, h: 3.0, fontSize: 16 });
 }
 
 // 13. Evaluación ampliada -----------------------------------------------------------------------------
