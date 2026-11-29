@@ -140,3 +140,20 @@ procedimiento del E2 aplicado a toda la familia.
 - Código del modelo original: el commit de la etiqueta `protocolo-e3`. Después de esa etiqueta no
   cambian la arquitectura, la pérdida ni el espacio de hiperparámetros; un cambio reinicia el
   protocolo con una etiqueta nueva.
+
+## 10. Desviaciones declaradas después de la etiqueta `protocolo-e3`
+
+Se anotan el 2026-11-28, después de correr la definitiva. No cambian ninguna regla de decisión.
+
+1. **Semillas: 10 en lugar de 12.** Los 15 rivales tienen las semillas 1 a 10: las 1 a 8 del E2 y las
+   9 y 10 corridas para el E3. Correr la 11 y la 12 de los rivales costaba unas 9,6 horas de GPU, que
+   no cabían antes de la entrega. El análisis confirmatorio usa las semillas 1 a 10 de los 16 modelos
+   (`--semillas-minimas 10`), porque `ejecutar_e3.py` exige el mismo conjunto en todos. El original
+   también corrió las semillas 11 y 12, pero no entran en R3 y se informan aparte. Con 10 semillas, la
+   potencia conjunta para detectar δ en los 15 contrastes fue de 0,99, así que la desviación no explica
+   un resultado negativo.
+2. **Dispositivo:** el desarrollo, la tasa y la definitiva del original corrieron en la GPU de un Apple
+   M5 (MPS). Esa GPU no es reproducible bit a bit, mientras que los rivales corrieron en CUDA (Tesla T4).
+   Ver `experiments/determinismo.md`.
+3. **Interrupciones de la corrida:** la Mac se suspendió dos veces durante la definitiva. Cada corrida
+   retomó desde su checkpoint, como en Colab, y ninguna evaluación de 2025 quedó a medias.
