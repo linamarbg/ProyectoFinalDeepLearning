@@ -1,0 +1,4 @@
+conjunto,modelo,tasa_aprendizaje,semilla,parametros,epocas,mejor_epoca,mae_parada,segundos,gpu,commit,fecha
+m4_semanal,original,0.0001,0,144796,20,10,0.0211078971898414,96.11599351199992,Tesla T4,973e740,2026-11-29
+m4_semanal,original,0.0003,0,144796,13,3,0.0219887026286757,63.855843563000064,Tesla T4,973e740,2026-11-29
+m4_semanal,original,0.001,0,144796,25,15,0.02019686001950304,121.00534387000005,Tesla T4,973e740,2026-11-29

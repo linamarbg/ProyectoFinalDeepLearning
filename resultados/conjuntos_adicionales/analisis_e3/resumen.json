@@ -1,0 +1,36 @@
+{
+ "condicion_4": false,
+ "original_menor_mae_medio": {
+  "m4_semanal": false,
+  "ilinet": false
+ },
+ "original_significativamente_peor": {
+  "ilinet": false,
+  "m4_semanal": true
+ },
+ "posicion_original": {
+  "m4_semanal": 4,
+  "ilinet": 3
+ },
+ "mejor_modelo": {
+  "m4_semanal": "patchtst",
+  "ilinet": "tft"
+ },
+ "friedman_iman_davenport": {
+  "chi2": 28.058823529411768,
+  "p_chi2": 0.02120370951898846,
+  "F": 3.312500000000001,
+  "gl": [
+   15,
+   30
+  ],
+  "p_F": 0.002543123963644481,
+  "n_bloques": 3.0,
+  "k": 16.0
+ },
+ "conjuntos_entre": [
+  "sipsa",
+  "m4_semanal",
+  "ilinet"
+ ]
+}

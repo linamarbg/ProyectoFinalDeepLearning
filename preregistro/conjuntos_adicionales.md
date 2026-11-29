@@ -122,3 +122,35 @@ separado en cada conjunto, sin promediar entre conjuntos.
   en la consistencia por conjunto.
 - **Consistencia:** el modelo original cumple si tiene menor MAE medio en al menos dos de los tres
   conjuntos adicionales y no es significativamente peor que ningún modelo de la familia en ninguno.
+
+## 9. Desviaciones
+
+**Dominick queda fuera (2026-11-26).** Decisión de Lina; pendiente de aprobación por Camilo. La
+entrega se adelantó al 2026-11-30, y la cuenta de Colab admite una sola sesión con GPU a la vez.
+Con los tiempos medidos en M4 (unas 5 horas de búsqueda de tasas y unas 2 horas por semilla del
+TFT), Dominick, con el doble de filas, necesitaría unas 10 horas de tasas y unas 100 de
+definitiva, y no termina a tiempo. Se decidió antes de entrenar cualquier modelo en Dominick. Su
+prueba nunca se evaluó: no hay constancia en `evaluaciones_prueba.csv` ni en
+`evaluaciones_prueba_referencias.csv`. La selección, el panel y el hash congelado se conservan
+como quedaron. Consecuencias para la sección 8:
+- Entre conjuntos, el Friedman y la prueba bayesiana usan tres conjuntos: SIPSA, M4 e ILINet.
+- La consistencia pasa a exigir el menor MAE medio en los dos conjuntos adicionales que quedan.
+  Equivale a la mayoría de la regla original y es más estricta, no más laxa.
+
+**Corridas de M4 en carpetas separadas (2026-11-26).** Para poder repartir modelos entre
+sesiones de Colab, cada parte escribe en `conjuntos_adicionales_partes/{parte}` con una copia de
+`tasas.csv`. Así dos sesiones no reescriben el mismo CSV. Al final, las métricas de las partes se
+juntan y se verifica que no haya corridas repetidas. Las semillas, las tasas y el código no
+cambian.
+
+**Cómo se juntaron las partes de M4 (2026-11-29).** Hubo cuatro partes: A (TFT y seis modelos
+livianos), B (N-BEATS, iTransformer, CNN y N-HiTS), C (LSTM, TCN y PatchTST hasta la semilla 9) y
+D (Transformer y la semilla 10 de PatchTST). La cuenta de la parte C dejó de correr antes de la
+semilla 10 de PatchTST, que no había evaluado la prueba. Para correrla en otra cuenta sin repetir
+las semillas 1 a 9, la parte D empezó con una copia del registro de evaluaciones y de las métricas
+de la parte C. Al juntar, esas 29 filas aparecen dos veces y son iguales salvo en el decimal 13, y
+se conserva la de la parte C. Quedan 150 corridas, 15 modelos con las semillas 1 a 10, todas en
+Tesla T4, con el commit 31123c3 y el mismo hash de prueba
+(`resultados/conjuntos_adicionales/m4_semanal/`). Parte del entrenamiento de la semilla 3 de
+N-BEATS corrió en CPU después de un corte, y lo terminó en T4 desde su checkpoint; su tiempo no es
+comparable, su métrica sí.
