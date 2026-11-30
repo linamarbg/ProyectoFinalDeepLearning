@@ -73,11 +73,19 @@ def layout():
     inicial = next((x["value"] for x in modelos if not x["disabled"]), None)
     c, k, cob = data.contrastes_cnn(), data.costo(), data.cobertura_conforme()
     return html.Div([
-        html.H1("Los modelos"),
-        html.P(className="entradilla", children=(
-            "Los 15 modelos de la comparación y las referencias simples, evaluados una sola vez en 2025. Puedes "
-            "pedirle a cualquiera un pronóstico para una ruta y una semana, ver cuán seguro está y por qué pronostica "
-            "lo que pronostica.")),
+        html.Div(className="encabezado", children=[
+            html.Div(children=[
+                html.Div("Sección 3 · Modelos", className="sobretitulo"),
+                html.H1("Los modelos"),
+                html.P(className="entradilla", children=(
+                    "Los 15 modelos de la comparación, el modelo original y las referencias simples, evaluados una sola "
+                    "vez en 2025. Puedes pedirle a cualquiera un pronóstico para una ruta y una semana, ver cuán seguro "
+                    "está y por qué pronostica lo que pronostica.")),
+            ]),
+            html.Img(src=dash.get_asset_url("img/banner_modelos.svg"),
+                     alt="Ilustración: la ventana de 52 semanas pasa por la CNN causal; una compuerta mezcla un experto "
+                         "de interrupción y uno de semana normal"),
+        ]),
         html.H2("Tabla de líderes"),
         html.Div(className="tarjeta", children=[_tabla_lideres()]),
         html.H2("Predicción en vivo"),

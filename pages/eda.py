@@ -54,10 +54,17 @@ def layout():
         corr = meta.drop_duplicates(["mercado", "cod_mpio"]).sort_values("etiqueta")
         opciones = [{"label": r.etiqueta, "value": f"{r.mercado}|{r.cod_mpio}"} for r in corr.itertuples()]
     return html.Div([
-        html.H1("Los datos"),
-        html.P(className="entradilla", children=(
-            "Cómo se comporta el abastecimiento semanal: cuántas semanas son de interrupción, dónde se concentran los "
-            "datos, cuánta memoria tiene la serie y qué tan limpia es.")),
+        html.Div(className="encabezado", children=[
+            html.Div(children=[
+                html.Div("Sección 2 · Análisis exploratorio", className="sobretitulo"),
+                html.H1("Los datos"),
+                html.P(className="entradilla", children=(
+                    "Cómo se comporta el abastecimiento semanal: cuántas semanas son de interrupción, dónde se "
+                    "concentran los datos, cuánta memoria tiene la serie y qué tan limpia es.")),
+            ]),
+            html.Img(src=dash.get_asset_url("img/banner_eda.svg"),
+                     alt="Ilustración: una lupa revisa barras y una serie semanal sobre surcos de cultivo"),
+        ]),
         html.H2("Objetivo y balance"),
         html.Div(className="rejilla-2", children=[
             html.Div(className="tarjeta", children=[dcc.Graph(figure=plots.anual(g["temporal"]["anual"]) if g else

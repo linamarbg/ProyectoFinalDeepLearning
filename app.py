@@ -19,12 +19,14 @@ ENLACES = [("Contexto", "/"), ("Datos", "/eda"), ("Modelos", "/modelos")]
 app.layout = html.Div(className="pagina", children=[
     html.Header(className="cabecera", children=[
         html.Div(className="marca", children=[
+            html.Img(src=app.get_asset_url("img/logo.svg"), className="marca-logo", alt=""),
             html.Span("SIPSA-A", className="marca-sigla"),
             html.Span("Pronóstico del abastecimiento de alimentos", className="marca-texto")]),
         html.Nav(className="nav", children=[dcc.Link(t, href=h, className="nav-enlace") for t, h in ENLACES]),
     ]),
     html.Main(dash.page_container, className="contenido"),
     html.Footer(className="pie", children=[
+        html.Img(src=app.get_asset_url("img/productos.svg"), className="pie-productos", alt=""),
         "Lina Margarita Buelvas y Camilo Molina Guerrero · Proyecto final de Deep Learning, 2026 · "
         "Datos: DANE, SIPSA-A (catálogo de microdatos 697)."]),
 ])

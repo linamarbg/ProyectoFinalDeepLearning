@@ -36,12 +36,22 @@ def layout():
         cifras.append(_cifra(razones + " ×", "más error en las semanas de interrupción que en el resto, en los tres "
                                              "mejores modelos publicados"))
     return html.Div([
-        html.H1("¿Cuánto alimento llegará la próxima semana a cada central mayorista?"),
-        html.P(className="entradilla", children=(
-            "Las centrales mayoristas de Colombia reciben cada semana miles de cargas de alimentos desde cientos de "
-            "municipios. El DANE las registra en el SIPSA. Este proyecto pronostica, con una semana de anticipación, "
-            "si el abastecimiento de cada ruta (un municipio de origen hacia una central) se mantendrá o caerá a "
-            "menos de la mitad de lo habitual.")),
+        html.Div(className="hero", children=[
+            html.Div(className="hero-texto", children=[
+                html.Div("Sección 1 · Contexto", className="sobretitulo"),
+                html.H1("¿Cuánto alimento llegará la próxima semana a cada central mayorista?"),
+                html.P(className="entradilla", children=(
+                    "Las centrales mayoristas de Colombia reciben cada semana miles de cargas de alimentos desde "
+                    "cientos de municipios. El DANE las registra en el SIPSA. Este proyecto pronostica, con una semana "
+                    "de anticipación, si el abastecimiento de cada ruta (un municipio de origen hacia una central) se "
+                    "mantendrá o caerá a menos de la mitad de lo habitual.")),
+            ]),
+            html.Img(src=dash.get_asset_url("img/hero_corredor.svg"), className="ilustracion",
+                     alt="Ilustración: un camión con frutas y verduras recorre una carretera entre montañas hacia una "
+                         "central mayorista"),
+        ]),
+        html.Img(src=dash.get_asset_url("img/productos.svg"), className="banda-productos",
+                 alt="Tomate, plátano, papa, aguacate, zanahoria, mazorca, naranja y cebolla"),
         html.Div(className="rejilla", children=cifras),
         html.H2("Por qué importa"),
         html.P("Una caída del abastecimiento en una central se traduce en escasez y en alzas de precio para millones "

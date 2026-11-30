@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-labelledby="bm-t bm-d">
+  <title id="bm-t">Modelo original: CNN con mezcla de dos expertos</title>
+  <desc id="bm-d">Ilustración propia: la ventana de 52 semanas pasa por la CNN causal; una compuerta decide cuánto pesa el experto de interrupción y cuánto el experto normal, y la salida mezcla los dos pronósticos.</desc>
+  <defs>
+    <linearGradient id="bm-fondo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f4ec"/><stop offset="1" stop-color="#eef4ec"/>
+    </linearGradient>
+    <marker id="bm-flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#7c858d"/>
+    </marker>
+  </defs>
+  <rect width="640" height="220" rx="16" fill="url(#bm-fondo)"/>
+  <!-- surcos -->
+  <path d="M0 200 Q 160 186 320 200 T 640 200" stroke="#e4dece" stroke-width="2" fill="none"/>
+  <path d="M0 212 Q 160 198 320 212 T 640 212" stroke="#e4dece" stroke-width="2" fill="none"/>
+
+  <!-- ventana de 52 semanas -->
+  <g transform="translate(22 52)">
+    <rect width="104" height="96" rx="10" fill="#fff" stroke="#e4dece"/>
+    <polyline points="10,62 20,58 30,60 40,55 50,57 58,80 66,59 76,56 86,58 94,54" fill="none" stroke="#2b6f8e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="58" cy="80" r="4.5" fill="#c8423b"/>
+    <text x="52" y="22" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="12" font-weight="700" fill="#1f5135">52 semanas</text>
+  </g>
+  <line x1="130" y1="100" x2="160" y2="100" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+
+  <!-- CNN causal: tres bloques -->
+  <g transform="translate(164 58)">
+    <rect x="0" y="6" width="22" height="72" rx="5" fill="#2f6b45"/>
+    <rect x="30" y="12" width="22" height="60" rx="5" fill="#2f6b45" opacity=".85"/>
+    <rect x="60" y="18" width="22" height="48" rx="5" fill="#2f6b45" opacity=".7"/>
+    <text x="41" y="98" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="12" font-weight="700" fill="#1f5135">CNN causal</text>
+  </g>
+  <line x1="252" y1="100" x2="282" y2="100" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+
+  <!-- compuerta -->
+  <g transform="translate(286 70)">
+    <circle cx="30" cy="30" r="30" fill="#e39b2d"/>
+    <text x="30" y="36" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="18" font-weight="800" fill="#fff">g</text>
+    <text x="30" y="80" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="12" font-weight="700" fill="#b56d0e">compuerta</text>
+  </g>
+
+  <!-- dos expertos -->
+  <line x1="348" y1="88" x2="398" y2="56" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+  <line x1="348" y1="112" x2="398" y2="144" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+  <g transform="translate(402 30)">
+    <rect width="118" height="48" rx="10" fill="#fff" stroke="#c8423b" stroke-width="2"/>
+    <text x="59" y="21" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="12" font-weight="800" fill="#c8423b">Experto</text>
+    <text x="59" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#24302a">interrupción</text>
+  </g>
+  <g transform="translate(402 122)">
+    <rect width="118" height="48" rx="10" fill="#fff" stroke="#2b6f8e" stroke-width="2"/>
+    <text x="59" y="21" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="12" font-weight="800" fill="#2b6f8e">Experto</text>
+    <text x="59" y="38" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#24302a">semana normal</text>
+  </g>
+
+  <!-- mezcla -->
+  <line x1="522" y1="56" x2="566" y2="92" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+  <line x1="522" y1="144" x2="566" y2="108" stroke="#7c858d" stroke-width="2" marker-end="url(#bm-flecha)"/>
+  <g transform="translate(570 78)">
+    <rect width="52" height="44" rx="10" fill="#1f5135"/>
+    <text x="26" y="29" text-anchor="middle" font-family="Nunito, Inter, sans-serif" font-size="18" font-weight="800" fill="#fff">ŷ</text>
+  </g>
+  <text x="596" y="142" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#52514e">g·h₁ + (1−g)·h₀</text>
+</svg>
