@@ -1,7 +1,7 @@
 # Revisión de literatura y matriz de novedad del modelo original
 
-Sigue la sección 6.3 del enunciado. La búsqueda se hizo el **2026-11-28** y hay que repetirla antes de
-la entrega. Los registros completos están en `literatura/novedad/`: las respuestas de cada base, los
+Sigue la sección 6.3 del enunciado. La búsqueda se hizo el **2026-11-28** y se repitió el **2026-11-30**,
+el día de la entrega, con las mismas cadenas (sección 6). Los registros completos están en `literatura/novedad/`: las respuestas de cada base, los
 resúmenes leídos, la búsqueda por citación y la de repositorios, junto con los scripts que las hacen.
 
 ## 1. Qué se busca
@@ -80,7 +80,7 @@ entrenamiento o solo aplicación.
 
 ## 4. Declaración de novedad
 
-Al mejor de nuestro conocimiento, y según la búsqueda descrita del 2026-11-28, no se encontraron
+Al mejor de nuestro conocimiento, y según la búsqueda descrita del 2026-11-28 y su repetición del 2026-11-30, no se encontraron
 estudios que pronostiquen el abastecimiento de alimentos de corredores hacia centrales mayoristas con
 una mezcla de expertos cuya compuerta se supervise con el régimen observado de interrupción del
 objetivo.
@@ -88,7 +88,9 @@ objetivo.
 - **Fuente del mecanismo:** la mezcla de expertos de Jacobs et al. (1991). La adaptación cambia la
   función de pérdida: agrega λ·BCE entre la compuerta y el régimen de la semana pronosticada.
 - **Trabajo más cercano:** Wang et al. (2026). También guía el enrutamiento hacia los extremos, pero
-  con etiquetas de *clustering* y solo en una primera etapa.
+  con etiquetas de *clustering* y solo en una primera etapa. En la repetición apareció El Mahtout y
+  Ziel (2026), que también cambia la pérdida de una mezcla de expertos para series de tiempo, pero
+  con pérdidas por experto y no supervisando la compuerta (sección 6).
 - **Clasificación:** la diferencia es de **función de pérdida y esquema de entrenamiento**, no solo de
   aplicación.
 - **Lo que no es nuevo:** las mezclas de expertos por régimen en series de tiempo son un área muy
@@ -102,16 +104,50 @@ objetivo.
 - **Profundidad de la revisión:** se revisaron títulos y resúmenes, no textos completos. Cuatro de los
   trabajos cercanos no tienen resumen en OpenAlex: EAME, Deep Statistical Jump Models, Liu (2026) y
   Chen et al. (2026).
-- **Pendiente:** repetir la búsqueda antes de la entrega y registrar la fecha.
+- **Repetición:** hecha el 2026-11-30 (sección 6). Semantic Scholar volvió a responder 429.
+
+## 6. Repetición del 2026-11-30
+
+Se corrieron de nuevo los tres scripts con las mismas cadenas: `buscar_openalex_arxiv.py`,
+`buscar_openaire.py` y `bola.py`. Los registros quedan junto a los del 28, con la fecha en el nombre
+(`busquedas_2026-11-30.json`, `openaire_2026-11-30.json` y `bola_de_nieve_2026-11-30.json`).
+Semantic Scholar respondió 429 otra vez.
+
+| Cadena | OpenAlex (28 → 30) | arXiv (28 → 30) | OpenAIRE (28 → 30) |
+| --- | --- | --- | --- |
+| C1 | 1 → 2 | 6 → 6 | 9 → 9 |
+| C2 | 77 → 77 | 14 → 14 | 17 → 19 |
+| C3 | 0 → 1 | 0 → 0 | 0 → 0 |
+| C4 | 0 → 0 | 0 → 0 | 2 → 4 |
+| C5 | 17 → 18 | 0 → 0 | 84 → 85 |
+| C6 | 5 → 7 | 0 → 0 | 76 → 77 |
+| C7 | 1 → 1 | 1 → 1 | 0 → 0 |
+
+Se leyeron los títulos nuevos, y el resumen de los tres que tocan el mecanismo o la aplicación. La
+búsqueda por citación no trajo trabajos nuevos.
+
+| Trabajo | Qué hace | Diferencia con el modelo original | Categoría |
+| --- | --- | --- | --- |
+| El Mahtout y Ziel (2026), arXiv (EliMoE) | Mezcla de expertos para series de tiempo. A la pérdida del pronóstico le suma una pérdida por experto, para que cada experto aprenda aunque su peso en la compuerta sea pequeño | También cambia la pérdida, y por un motivo parecido: la compuerta sola da poca señal. Pero no supervisa la compuerta ni usa un régimen; aquí el término nuevo es λ·BCE entre la compuerta y el régimen observado | Función de pérdida |
+| Li, Deng, Luo y Jiang (2026), *Energies* (XLTFormer) | Enrutamiento por régimen entre expertos heterogéneos para pronóstico de carga, guiado por descriptores del régimen | El régimen entra como descriptor que guía el enrutamiento, no como etiqueta que supervisa la compuerta | Función de pérdida |
+| Ozon, Diogo, Szejka y Reynoso-Meza (2026), IEEE GHTC | Alerta de picos de precios de alimentos en Brasil con una mezcla de expertos de XGBoost «consciente del régimen» e inferencia conformal adaptativa | Es la aplicación más cercana (alimentos), pero pronostica precios y no abastecimiento, con expertos de *boosting*. El resumen no dice si la compuerta se supervisa con el régimen | Aplicación y mecanismo |
+
+**Efecto en la declaración.** La declaración de la sección 4 se mantiene. Hay más trabajos que
+modifican la pérdida de una mezcla de expertos en series de tiempo, y eso confirma que la
+contribución es acotada. No apareció ninguno que supervise la compuerta con el régimen observado del
+objetivo, ni ninguno sobre abastecimiento.
 
 ## Referencias
 
+- El Mahtout, B. y Ziel, F. (2026). Fast Training of Mixture-of-Experts for Time Series Forecasting via Expert Loss Integration. *arXiv*. https://doi.org/10.48550/arxiv.2605.10330
 - Gong, M., Wang, Y., Sun, M. et al. (2026). RegimeMoE-PatchTST: Metocean-Conditioned Mixture of PatchTST Experts for Multi-Step Offshore Wind Power Forecasting. *Marine Energy Research*. https://doi.org/10.70322/mer.2026.10022
 - Jacobs, R. A., Jordan, M. I., Nowlan, S. J. y Hinton, G. E. (1991). Adaptive Mixtures of Local Experts. *Neural Computation*, 3(1), 79-87. https://doi.org/10.1162/neco.1991.3.1.79
 - Jin, H., Hong, E., Hyung, Z. et al. (2025). Beyond Hard Sharing: Efficient Multi-Task Speech-to-Text Modeling with Supervised Mixture of Experts. *Interspeech 2025*. https://doi.org/10.21437/interspeech.2025-643
 - Jordan, M. I. y Jacobs, R. A. (1994). Hierarchical Mixtures of Experts and the EM Algorithm. *Neural Computation*, 6(2), 181-214. https://doi.org/10.1162/neco.1994.6.2.181
 - Li, L., Xie, B., Sun, L. G. et al. (2026). NEST: Tackling Dataset-Level Distribution Shifts via Regime-Oriented Mixture-of-Experts. *IJCAI 2026*. https://doi.org/10.24963/ijcai.2026/308
+- Li, J., Deng, Y., Luo, G. y Jiang, Y. X. (2026). XLTFormer: Regime-Adaptive Time–Frequency Expert Routing for Multi-Step Load and Energy Forecasting. *Energies*, 19(21), 5060. https://doi.org/10.3390/en19215060
 - Lim, B., Arık, S. Ö., Loeff, N. y Pfister, T. (2021). Temporal Fusion Transformers for interpretable multi-horizon time series forecasting. *International Journal of Forecasting*, 37(4), 1748-1764. https://doi.org/10.1016/j.ijforecast.2021.03.012
+- Ozon, R. H., Diogo, R. A., Szejka, A. L. y Reynoso-Meza, G. (2026). Early Warning System for Food Price Spikes: A Regime-Aware Framework with Social Impact Quantification for Brazil. *IEEE Global Humanitarian Technology Conference (GHTC)*. https://doi.org/10.1109/ghtc71023.2026.11798178
 - Wang, J., Sanderson, J. y Woo, W. L. (2026). Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts. *Sensors*, 26(5), 1571. https://doi.org/10.3390/s26051571
 - Ye, J. y Borde, G. V. (2026). Regime-Gated Residual Mixture-of-Experts for Cross-Sectional Volatility Forecasting. *ICAIF 2026*. https://doi.org/10.1145/3858063.3858798
 - Yu, X., Zhu, K., Jiang, H. et al. (2026). GPF-EVMoLE: An ETS-Driven Variable Selection and Mixture-of-Experts Framework for Multi-Step Garlic Price Forecasting. *Sustainability*. https://doi.org/10.3390/su18094404

@@ -1,0 +1,460 @@
+{
+ "jacobs1991": {
+  "titulo": "Adaptive Mixtures of Local Experts",
+  "citado_por": 8000,
+  "referencias": 6,
+  "cita_y_supply": {
+   "total": 1,
+   "top": [
+    [
+     2026,
+     "Early Warning System for Food Price Spikes: A Regime-Aware Framework with Social Impact Quantification for Brazil"
+    ]
+   ]
+  },
+  "cita_y_regimen": {
+   "total": 28,
+   "top": [
+    [
+     2026,
+     "Regime-Gated Residual Mixture-of-Experts for Cross-Sectional Volatility Forecasting"
+    ],
+    [
+     2026,
+     "Regime-Routed Residual Mixture of Experts for Multimodal Bitcoin Realized Volatility Forecasting"
+    ],
+    [
+     2026,
+     "FAME: Forecastability-Aware Mixture of Experts for Heterogeneous Time Series Forecasting"
+    ],
+    [
+     2026,
+     "Expert Transformer: Fine-Grained Mixture-of-Experts for Time-Series forecasting"
+    ],
+    [
+     2026,
+     "A regime-specialized mixture-of-experts framework with event-driven case memory for daily multi-step streamflow forecasting"
+    ],
+    [
+     2026,
+     "Residual Mixture-of-Experts LSTM Models for Multi-Regional Wind Speed Forecasting"
+    ],
+    [
+     2026,
+     "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts"
+    ],
+    [
+     2026,
+     "Which Learned Forecaster Wins, and When? A Regime-and Horizon-Conditioned Comparison of Recurrent, Attentional, Generative and Tree-Based Stock-Forecasting Models, with a Regime-Switching Mixture of Experts"
+    ],
+    [
+     2026,
+     "GC-MoE: Hierarchical Financial Market Forecasting with Graph-Context Mixture-of-Experts"
+    ],
+    [
+     2026,
+     "DMoE: Multi-scale Mixture of Experts with Adaptive KANs for Time Series Forecasting"
+    ],
+    [
+     2026,
+     "Stock return forecasting and portfolio construction using an event-conditional mixture-of-experts framework"
+    ],
+    [
+     2026,
+     "FDG-MoE: Frequency-Disentangled Graph Mixture-of-Experts for Non-Stationary Interbank Network Forecasting"
+    ],
+    [
+     2026,
+     "FKDM: a frequency-guided Koopman dynamics model with heterogeneous mixture-of-experts for robust daily runoff forecasting under non-stationarity"
+    ],
+    [
+     2026,
+     "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift"
+    ],
+    [
+     2026,
+     "Regime-Aware Gated Ensemble for Monthly Temperature Forecasting in Nineveh Governorate"
+    ],
+    [
+     2025,
+     "Regime-adaptive partial differential equations for interpretable multi-ethnic urban modeling"
+    ],
+    [
+     2026,
+     "Super-Linear: A Lightweight Pretrained Mixture of Linear Experts for Time Series Forecasting"
+    ],
+    [
+     2026,
+     "CATF: A Manager-Worker Framework for Context-Aware Time-Series Forecasting"
+    ],
+    [
+     2026,
+     "FMoE: Frequency-Guided Multi-Period MoE Modeling for Time Series Forecasting"
+    ],
+    [
+     2026,
+     "COSMOS: Soft Mechanism Mixtures with Verifiable Routing for Long-Horizon PDE Forecasting"
+    ],
+    [
+     2026,
+     "ECTO: Exogenous-Conditioned Temporal Operator for Ultra-Short-Term Wind Power Forecasting"
+    ],
+    [
+     2026,
+     "Early Warning System for Food Price Spikes: A Regime-Aware Framework with Social Impact Quantification for Brazil"
+    ],
+    [
+     2026,
+     "A Unified Mamba--MoE Surrogate for Closed-Loop Simulation and Measurement-Window Forecasting of Inverter Transients"
+    ],
+    [
+     2026,
+     "RegimeMoE-PatchTST: Metocean-Conditioned Mixture of PatchTST Experts for Multi-Step Offshore Wind Power Forecasting"
+    ],
+    [
+     2025,
+     "‘Where the Creeks Run Dry or Ten Feet High’: A Probabilistic Approach to Stage Height Forecasting in Australia"
+    ],
+    [
+     2026,
+     "Adaptive expert-guided deep imbalanced regression for global PM2.5 forecasting with temporal convolutional networks and GEOS-FP inputs"
+    ],
+    [
+     2026,
+     "Deep Reinforcement Control for Precipitation Prediction and Cloud-Seeding Decisions in Morocco and the Iberian Peninsula"
+    ],
+    [
+     2026,
+     "Physics-guided urban flood modeling: spatial heterogeneity and diagnostic attribution via CMoE-HDAF"
+    ]
+   ]
+  }
+ },
+ "lim2021_tft": {
+  "titulo": "Temporal Fusion Transformers for interpretable multi-horizon time series forecasting",
+  "citado_por": 5334,
+  "referencias": 42,
+  "cita_y_supply": {
+   "total": 15,
+   "top": [
+    [
+     2025,
+     "An Integrated Deep Learning and Reinforcement Learning Framework for Profit Maximization in Perishable Food Supply Chains"
+    ],
+    [
+     2026,
+     "Intelligent Predictive Optimization Framework for Demand Forecasting and Inventory Planning in Food Supply Chains"
+    ],
+    [
+     2026,
+     "Artificial intelligence for smarter agricultural supply chains: Market forecasting, risk management and operational efficiency"
+    ],
+    [
+     2022,
+     "Advances in Time Series Forecasting Development for Power Systems’ Operation with MLOps"
+    ],
+    [
+     2026,
+     "Trees Still Beat Transformers for Day-Ahead Electricity Price Forecasting"
+    ],
+    [
+     2025,
+     "Εργαλεία τεχνητής νοημοσύνης για τις σύγχρονες αγορές ηλεκτρικής ενέργειας"
+    ],
+    [
+     2025,
+     "Harnessing Generative AI Models for Predicting Seasonal and Regional Demand in the Fruit Business"
+    ],
+    [
+     2026,
+     "BENCHMARKING STATISTICAL, MACHINE LEARNING, DEEP LEARNING, AND HYBRID FORECASTING MODELS FOR GLOBAL RENEWABLE ENERGY CONSUMPTION: A WALK-FORWARD CROSS-VALIDATION STUDY WITH STRUCTURAL BREAK ANALYSIS"
+    ],
+    [
+     2026,
+     "DriftGuard: A Hierarchical Framework for Concept Drift Detection and Remediation in Supply Chain Forecasting"
+    ],
+    [
+     2026,
+     "Tracing working capital pressure in concentrated supply chains with temporal graph transformers"
+    ],
+    [
+     2026,
+     "Energy transition and geopolitical risk in clean and fossil energy with multiscale time-varying connectedness and deep learning forecasts"
+    ],
+    [
+     2025,
+     "Intelligent Deep Learning Framework for Real-Time Agricultural Price Prediction using NBEATS-X"
+    ],
+    [
+     2026,
+     "Deep Learning Benchmark for National Electricity Consumption Forecasting: Architecture Comparison and Energy Security Implications for Türkiye"
+    ],
+    [
+     2026,
+     "MetalOps: an Evidence-Grounded Human-in-the-Loop Agent Framework for Risk-Aware Metal Procurement"
+    ],
+    [
+     2026,
+     "Supply Chain Resilience Optimization Integrating Transformers and Multi-Agent Reinforcement Learning"
+    ]
+   ]
+  },
+  "cita_y_regimen": {
+   "total": 17,
+   "top": [
+    [
+     2026,
+     "Regime-Routed Residual Mixture of Experts for Multimodal Bitcoin Realized Volatility Forecasting"
+    ],
+    [
+     2026,
+     "Residual Mixture-of-Experts LSTM Models for Multi-Regional Wind Speed Forecasting"
+    ],
+    [
+     2026,
+     "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts"
+    ],
+    [
+     2026,
+     "Which Learned Forecaster Wins, and When? A Regime-and Horizon-Conditioned Comparison of Recurrent, Attentional, Generative and Tree-Based Stock-Forecasting Models, with a Regime-Switching Mixture of Experts"
+    ],
+    [
+     2026,
+     "GC-MoE: Hierarchical Financial Market Forecasting with Graph-Context Mixture-of-Experts"
+    ],
+    [
+     2026,
+     "Cortico-striatal forecast network: risk-sensitive reinforcement routing for horizon-conditioned mixture-of-experts in time series forecasting"
+    ],
+    [
+     2026,
+     "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift"
+    ],
+    [
+     2026,
+     "Fuzzy-MoE: Interpretable Regime-Conditioned Expert Routing for Non-Stationary Multivariate Time Series Forecasting"
+    ],
+    [
+     2026,
+     "Sky Conditions-Driven Architectures for Short-Term PV Power Forecasting"
+    ],
+    [
+     2026,
+     "Super-Linear: A Lightweight Pretrained Mixture of Linear Experts for Time Series Forecasting"
+    ],
+    [
+     2026,
+     "MoHETS: Long-term Time Series Forecasting with Mixture-of-Heterogeneous-Experts"
+    ],
+    [
+     2026,
+     "CATF: A Manager-Worker Framework for Context-Aware Time-Series Forecasting"
+    ],
+    [
+     2026,
+     "Hierarchical Multi-Task Learning with Liquidity-Aware Signals for Stock Forecasting"
+    ],
+    [
+     2026,
+     "ECTO: Exogenous-Conditioned Temporal Operator for Ultra-Short-Term Wind Power Forecasting"
+    ],
+    [
+     2026,
+     "RegimeMoE-PatchTST: Metocean-Conditioned Mixture of PatchTST Experts for Multi-Step Offshore Wind Power Forecasting"
+    ],
+    [
+     2025,
+     "Seeing Sequences like Humans: Pattern Classification Driven Time-Series Forecasting via Vision Language Models"
+    ],
+    [
+     2026,
+     "Adaptive Horizon-Aware Model Selection and Routing for Multi-Step Water Quality Prediction: An Integrative Review"
+    ]
+   ]
+  }
+ },
+ "wang2026_wlmoe": {
+  "titulo": "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts",
+  "citado_por": 5,
+  "referencias": 42,
+  "cita_y_supply": {
+   "total": 0,
+   "top": []
+  },
+  "cita_y_regimen": {
+   "total": 2,
+   "top": [
+    [
+     2026,
+     "A regime-specialized mixture-of-experts framework with event-driven case memory for daily multi-step streamflow forecasting"
+    ],
+    [
+     2026,
+     "Adaptive Horizon-Aware Model Selection and Routing for Multi-Step Water Quality Prediction: An Integrative Review"
+    ]
+   ]
+  },
+  "referencias_titulos": [
+   [
+    1978,
+    "Regression Quantiles"
+   ],
+   [
+    2021,
+    "Informer: Beyond Efficient Transformer for Long Sequence Time-Series Forecasting"
+   ],
+   [
+    1991,
+    "Adaptive Mixtures of Local Experts"
+   ],
+   [
+    2017,
+    "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer"
+   ],
+   [
+    2021,
+    "Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting"
+   ],
+   [
+    2023,
+    "A Time Series is Worth 64 Words: Long-term Forecasting with Transformers"
+   ],
+   [
+    2023,
+    "Are Transformers Effective for Time Series Forecasting?"
+   ],
+   [
+    2021,
+    "Temporal Fusion Transformers for interpretable multi-horizon time series forecasting"
+   ],
+   [
+    2021,
+    "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity"
+   ],
+   [
+    2018,
+    "Forecasting at Scale"
+   ],
+   [
+    2019,
+    "DeepAR: Probabilistic forecasting with autoregressive recurrent networks"
+   ],
+   [
+    1994,
+    "Hierarchical Mixtures of Experts and the EM Algorithm"
+   ],
+   [
+    2017,
+    "Counterfactual Explanations Without Opening the Black Box: Automated Decisions and the GDPR"
+   ],
+   [
+    2017,
+    "Temporal Convolutional Networks for Action Segmentation and Detection"
+   ],
+   [
+    2020,
+    "N-BEATS: Neural basis expansion analysis for interpretable time series forecasting"
+   ],
+   [
+    2015,
+    "Time-series clustering – A decade review"
+   ],
+   [
+    2017,
+    "Time Series Analysis and Its Applications: With R Examples"
+   ],
+   [
+    1996,
+    "Hidden Markov models"
+   ],
+   [
+    2021,
+    "Scaling Vision with Sparse Mixture of Experts"
+   ],
+   [
+    2015,
+    "k-Shape: Efficient and Accurate Clustering of Time Series"
+   ],
+   [
+    2023,
+    "TSMixer: An All-MLP Architecture for Time Series Forecasting"
+   ],
+   [
+    2022,
+    "Deep Learning for Time Series Forecasting: Tutorial and Literature Survey"
+   ],
+   [
+    2015,
+    "Kalman Filter and Its Application"
+   ],
+   [
+    2017,
+    "SMOGN: a Pre-processing Approach for Imbalanced Regression"
+   ],
+   [
+    2017,
+    "ARIMA Models"
+   ],
+   [
+    2022,
+    "On the Representation Collapse of Sparse Mixture of Experts"
+   ],
+   [
+    2023,
+    "PatchMixer: A Patch-Mixing Architecture for Long-Term Time Series Forecasting"
+   ],
+   [
+    2022,
+    "On Supervised Class-Imbalanced Learning: An Updated Perspective and Some Key Challenges"
+   ],
+   [
+    2023,
+    "Outcome class imbalance and rare events: An underappreciated complication for overdose risk prediction modeling"
+   ],
+   [
+    2023,
+    "Optimal Fusion of Multispectral Optical and SAR Images for Flood Inundation Mapping through Explainable Deep Learning"
+   ],
+   [
+    2024,
+    "COMPARATIVE ANALYSIS OF TIME SERIES FORECASTING MODELS USING ARIMA AND NEURAL NETWORK AUTOREGRESSION METHODS"
+   ],
+   [
+    2025,
+    "Accelerated and Interpretable Flood Susceptibility Mapping Through Explainable Deep Learning with Hydrological Prior Knowledge"
+   ],
+   [
+    2022,
+    "Towards Understanding Mixture of Experts in Deep Learning"
+   ],
+   [
+    2019,
+    "Introduction to Dynamic Linear Models for Time Series Analysis"
+   ],
+   [
+    2023,
+    "XFIMNet: an Explainable deep learning architecture for versatile flood inundation mapping with synthetic aperture radar and multi-spectral optical images"
+   ],
+   [
+    2024,
+    "A novel gradient boosting approach for imbalanced regression"
+   ],
+   [
+    2025,
+    "GradCFA: A Hybrid Gradient-Based Counterfactual and Feature Attribution Explanation Algorithm for Local Interpretation of Neural Networks"
+   ],
+   [
+    2025,
+    "On Risk Assessment for Out-of-Distribution Detection"
+   ],
+   [
+    2018,
+    "Counterfactual explanations without opening the black box: automated decisions and the GDPR"
+   ],
+   [
+    2022,
+    "Towards Understanding the Mixture-Of-Experts Layer in Deep Learning"
+   ]
+  ]
+ }
+}

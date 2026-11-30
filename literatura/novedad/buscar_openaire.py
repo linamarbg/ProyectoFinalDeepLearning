@@ -26,4 +26,4 @@ for k, q in CADENAS.items():
     lst = lst if isinstance(lst, list) else [lst]
     out[k] = {"q": q, "total": int(d["response"]["header"]["total"]["$"]), "top": [{"titulo": titulo(x), "anio": anio(x)} for x in lst]}
     print(k, out[k]["total"], flush=True); time.sleep(2)
-json.dump(out, open("openaire_2026-11-28.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open("openaire_" + __import__("datetime").date.today().isoformat() + ".json", "w"), ensure_ascii=False, indent=1)
