@@ -127,9 +127,15 @@ el régimen definido por el problema (razón < 0,5 en t+1). El trabajo más cerc
 al., 2026), usa etiquetas de clustering y solo en una primera etapa. La contribución es acotada, y
 así lo decimos.
 
+**¿Y EliMoE, que también cambia la pérdida?**
+Apareció al repetir la búsqueda el 30 de noviembre (El Mahtout y Ziel, 2026). Suma una pérdida
+por experto para que cada experto aprenda aunque la compuerta le dé poco peso. Es un motivo
+parecido al nuestro, pero no supervisa la compuerta ni usa el régimen. Nuestro término es λ·BCE
+entre la compuerta y el régimen observado de t+1, y ese no lo encontramos.
+
 **¿Buscaron en Scopus o en Web of Science?**
 Desde el script no fue posible. Consultamos OpenAlex, arXiv y OpenAIRE, más búsqueda por citación y
-en GitHub, y lo declaramos como limitación.
+en GitHub, el 28 y otra vez el 30 de noviembre, y lo declaramos como limitación.
 
 ### Sobre reproducibilidad y limitaciones
 
