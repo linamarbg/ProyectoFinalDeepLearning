@@ -1,8 +1,5 @@
 # Declaración de autoría, contribuciones y uso de herramientas (Entregable 3)
 
-> **Borrador para completar y firmar.** Las partes entre corchetes las escribe cada autor. Sin las dos
-> firmas, esta página no está cerrada.
-
 ## Autores
 
 Lina Margarita Buelvas y Camilo Molina Guerrero.
@@ -61,7 +58,8 @@ entregables 1 y 2.
 
 Las decisiones fueron de Camilo, y quedaron registradas en la conversación con la herramienta y en
 los correos:
-- mantener Dominick como tercer conjunto adicional, sin excluirlo;
+- mantener Dominick como tercer conjunto adicional y, el 2026-11-30, aceptar su exclusión por cómputo,
+  que propuso Lina (sección 9 de `preregistro/conjuntos_adicionales.md`);
 - correr la definitiva del original en su computador y no en el Colab de Lina;
 - hacer el análisis R3 con las 10 semillas comunes, como desviación declarada, en lugar de correr las
   semillas 11 y 12 de los rivales;
@@ -73,8 +71,11 @@ La herramienta no tomó decisiones de diseño ni de análisis por su cuenta. Las
 la de λ, la R3 y la selección en validación, quedaron escritas antes de ver los resultados que
 deciden, y lo que se vio antes se declara.
 
-[Camilo: completar qué partes revisó personalmente, línea por línea o en sus resultados, y qué
-corrigió de lo que hizo la herramienta.]
+Camilo revisó los resultados, las cifras y las decisiones que la herramienta le presentó durante el
+trabajo, y aprobó cada desviación declarada, cada correo y cada publicación. Él mismo entró a las
+cuentas de Render y de Zenodo. No revisó línea por línea el código que escribió la herramienta: su
+revisión fue de resultados y de decisiones. Las correcciones de cifras y de redacción que la
+herramienta hizo sobre su propio texto quedaron en el historial de git.
 
 **Lado de Lina.** En el Entregable 3, la herramienta hizo lo siguiente por encargo de Lina:
 - escribió el código, las pruebas y los textos de las ramas `lina/*` y de `lina/contrastes-m4`;
@@ -97,7 +98,7 @@ dio el permiso de Drive de cada sesión de Colab ella misma.
 los corredores con los microdatos SIPSA del DANE), las decisiones registradas en `DECISIONES.md`, la
 decisión de tamizaje de cada registro de la literatura, la aprobación de los preregistros, la
 exclusión de Dominick, la aprobación de cada envío y de cada publicación, la sustentación oral y
-estas firmas. [Camilo: confirmar o completar lo que corresponde a su parte.]
+estas firmas.
 
 ## Archivo y cita
 
@@ -112,4 +113,4 @@ autores lo aprueben. Hasta entonces, el enlace del DOI no resuelve. La forma de 
 | Autor | Firma | Fecha |
 | --- | --- | --- |
 | Lina Margarita Buelvas | Lina Margarita Buelvas (firmado) | 2026-11-29 |
-| Camilo Molina Guerrero | | |
+| Camilo Molina Guerrero | Camilo Molina Guerrero (firmado) | 2026-11-30 |
