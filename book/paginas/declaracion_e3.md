@@ -15,12 +15,20 @@ completa.
 
 **Lina Margarita Buelvas** (ramas `lina/*`):
 - semillas 9 y 10 de los 15 modelos, y el análisis del E2 repetido con diez semillas
-  (`resultados/semillas_e3/`);
-- conjuntos adicionales: descarga, selección, preregistro, adaptador y corridas
-  (`src/conjuntos_adicionales.py`, `src/panel_adicional.py`, `src/corridas_adicionales.py`), y
-  resultados de ILINet;
-- las corridas en GPU de Colab de la familia y de los conjuntos adicionales;
-- [Lina: completar].
+  (`src/semillas_e3.py`, `resultados/semillas_e3/`);
+- conjuntos adicionales: selección de M4, Dominick e ILINet antes de correr cualquier modelo,
+  descarga con hash, adaptador al panel y prueba congelada (`src/conjuntos_adicionales.py`,
+  `src/panel_adicional.py`), y su preregistro (`preregistro/conjuntos_adicionales.md`), aprobado
+  por Lina el 2026-11-25;
+- la exclusión de Dominick por cómputo, decidida antes de entrenar cualquier modelo en él y
+  registrada como desviación en la sección 9 del preregistro;
+- las corridas en GPU de Colab de la familia en ILINet y en M4, repartidas en cuatro partes y dos
+  cuentas (`src/corridas_adicionales.py`), y la del modelo original en M4;
+- referencias ingenuas y δ de cada conjunto adicional (`src/referencias_adicionales.py`);
+- unión de las partes de M4, condición 4 de R3 y análisis entre conjuntos
+  (`src/analisis_conjuntos_e3.py`, `resultados/conjuntos_adicionales/analisis_e3/`);
+- correcciones del libro, de la ficha del modelo y de la presentación con M4, y publicación del libro
+  del 2026-11-29.
 
 **Camilo Molina Guerrero** (ramas `camilo/*`, PR #20 a #37):
 - estándar, protocolo y análisis de potencia del E3 (`experiments/`);
@@ -68,10 +76,28 @@ deciden, y lo que se vio antes se declara.
 [Camilo: completar qué partes revisó personalmente, línea por línea o en sus resultados, y qué
 corrigió de lo que hizo la herramienta.]
 
-**Lado de Lina.** [Lina: describir el uso de herramientas de IA en su parte.]
+**Lado de Lina.** En el Entregable 3, la herramienta hizo lo siguiente por encargo de Lina:
+- escribió el código, las pruebas y los textos de las ramas `lina/*` y de `lina/contrastes-m4`;
+- preparó y lanzó los cuadernos de Colab, vigiló las corridas y las retomó tras los cortes;
+- juntó los resultados de M4 y verificó que no hubiera corridas repetidas ni evaluaciones de la
+  prueba sin constancia;
+- redactó los correos de coordinación con Camilo, que Lina revisó antes de enviarlos desde su
+  cuenta, y el guion de la sustentación.
 
-**Lo que no hizo ninguna herramienta.** [Completar entre los dos; por ejemplo, la elección del
-problema, las decisiones registradas en `DECISIONES.md` y la sustentación.]
+Las decisiones fueron de Lina: el reparto de las corridas entre cuentas, la exclusión de Dominick, la
+aprobación del preregistro de los conjuntos adicionales y el tamizaje de la literatura del E1.
+
+Lina revisó el preregistro de los conjuntos adicionales antes de aprobarlo, el estado de cada corrida
+en Colab y los resultados de M4 antes de unirlos, y leyó cada correo antes de autorizar su envío.
+Corrigió o rechazó propuestas de la herramienta: mantuvo las corridas en Tesla T4 cuando la
+herramienta propuso pasarlas a A100, pidió esperar una GPU en su cuenta en lugar de correr en CPU, y
+dio el permiso de Drive de cada sesión de Colab ella misma.
+
+**Lo que no hizo ninguna herramienta.** La elección del problema y de los datos (el abastecimiento de
+los corredores con los microdatos SIPSA del DANE), las decisiones registradas en `DECISIONES.md`, la
+decisión de tamizaje de cada registro de la literatura, la aprobación de los preregistros, la
+exclusión de Dominick, la aprobación de cada envío y de cada publicación, la sustentación oral y
+estas firmas. [Camilo: confirmar o completar lo que corresponde a su parte.]
 
 ## Archivo y cita
 
@@ -85,5 +111,5 @@ autores lo aprueben. Hasta entonces, el enlace del DOI no resuelve. La forma de 
 
 | Autor | Firma | Fecha |
 | --- | --- | --- |
-| Lina Margarita Buelvas | | |
+| Lina Margarita Buelvas | Lina Margarita Buelvas (firmado) | 2026-11-29 |
 | Camilo Molina Guerrero | | |
