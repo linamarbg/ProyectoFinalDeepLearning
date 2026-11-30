@@ -295,7 +295,7 @@ s = contenido("Protocolo confirmatorio: las seis condiciones de R3", "Validació
 const reglas = [["1", "Media menor", "MAE medio del original menor que el de cada uno de los 15 rivales"],
                 ["2", "Tres pruebas", "t pareada, Diebold–Mariano (HLN) y bootstrap por bloques rechazan en los 15 contrastes, con Holm e IC 95 % bajo −δ"],
                 ["3", "Efecto", "|δ de Cliff| ≥ 0,147 o |dz| ≥ 0,2"],
-                ["4", "Generalización", "Mejor MAE en al menos 2 de 3 conjuntos adicionales y nunca significativamente peor"],
+                ["4", "Generalización", "Mejor MAE en los 2 conjuntos adicionales (Dominick quedó fuera) y nunca significativamente peor"],
                 ["5", "Adecuación", "Condiciones (i) a (iv) del E2, con Mincer–Zarnowitz y la tabla B"],
                 ["6", "Robustez", "Misma conclusión con Wilcoxon, Nadeau–Bengio y las semillas 1 a 8"]];
 reglas.forEach(([n, t, d], i) => {
@@ -337,10 +337,14 @@ if (D.conformal) {
   cifra(s, `${pct(D.conformal.cobertura_min, 1)}`, `cobertura del intervalo conformal al 90 % en los 15 modelos (máx. ${pct(D.conformal.cobertura_max, 1)})`, 0.6, 1.5, 3.9);
   cifra(s, `±${num(D.conformal.ancho_medio / 2, 2)}`, "medio ancho del intervalo en y: el modelo distingue regímenes, no volúmenes exactos", 4.7, 1.5, 3.9);
 }
-cifra(s, D.ilinet ? `${D.ilinet.length}` : "—", "modelos ya evaluados en ILINet; M4 y Dominick en curso", 8.8, 1.5, 3.9);
+const AD = D.adicionales;
+cifra(s, AD ? `${AD.posicion_original.m4_semanal}.º y ${AD.posicion_original.ilinet}.º` : "—",
+      "puesto del original entre 16 en M4 y en ILINet; Dominick excluido", 8.8, 1.5, 3.9);
+const peor = AD && AD.peores && AD.peores.length ? AD.peores[0] : null;
 lista(s, ["Cobertura en semanas de interrupción: " + (D.conformal ? `${pct(D.conformal.interrupcion_min, 1)} a ${pct(D.conformal.interrupcion_max, 1)}` : "—"),
           "Pareto error–latencia: TFT, Transformer, CNN, MLP, MLP (E2) y lineal",
-          "Pendiente: el original en los conjuntos adicionales (condición 4), su calibración de la compuerta y su robustez"],
+          (AD ? `Condición 4: ${AD.condicion_4 ? "se cumple" : "no se cumple"}` : "Condición 4: —") +
+            (peor ? `; en M4 el original es peor que ${NOMBRE[peor.rival] || peor.rival} (+${num(peor.dif_media, 5)}, p de Holm ${num(peor.p_t_holm, 4)})` : "")],
       { x: 0.6, y: 3.8, w: 12.1, h: 2.8, fontSize: 15 });
 
 // 14. Conclusiones ------------------------------------------------------------------------------------
@@ -360,7 +364,7 @@ const cols = [
   ["Trabajo futuro", HEX.gris, [
     "Horizontes de más de una semana y pronóstico por cuantiles",
     "Compuerta con más de dos regímenes (caída parcial, recuperación)",
-    "Validar en los tres conjuntos adicionales y con datos de 2026",
+    "Validar en Dominick y con datos de 2026",
     "Llevar la alerta de interrupción a un tablero operativo"]],
 ];
 cols.forEach(([t0, color, items], i) => {

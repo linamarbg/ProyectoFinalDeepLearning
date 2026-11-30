@@ -11,8 +11,9 @@
     "potencia": "experiments/potencia_e3.json (árbol de trabajo)",
     "conformal": "estadistica/resultados_e3_incertidumbre/conformal_resumen.csv (árbol de trabajo)",
     "r3": "estadistica/resultados_e3/global.json (árbol de trabajo)",
-    "original_2025": "/Users/cjmolina/proyecto_dl_corridas/original_def/resultados/metricas_por_corrida.csv (carpeta local)",
-    "ilinet": "resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv (árbol de trabajo)"
+    "ilinet": "resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv (árbol de trabajo)",
+    "adicionales": "resultados/conjuntos_adicionales/analisis_e3/resumen.json (árbol de trabajo)",
+    "original_2025": "/Users/cjmolina/proyecto_dl_corridas/original_def/resultados/metricas_por_corrida.csv (carpeta local)"
   },
   "panel": {
     "filas": 744921,
@@ -456,12 +457,6 @@
     "potencia_conjunta_delta": 0.9913593435996549,
     "nota": "R3 completa exige además las condiciones 4 (conjuntos adicionales) y 5 (adecuación)."
   },
-  "original_2025": {
-    "semillas": 10,
-    "mae_media": 0.2732260725573193,
-    "mae_de": 0.00045310040816502685,
-    "auc_media": 0.759907571745493
-  },
   "ilinet": [
     {
       "modelo": "cnn",
@@ -538,5 +533,55 @@
       "mean": 0.07518,
       "count": 10
     }
-  ]
+  ],
+  "adicionales": {
+    "condicion_4": false,
+    "original_menor_mae_medio": {
+      "m4_semanal": false,
+      "ilinet": false
+    },
+    "original_significativamente_peor": {
+      "ilinet": false,
+      "m4_semanal": true
+    },
+    "posicion_original": {
+      "m4_semanal": 4,
+      "ilinet": 3
+    },
+    "mejor_modelo": {
+      "m4_semanal": "patchtst",
+      "ilinet": "tft"
+    },
+    "friedman_iman_davenport": {
+      "chi2": 28.058823529411768,
+      "p_chi2": 0.02120370951898846,
+      "F": 3.312500000000001,
+      "gl": [
+        15,
+        30
+      ],
+      "p_F": 0.002543123963644481,
+      "n_bloques": 3.0,
+      "k": 16.0
+    },
+    "conjuntos_entre": [
+      "sipsa",
+      "m4_semanal",
+      "ilinet"
+    ],
+    "peores": [
+      {
+        "conjunto": "m4_semanal",
+        "rival": "patchtst",
+        "dif_media": 0.0006205765996832,
+        "p_t_holm": 0.006799768368392
+      }
+    ]
+  },
+  "original_2025": {
+    "semillas": 10,
+    "mae_media": 0.2732260725573193,
+    "mae_de": 0.00045310040816502685,
+    "auc_media": 0.759907571745493
+  }
 }

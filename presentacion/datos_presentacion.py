@@ -144,6 +144,14 @@ def main() -> int:
     fuente("ilinet", "resultados/conjuntos_adicionales/ilinet/metricas_por_corrida.csv", o)
     d["ilinet"] = il.groupby("modelo")["mae"].agg(["mean", "count"]).round(5).reset_index().to_dict("records") if il is not None else None
 
+    ad, o = js("resultados/conjuntos_adicionales/analisis_e3/resumen.json")
+    fuente("adicionales", "resultados/conjuntos_adicionales/analisis_e3/resumen.json", o)
+    pares, _ = csv("resultados/conjuntos_adicionales/analisis_e3/consistencia_por_conjunto.csv")
+    if ad is not None and pares is not None:
+        peores = pares[pares["original_peor"]]
+        ad["peores"] = peores[["conjunto", "rival", "dif_media", "p_t_holm"]].to_dict("records")
+    d["adicionales"] = ad
+
     salida = RAIZ / "presentacion" / "datos.json"
     import math
 
