@@ -32,7 +32,10 @@ ADECUACION_E2 = RAIZ / "estadistica" / "resultados_e2" / "adecuacion.csv"
 R3 = RAIZ / "estadistica" / "resultados_e3"
 ADICIONALES = RAIZ / "resultados" / "conjuntos_adicionales"
 PRUEBAS = RAIZ / "src" / "pruebas" / "test_modelo_original.py"
-CONJUNTOS = {"m4": "M4 semanal", "dominick": "Dominick", "ilinet": "ILINet por estado"}
+CONJUNTOS = {"m4_semanal": "M4 semanal", "ilinet": "ILINet por estado"}
+# Dominick quedó fuera antes de entrenar ningún modelo (sección 9 de preregistro/conjuntos_adicionales.md).
+EXCLUIDOS = {"dominick": "Dominick"}
+ANALISIS_E3 = ADICIONALES / "analisis_e3"
 ETIQUETA = "protocolo-e3"
 PENDIENTE = "*Pendiente: `{}` todavía no existe en esta rama.*"
 NOMBRE = {**NOMBRE, "original": "Modelo original"}
@@ -138,7 +141,7 @@ def seccion_formulacion(par: dict | None) -> list[str]:
             "\\text{base}_8)$ y la interrupción es una razón menor que 0,5. La pérdida de entrenamiento es", "",
             "$$", "\\mathcal{L} = \\frac{1}{B}\\sum_{j=1}^{B} |\\hat y_j - y_j| + \\lambda \\cdot \\frac{1}{B}"
             "\\sum_{j=1}^{B} \\operatorname{BCE}\\bigl(g(z_j), s_j\\bigr)", "$$ (eq-perdida)", "",
-            "con λ = 0,5 provisional, que se fija en el desarrollo con k1 a k3. La validación, la parada "
+            "con λ = 0,5, fijado el 2026-11-28 con el desarrollo en k1 a k3 (`experiments/design_log.md`). La validación, la parada "
             "temprana y la métrica son solo el MAE.", "",
             "**Gradiente respecto del logit de la compuerta.** Con $a = u^\\top z + c_0$ y $g = \\sigma(a)$, para "
             "una observación,", "",
@@ -334,16 +337,45 @@ def pagina_evaluacion() -> str:
                 if "original" in medias else "*pendiente*")
         filas.append(f"| {nom} | {len(m)} | {m['semilla'].nunique()} | {NOMBRE.get(medias.index[0], medias.index[0])} "
                      f"({n(medias.iloc[0])}) | {orig} |")
+    filas += [f"| {nom} | *excluido* (sección 9 del preregistro) | | | |" for nom in EXCLUIDOS.values()]
     lin += filas + [""]
     lin.append("Fuente: `resultados/conjuntos_adicionales/<conjunto>/metricas_por_corrida.csv` (rivales, en T4) y "
-               "`resultados/conjuntos_adicionales_original/<conjunto>/` (el original, en MPS, con las mismas tres tasas "
-               "y semillas 1 a 10)." if alguno else
+               "`resultados/conjuntos_adicionales_original/<conjunto>/` (el original, con las mismas tres tasas y "
+               "semillas 1 a 10; en ILINet corrió en MPS y en M4 en T4)." if alguno else
                PENDIENTE.format("resultados/conjuntos_adicionales/"))
     lin += ["", "La condición 4 de R3 se decide dentro de cada conjunto, con contrastes por semillas y Holm "
             "(`consistencia_por_conjunto`). La prueba entre conjuntos (Friedman con Iman–Davenport y la prueba "
-            "bayesiana de rangos con signo) se informa, pero con tres o cuatro conjuntos tiene potencia muy "
+            "bayesiana de rangos con signo) se informa, pero con tres conjuntos tiene potencia muy "
             "limitada.", ""]
+    lin += seccion_condicion_4()
     return "\n".join(lin)
+
+
+def seccion_condicion_4() -> list[str]:
+    """Condición 4 y prueba entre conjuntos, desde `resultados/conjuntos_adicionales/analisis_e3/`."""
+    resumen = ANALISIS_E3 / "resumen.json"
+    if not resumen.exists():
+        return [PENDIENTE.format(rel(resumen)), ""]
+    r = json.loads(resumen.read_text(encoding="utf-8"))
+    pares = pd.read_csv(ANALISIS_E3 / "consistencia_por_conjunto.csv")
+    lin = ["## Condición 4 y comparación entre conjuntos", "",
+           "Con Dominick fuera, la condición 4 exige que el original tenga el menor MAE medio en los dos "
+           "conjuntos adicionales y que no sea significativamente peor que ningún rival en ninguno (t pareada "
+           "por semillas, con Holm dentro de cada conjunto). Código: `src/analisis_conjuntos_e3.py`, que usa "
+           "`consistencia_por_conjunto` y `entre_conjuntos` de `estadistica/ejecutar_e3.py`.", "",
+           "| Conjunto | Puesto del original | Mejor modelo | Rivales significativamente mejores |",
+           "| --- | --- | --- | --- |"]
+    for c, nom in CONJUNTOS.items():
+        peores = pares[(pares["conjunto"] == c) & pares["original_peor"]]
+        txt = ", ".join(f"{NOMBRE.get(x.rival, x.rival)} (+{n(x.dif_media, 5)}, p de Holm {p(x.p_t_holm)})"
+                        for x in peores.itertuples()) or "ninguno"
+        lin.append(f"| {nom} | {r['posicion_original'][c]} de 16 | {NOMBRE.get(r['mejor_modelo'][c], r['mejor_modelo'][c])} | {txt} |")
+    fr = r["friedman_iman_davenport"]
+    lin += ["", f"**Condición 4: {'se cumple' if r['condicion_4'] else 'no se cumple'}.** Entre SIPSA, M4 e ILINet "
+            f"(MAE de cada modelo dividido por el de la mediana del entrenamiento), Friedman con Iman–Davenport da "
+            f"F = {n(fr['F'], 2)}, p = {p(fr['p_F'])}. Con tres conjuntos, ningún Wilcoxon por pares puede bajar de "
+            f"p = 0,25, así que esa prueba no separa modelos. Fuente: `{rel(ANALISIS_E3)}/`.", ""]
+    return lin
 
 
 # --- Estado del entregable ---------------------------------------------------------------------
@@ -357,6 +389,7 @@ def pagina_resumen() -> str:
         (f"Etiqueta `{ETIQUETA}`", etiqueta_existe()),
         ("Corridas del original en 2025", (R3 / "global.json").exists()),
         *[(f"Corridas en {nom}", (ADICIONALES / c / "metricas_por_corrida.csv").exists()) for c, nom in CONJUNTOS.items()],
+        ("Condición 4 y comparación entre conjuntos", (ANALISIS_E3 / "resumen.json").exists()),
         ("Semillas 9 y 10 de los rivales y análisis con diez", (RAIZ / "resultados" / "semillas_e3" / "comparacion_10" / "resumen.md").exists()),
         ("Desarrollo del original (k1 a k3) y λ fijado", (RAIZ / "resultados" / "original_desarrollo.csv").exists()),
         ("Tasa del original elegida en k4", (RAIZ / "resultados" / "original_tasa.csv").exists()),
@@ -377,8 +410,9 @@ def pagina_resumen() -> str:
            "1. Una mezcla de dos expertos con compuerta supervisada por el régimen de abastecimiento, sobre la CNN "
            "del E1, que ataca el mayor error en las semanas de interrupción.",
            "2. Una cota de Lipschitz demostrada para esa composición, con verificación numérica.",
-           "3. Una comparación preregistrada contra 15 rivales con 12 semillas, tres pruebas por contraste y "
-           "Holm, en el panel SIPSA y en tres conjuntos adicionales.", ""]
+           "3. Una comparación preregistrada contra 15 rivales con 10 semillas comunes, tres pruebas por contraste y "
+           "Holm, en el panel SIPSA y en dos conjuntos adicionales (M4 e ILINet; Dominick quedó fuera, sección 9 "
+           "del preregistro).", ""]
     return "\n".join(lin)
 
 

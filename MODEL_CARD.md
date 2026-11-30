@@ -28,9 +28,9 @@ llena con los archivos de resultados cuando existan, no a mano.
   - la tasa se elige entre {1e-4, 3e-4, 1e-3} con la semilla 0 en k4;
   - la corrida definitiva tiene dos etapas: la primera fija la mejor época E y la segunda reentrena
     E épocas con todo el entrenamiento hasta 2024-10-21;
-  - va con 12 semillas.
-- **λ:** 0,5 provisional. Se fija con el desarrollo en k1 a k3 (`experiments/design_log.md`):
-  **pendiente**.
+  - corrió con 12 semillas; R3 usa las 10 comunes con los rivales (desviación declarada en la
+    sección 10 de `experiments/protocolo.md`).
+- **λ:** 0,5, fijado el 2026-11-28 con el desarrollo en k1 a k3 (`experiments/design_log.md`).
 - **Desviación declarada:** el desarrollo (k1 a k3, semillas 1 a 5) corrió en la GPU de un Apple M5
   (MPS), cuyas operaciones no son reproducibles bit a bit. Solo decide λ y las variantes; la corrida
   definitiva va en CUDA.
@@ -91,7 +91,7 @@ Los IC salen de un bootstrap por corredor con B = 2000.
 - **Prueba:** 2025, con 103.466 filas y 3.009 corredores, congelada con su hash.
 - **Detalle:** la fuente, la curaduría y los sesgos conocidos están en
   [DATA_STATEMENT.md](DATA_STATEMENT.md).
-- **Conjuntos adicionales:** M4, ILINet y Dominick, en `resultados/conjuntos_adicionales/`: **pendiente**.
+- **Conjuntos adicionales:** M4 e ILINet, en `resultados/conjuntos_adicionales/` (Dominick quedó fuera; sección 9 de `preregistro/conjuntos_adicionales.md`). El original queda 4.º de 16 en M4 y 3.º en ILINet; la condición 4 de R3 no se cumple (`resultados/conjuntos_adicionales/analisis_e3/`).
 
 ## 6. Resultados
 
