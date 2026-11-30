@@ -10,10 +10,12 @@ const SALIDA = path.join(__dirname, "sustentacion_e3.pptx");
 
 const THEME = {
   name: "Abastecimiento", headFontFace: "Cambria", bodyFontFace: "Calibri",
-  colors: { dk1: "1B2A21", lt1: "FFFFFF", dk2: "2C5F2D", lt2: "EEF3EA", accent1: "2C5F2D", accent2: "97BC62",
-            accent3: "C0392B", accent4: "E0A526", accent5: "4F7CAC", accent6: "6B7A70", hlink: "2C5F2D", folHlink: "6B7A70" },
+  colors: { dk1: "14232A", lt1: "FFFFFF", dk2: "0F4C5C", lt2: "F3EFE6", accent1: "0F4C5C", accent2: "E9A23B",
+            accent3: "C8553D", accent4: "5B8E7D", accent5: "4F7CAC", accent6: "6B6F72", hlink: "0F4C5C", folHlink: "6B6F72" },
 };
-const HEX = { verde: "2C5F2D", musgo: "97BC62", rojo: "C0392B", texto: "1B2A21", gris: "6B7A70", rejilla: "DDE3DA", claro: "EEF3EA" };
+// Petróleo (dominante), ámbar (acento) y terracota (interrupción). Fondo arena en las tarjetas.
+const HEX = { verde: "0F4C5C", musgo: "E9A23B", rojo: "C8553D", texto: "14232A", gris: "6B6F72", rejilla: "E2DDD2", claro: "F3EFE6",
+              oscuro: "0B2F3A", salvia: "5B8E7D" };
 
 // --- formato ---------------------------------------------------------------------------------------
 const num = (x, d = 4) => (x === null || x === undefined || Number.isNaN(x)) ? "—" : x.toFixed(d).replace(".", ",");
@@ -35,32 +37,47 @@ const W = 13.333;
 
 // --- layouts ---------------------------------------------------------------------------------------
 pres.defineSlideMaster({
-  title: "PORTADA", background: { color: HEX.texto },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.1, w: 11.7, h: 1.8, fontSize: 40, bold: true,
+  title: "PORTADA", background: { color: HEX.oscuro },
+  objects: [{ rect: { x: 0.8, y: 1.35, w: 3.6, h: 0.45, fill: { color: HEX.musgo }, rectRadius: 0.1 } },
+            { text: { text: "ENTREGABLE 3 · SUSTENTACIÓN", options: { x: 0.8, y: 1.35, w: 3.6, h: 0.45, fontSize: 13, bold: true,
+                color: HEX.oscuro, align: "center", valign: "middle", charSpacing: 2 } } },
+            { rect: { x: 0.8, y: 5.9, w: 11.7, h: 0.02, fill: { color: "2E5866" } } },
+            { text: { text: "Microdatos SIPSA-A del DANE · 4.512 rutas · 32 centrales · 16 modelos comparados con el mismo protocolo",
+                options: { x: 0.8, y: 6.05, w: 11.7, h: 0.4, fontSize: 13, color: "9FB8BF" } } },
+            { placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.1, w: 11.7, h: 1.8, fontSize: 40, bold: true,
                                           color: C.background1, fontFace: THEME.headFontFace, valign: "bottom" }, text: "" } },
             { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.1, w: 11.7, h: 1.6, fontSize: 18,
-                                          color: HEX.musgo, valign: "top" }, text: "" } }],
+                                          color: "F3D29B", valign: "top" }, text: "" } }],
 });
 pres.defineSlideMaster({
-  title: "SECCION", background: { color: HEX.verde },
+  title: "SECCION", background: { color: HEX.oscuro },
   objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.8, y: 2.6, w: 11.7, h: 1.4, fontSize: 36, bold: true,
                                           color: C.background1, fontFace: THEME.headFontFace }, text: "" } },
             { placeholder: { options: { name: "body", type: "body", x: 0.8, y: 4.0, w: 11.7, h: 1.0, fontSize: 18,
-                                          color: HEX.claro }, text: "" } }],
-  slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "DDE3DA" },
+                                          color: "F3D29B" }, text: "" } }],
+  slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "9FB8BF" },
 });
 pres.defineSlideMaster({
   title: "CONTENIDO", background: { color: "FFFFFF" },
-  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.85, fontSize: 26, bold: true, align: "left",
+  objects: [{ placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.52, w: 12.1, h: 0.78, fontSize: 26, bold: true, align: "left",
                                           color: C.text1, fontFace: THEME.headFontFace, valign: "middle" }, text: "" } },
+            { rect: { x: 0.6, y: 6.92, w: 12.1, h: 0.01, fill: { color: HEX.rejilla } } },
             { text: { text: "Pronóstico del abastecimiento semanal · SIPSA-A · Entregable 3", options: {
                 x: 0.6, y: 7.0, w: 9, h: 0.3, fontSize: 10, color: HEX.gris } } }],
   slideNumber: { x: 12.4, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: HEX.gris },
 });
 
 const GUION = JSON.parse(fs.readFileSync(path.join(__dirname, "guion.json"), "utf8"));
+const SECCIONES = ["Apertura", "Problema y datos", "Benchmark y demostración", "Modelo original", "Validación", "Cierre", "Respaldo"];
 function contenido(titulo, seccion, notas) {
   const s = pres.addSlide({ masterName: "CONTENIDO", sectionTitle: seccion });
+  // Motivo: rótulo de sección numerado sobre el título, en todas las diapositivas de contenido.
+  const i = SECCIONES.indexOf(seccion);
+  const rotulo = (seccion === "Respaldo" ? "R" : String(i).padStart(2, "0")) + " · " + seccion.toUpperCase();
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 0.22, w: 0.25 + 0.105 * rotulo.length, h: 0.32, fill: { color: HEX.verde },
+    line: { color: HEX.verde }, rectRadius: 0.08, objectName: "rotulo-seccion" });
+  s.addText(rotulo, { isTextBox: true, x: 0.6, y: 0.22, w: 0.25 + 0.105 * rotulo.length, h: 0.32, fontSize: 10.5, bold: true,
+    color: "FFFFFF", align: "center", valign: "middle", margin: 0, charSpacing: 1 });
   s.addText(titulo, { placeholder: "title" });
   const g = GUION[titulo] || notas;
   if (g) s.addNotes(g);
@@ -309,6 +326,36 @@ if (D.potencia) {
   cifra(s, num(D.potencia.mde_con_10, 4), `diferencia mínima detectable con 10 semillas (δ = ${num(D.potencia.delta, 4)})`, 8.9, 3.6, 3.8);
 }
 
+// 11b. Lo que el original sí demuestra ---------------------------------------------------------------
+// Diferencias del original frente a cada rival en 2025 (media de las 10 semillas comunes).
+const FAM = (() => {
+  const f = path.join(__dirname, "..", "estadistica", "resultados_e3", "familia_principal.csv");
+  if (!fs.existsSync(f)) return null;
+  const [cab, ...filas] = fs.readFileSync(f, "utf8").trim().split("\n").map(l => l.split(","));
+  const col = (n) => cab.indexOf(n);
+  return filas.map(r => ({ rival: r[col("rival")], dif: +r[col("dif_media_semillas")], p_holm: +r[col("p_t_holm")],
+                           equivalente: r[col("equivalente_tost")] === "True" }));
+})();
+s = contenido("Lo que el original sí demuestra", "Validación");
+if (D.benchmark && D.r3_detalle) {
+  const b = D.benchmark.filter(r => r.semillas > 1).sort((x, y) => x.mae_media - y.mae_media);
+  const o = b.find(x => x.modelo === "original"), f = b.find(x => x.modelo === "tft"), l = b.find(x => x.modelo === "lineal");
+  const puesto = b.findIndex(x => x.modelo === "original") + 1;
+  const r = D.r3_detalle;
+  cifra(s, `${puesto}.º de ${b.length}`, `en MAE de 2025; solo TFT va delante, en empate (p de Holm ${num(r.p_tft, 2)})`, 0.6, 1.5, 3.0);
+  cifra(s, `${r.significativas} de ${r.redes}`, `redes con MAE significativamente mayor que el original (t pareada con Holm)`, 3.7, 1.5, 3.0);
+  cifra(s, num(o.mae_media - l.mae_media, 4), `frente a la referencia lineal: ${num((l.mae_media - o.mae_media) / D.potencia.delta, 1)} veces δ`, 6.8, 1.5, 3.0);
+  cifra(s, `${num(f.mae_de / o.mae_de, 1)} ×`, `más estable que TFT entre semillas (DE ${num(o.mae_de, 5)} frente a ${num(f.mae_de, 5)})`, 9.9, 1.5, 2.8, HEX.salvia);
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 3.85, w: 12.1, h: 2.1, fill: { color: "FFFFFF" }, line: { color: HEX.musgo, width: 1.5 },
+    rectRadius: 0.12, objectName: "lectura" });
+  texto(s, [{ text: "Lectura honesta\n", options: { bold: true, color: HEX.verde, fontSize: 18 } },
+            { text: "Con la compuerta supervisada, una CNN del E1 sube al nivel del mejor modelo publicado (TFT), con menos varianza y una garantía formal. " },
+            { text: "Pero ninguna ventaja sobre las otras redes supera δ = " + num(D.potencia.delta, 4) + ", y el TOST las declara equivalentes en la práctica. " },
+            { text: "Por eso R3 no se verifica. ", options: { bold: true } },
+            { text: "Con potencia conjunta de " + num(D.r3.potencia_conjunta_delta, 2) + ", no es falta de semillas: el techo de error de este problema está cerca para todas las redes." }],
+        { x: 0.9, y: 4.0, w: 11.5, h: 1.85, fontSize: 17 });
+}
+
 // 12. Veredicto --------------------------------------------------------------------------------------
 s = contenido("Veredicto de R3", "Validación", "Llenar con estadistica/resultados_e3/global.json cuando termine la definitiva y el análisis.");
 if (D.r3) {
@@ -319,7 +366,15 @@ if (D.r3) {
 } else {
   pendiente(s, "La definitiva del original (12 semillas en 2025) termina hacia las 14:15 del 28 de noviembre. Después corre estadistica/ejecutar_e3.py, que escribe la tabla de 15 contrastes, los p ajustados por Holm, los tamaños de efecto, la potencia conjunta y el veredicto.", 0.6, 1.6, 12.1, 2.4);
 }
-if (D.r3_detalle) {
+if (FAM) {
+  const k = [...FAM].sort((x, y) => y.dif - x.dif);
+  s.addChart(pres.charts.BAR, [{ name: "Original − rival", labels: k.map(r => nom(r.rival)), values: k.map(r => r.dif) }],
+    { x: 0.6, y: 3.6, w: 12.1, h: 3.25, barDir: "col", chartColors: [HEX.verde], showValue: true, dataLabelPosition: "outEnd",
+      dataLabelFormatCode: "0.0000", dataLabelColor: HEX.texto, dataLabelFontSize: 10, showLegend: false, showTitle: true,
+      title: `Original − rival en MAE de 2025 (negativo: gana el original). Umbral de relevancia: −δ = −${num(D.potencia.delta, 4)}`,
+      titleColor: HEX.texto, titleFontSize: 13, valAxisLabelFormatCode: "0.000", ...ejes, catAxisLabelFontSize: 11, valAxisLabelFontSize: 10, catAxisLabelPos: "low" });
+}
+if (D.r3_detalle && !FAM) {
   const r = D.r3_detalle;
   lista(s, [
     `Frente a TFT: ${num(r.dif_tft, 5)} de MAE (p de Holm ${num(r.p_tft, 2)}): empate; el MCS incluye a ambos`,
@@ -327,7 +382,7 @@ if (D.r3_detalle) {
     `TOST con ±δ: equivalencia práctica con las ${r.equivalentes} redes; solo frente a la referencia lineal la ventaja es relevante`,
     (() => { const b = D.benchmark || []; const o = b.find(x => x.modelo === "original"), f = b.find(x => x.modelo === "tft");
       return o && f ? `Lectura: iguala al mejor publicado y varía menos que TFT entre semillas (DE ${num(o.mae_de, 5)} frente a ${num(f.mae_de, 5)}), pero no da superioridad verificada` : "Lectura: iguala al mejor publicado, sin superioridad verificada"; })(),
-  ], { x: 0.6, y: 3.8, w: 12.1, h: 3.0, fontSize: 16 });
+  ], { x: FAM ? 7.45 : 0.6, y: 3.75, w: FAM ? 5.3 : 12.1, h: 3.1, fontSize: FAM ? 13 : 16 });
 }
 
 // 13. Evaluación ampliada -----------------------------------------------------------------------------

@@ -12,6 +12,9 @@ los PR abiertos. `datos.json` guarda de dónde salió cada cifra, en la clave `f
 diapositivas cuyos resultados todavía no existen, como el veredicto de R3, salen marcadas como
 «pendiente». Basta con volver a correr los dos comandos cuando lleguen los resultados.
 
-Hay 14 diapositivas para 20 minutos, con el reparto de la sección 13 del enunciado: problema y EDA,
+Hay 19 diapositivas más 3 de respaldo para 20 minutos, con el reparto de la sección 13 del enunciado: problema y EDA,
 benchmark y demostración, modelo original, validación y cierre. Las notas del orador dicen cuánto
 dura cada bloque.
+
+El guion de la defensa, con el reparto, las ideas clave y las respuestas a las preguntas difíciles, está en
+`guion_defensa.md`.
