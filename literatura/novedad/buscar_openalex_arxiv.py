@@ -51,4 +51,4 @@ for k, (oa, ax, dblp, ss) in CADENAS.items():
     time.sleep(5)
     salida[k] = r
     print(k, {b: r[b].get("total", r[b].get("error")) for b in ("openalex", "arxiv", "semantic_scholar")}, flush=True)
-json.dump(salida, open("busquedas_2026-11-28.json", "w"), ensure_ascii=False, indent=1)
+json.dump(salida, open("busquedas_" + __import__("datetime").date.today().isoformat() + ".json", "w"), ensure_ascii=False, indent=1)

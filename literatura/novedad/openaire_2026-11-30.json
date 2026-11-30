@@ -1,0 +1,580 @@
+{
+ "C1": {
+  "q": "\"mixture of experts\" \"food supply\"",
+  "total": 9,
+  "top": [
+   {
+    "titulo": "CoAtNet-DeepMoE: A Convolution-Attention Hybrid with DeepSeek Mixture-of-Experts for Parameter-Efficient Tomato Disease Classification",
+    "anio": "2026"
+   },
+   {
+    "titulo": "[Meeting of calory and protein requirements in developing countries].",
+    "anio": "1977"
+   },
+   {
+    "titulo": "British Food Journal Volume 43 Issue 5 1941",
+    "anio": "1941"
+   },
+   {
+    "titulo": "{Therapeutic Nutrition in Egypt} Critical Report on the Management and Policies of Al-Nas Hospital",
+    "anio": "2025"
+   },
+   {
+    "titulo": "The Effects of Methylphenidate on the Reduction of Food Energy Intake and on the Augmentation of Energy Expenditure",
+    "anio": "2016"
+   },
+   {
+    "titulo": "The Pig in Irish Cuisine and Culture",
+    "anio": "2010"
+   },
+   {
+    "titulo": "Kentdışı alışveriş merkezleri üzerine bir araştırma",
+    "anio": "1993"
+   },
+   {
+    "titulo": "Neurotropic, hormonal and immunotropic activity of uric acid",
+    "anio": "2024"
+   },
+   {
+    "titulo": "Stratospheric Signatures in Monsoon Cloud Composition: A Re-evaluation of Equatorial Vertical Transport",
+    "anio": "2026"
+   }
+  ]
+ },
+ "C1b": {
+  "q": "\"mixture of experts\" \"wholesale market\"",
+  "total": 1,
+  "top": [
+   {
+    "titulo": "GPF-EVMoLE: An ETS-Driven Variable Selection and Mixture-of-Experts Framework for Multi-Step Garlic Price Forecasting",
+    "anio": "2026"
+   }
+  ]
+ },
+ "C2": {
+  "q": "\"mixture of experts\" \"time series\" regime",
+  "total": 19,
+  "top": [
+   {
+    "titulo": "AME-TS: Anchored Mixture-of-Experts for Time Series Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "More Experts, Worse Dynamics: Inverse Scaling and Spectral Bias in Mixture-of-Experts State-Space Models",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Fuzzy-MoE: Interpretable Regime-Conditioned Expert Routing for Non-Stationary Multivariate Time Series Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Comparative Study of LSTM, Transformer, and Mixture of Experts for RUL Prediction with Regime-Aware Optimization Research",
+    "anio": "2026"
+   },
+   {
+    "titulo": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "NEST: Tackling Dataset-Level Distribution Shifts via Regime-Oriented Mixture-of-Experts",
+    "anio": "2026"
+   },
+   {
+    "titulo": "RareCP: Regime-Aware Retrieval for Efficient Conformal Prediction",
+    "anio": "2026"
+   },
+   {
+    "titulo": "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift",
+    "anio": "2026"
+   },
+   {
+    "titulo": "A Gaussian Process-based Streaming Algorithm for Prediction of Time Series With Regimes and Outliers",
+    "anio": "2024"
+   },
+   {
+    "titulo": "Crop yield distribution modeling faces three key challenges: complex distributional structure, limited historical data at the county level, and the need to incorporate evolving climate conditions into distributional dynamics. We propose a Fixed-Effect Panel Neural Mixture (FEPNM) framework to address these challenges. FEPNM extends finite mixture models to a panel data setting, allowing information sharing across counties through fixed effects to mitigate short time-series limitations. We further generalize the mixture model into a Mixture-of-Experts (MoE) type specification by introducing a neural-network gating mechanism that flexibly maps climate variables and conservation practices to time-varying regime probabilities. This structure enables direct modeling of the probability of yield loss as a nonlinear function of climate exposure and management adoption. Simulations demonstrate that FEPNM substantially improves the precision of structural parameter estimates and average partial effects, particularly in short-T settings. In an empirical application to U.S. county-level corn yields, FEPNM outperforms conventional mixture and single-distribution specifications in both in-sample and out-of-sample likelihood. Our results provide structural evidence on how climate exposure and conservation practices jointly shape corn yield distributions. Heating Degree Days (HDD) significantly increase the probability of yield loss, while adoption of cover crops and no-tillage practices significantly reduces downside yield risk. These findings highlight the importance of incorporating nonlinear climate effects and management practices into distributional modeling for agricultural risk management and crop insurance design.",
+    "anio": "2026"
+   },
+   {
+    "titulo": "A Heterogeneous Mixture of Experts Neural Network with Adaptive Multi-Gate Attention for Non-Linear Time Series Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "CausalMoE: A Billion-Scale Multimodal Foundation Model for Granger Causal Discovery with Pattern-Routed Heterogeneous Experts",
+    "anio": "2026"
+   },
+   {
+    "titulo": "A Three-Phase Foundation Model for Tax-Aware Personalized Portfolio Management",
+    "anio": "2026"
+   },
+   {
+    "titulo": "XLTFormer: Regime-Adaptive Time–Frequency Expert Routing for Multi-Step Load and Energy Forecasting",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Beyond Hedonic Models: Spatiotemporal, Hierarchical and Probabilistic Architectures for Residential Real Estate Price Forecasting: A pseudo-real-time evaluation on 632,000 Quebec transactions and 82 local market indices, 2021–2026",
+    "anio": "2026"
+   },
+   {
+    "titulo": "GENESIS R50.0–R50.9: Bistable Dynamics of Large-Scale LLM Inference Infrastructure",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Latent Dynamics in Autoregressive Transformers A Mathematical Framework for Measuring Recursive Self-Reference",
+    "anio": "2026"
+   }
+  ]
+ },
+ "C3": {
+  "q": "gating \"supply disruption\" forecasting",
+  "total": 0,
+  "top": []
+ },
+ "C4": {
+  "q": "\"regime switching\" neural food supply",
+  "total": 4,
+  "top": [
+   {
+    "titulo": "The Six Nobel Confusion: A Forensic Audit of the Brewer/CollectiveOS Anomalies",
+    "anio": "2026"
+   },
+   {
+    "titulo": "The Architecture of Provenance: A Forensic Analysis of the CollectiveOS Corpus, Institutional Extraction, and the Metabolic Age Transition",
+    "anio": "2026"
+   },
+   {
+    "titulo": "The Operational Geometry of the Computational Substrate",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Completeness and Convergence in Discrete Complex Systems: A Comprehensive Synthesis of Lattice Dynamics, Synchronization, and Information Geometry",
+    "anio": "2026"
+   }
+  ]
+ },
+ "C5": {
+  "q": "\"mezcla de expertos\"",
+  "total": 85,
+  "top": [
+   {
+    "titulo": "Sistema de clasificación paralelo basado en un ensamble de tipo mezcla de expertos",
+    "anio": "2018"
+   },
+   {
+    "titulo": "La mezcla social: su orígen, el debate actual y su eficiencia económica, social y cultural",
+    "anio": "2016"
+   },
+   {
+    "titulo": "Empirical basis for the development of adaptative interfaces : behavioral and neurophysiological evidences of decision-making and expertise development in a sequencial choice scenario.",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Empirical basis for the development of adaptative interfaces : behavioral and neurophysiological evidences of decision-making and expertise development in a sequencial choice scenario.",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Modelo estadístico de textura para detección de masas en mamografía",
+    "anio": "2013"
+   },
+   {
+    "titulo": "Propuesta de Desarrollo de un Sistema Informático para Tutoría Académica en Ingeniería de Sistemas Basado en Mezcla de Expertos",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Gaussian Process applied to modeling the dynamics of a deformable material",
+    "anio": "2021"
+   },
+   {
+    "titulo": "CNN-Promoter, new consensus promoter prediction program based on neural networks",
+    "anio": "2013"
+   },
+   {
+    "titulo": "Control mediante lógica difusa para un reactor multivariable no isotérmico tipo CSTR",
+    "anio": "2005"
+   },
+   {
+    "titulo": "Informalidad de procesos administrativos y su impacto en la rentabilidad de Pymes del sector comercial de Cuenca",
+    "anio": "2026"
+   },
+   {
+    "titulo": "ESTADO DEL PROYECTO DE AUTONOMÍA Y ESENCIALIZACIÓN DE LO IDENTITARIO.",
+    "anio": "2013"
+   },
+   {
+    "titulo": "L'era Putin, entre la bandera roja i la creu",
+    "anio": ""
+   },
+   {
+    "titulo": "Gaussian Process applied to modeling the dynamics of a deformable material",
+    "anio": "2022"
+   },
+   {
+    "titulo": "Mezcla de expertos superpuestos con penalización entrópica",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Colegios Rurales Agrupados y formación universitaria",
+    "anio": "2017"
+   },
+   {
+    "titulo": "L'era Putin, entre la bandera roja i la creu : El nacionalisme rus durant el mandat de Vladímir Putin des d'una perspectiva periodística hispana-catalana",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Desmontando la \"plandemia\". Proceso creativo de un cortometraje documental en formato 'fake'",
+    "anio": "2022"
+   },
+   {
+    "titulo": "Toponímicos de los pueblos y caseríos de la península de Araya, estado Sucre, Venezuela: una mezcla de cultura y naturaleza",
+    "anio": "2020"
+   },
+   {
+    "titulo": "Escritura y desarrollo narrativo de guion de largometraje de género: Maleficarum",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Estudio de las propiedades de las cubiertas verdes con el objetivo de mejora la resilencia de las ciudades",
+    "anio": "2020"
+   },
+   {
+    "titulo": "Modeling nonlinearities with mixtures-of-experts of time series models",
+    "anio": "2006"
+   },
+   {
+    "titulo": "CNN-PROMOTER, NEW CONSENSUS PROMOTER PREDICTION PROGRAM BASED ON NEURAL NETWORKS",
+    "anio": "2011"
+   },
+   {
+    "titulo": "Contexto histórico y características formales de los edificios emblemáticos de Chiclayo a principios del siglo XIX, caso Capilla La Verónica",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Enlargement for residential trade and industry portfolio valuation and optimisation within the framework of the demographic development in the European Union",
+    "anio": "2016"
+   },
+   {
+    "titulo": "Diseño de juego de mesa gamificado como estrategia educativa para la sensibilización de las especies en peligro de extinción, provincia de Napo",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Modernización del son sureño",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Estudio de propiedades mecánicas de Eco-hormigones fabricados con áridos reciclados mixtos españoles, provenientes de Residuos de la Construcción y Demolición (RCD) y su potencial uso en Chile",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Explicación de los factores que explican y predicen el comportamiento del precio del petróleo.",
+    "anio": "2020"
+   },
+   {
+    "titulo": "CNN-PROMOTER, NEW CONSENSUS PROMOTER PREDICTION PROGRAM BASED ON NEURAL NETWORKS CNN-PROMOTER, NUEVO PROGRAMA PARA LA PREDICCIÓN DE PROMOTORES BASADO EN REDES NEURONALES CNN-PROMOTER, NOVO PROGRAMA PARA A PREDIÇÃO DE PROMOTORES BASEADO EM REDES NEURONAIS",
+    "anio": "2011"
+   },
+   {
+    "titulo": "Editorial",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Blockchain and applications: 3rd International Congress",
+    "anio": "2022"
+   },
+   {
+    "titulo": "\"Plan estratégico del sistema de distribución de las marcas de Unilever Andina en el canal tradicional del área metropolitana de San José de Cúcuta\"",
+    "anio": "2020"
+   },
+   {
+    "titulo": "“La moda está de moda” Reportaje sobre la evolución de la moda femenina en España desde los años 20 hasta la actualidad",
+    "anio": "2018"
+   },
+   {
+    "titulo": "Plan estratégico de marketing para posicionar marca e imagen de la compañía granoble.",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Vínculo materno-filial durante la lactancia materna: experiencias de madres usuarias de un centro de salud en Chiclayo, 2024",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Análisis del manejo de los recursos en las Cooperativas de Ahorro y Crédito que pertenecen a la Economía Popular y Solidaria en Guayaquil, Año 2021",
+    "anio": "2022"
+   },
+   {
+    "titulo": "Los manuscritos del Mar Muerto. La fascinante historia de su descubrimiento y disputa",
+    "anio": "2025"
+   },
+   {
+    "titulo": "El auge de la ficción sonora en España mediante el podcasting",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Prioritization of Deliveries in Manufacturing Companies Using Fuzzy QFD",
+    "anio": "2019"
+   },
+   {
+    "titulo": "A figura dos videoxogos como medio de promoción turística: o caso de Assassin´s Creed",
+    "anio": "2021"
+   },
+   {
+    "titulo": "Elaboración de paneles a base de residuos de madera y polímeros en la ciudad de Villavicencio-Meta.",
+    "anio": "2018"
+   },
+   {
+    "titulo": "Estudio de prefactibilidad para la instalación de un servicio de glamping en la sierra de Lima - Perú",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Recent trends in development of self‐flowing mortar incorporating supplementary cementitious materials",
+    "anio": "2016"
+   },
+   {
+    "titulo": "Generative Modeling using a database of patients with Acute Myeloid Leukemia",
+    "anio": "2018"
+   },
+   {
+    "titulo": "Estudio de los factores individuales e institucionales que influyen en el proceso de identificación, evaluación y explotación de oportunidades en el emprendimiento social híbrido",
+    "anio": "2015"
+   },
+   {
+    "titulo": "La influencia de tácticas de participación en el diseño urbano : Articulación de espacios urbanos en la ciudad de Yopal",
+    "anio": "2022"
+   },
+   {
+    "titulo": "La influencia de tácticas de participación en el diseño urbano : Articulación de espacios urbanos en la ciudad de Yopal",
+    "anio": "2022"
+   },
+   {
+    "titulo": "Estrategias de transferencia de conocimiento desde las universidades para el fortalecimiento del sector agroindustrial del municipio de Valledupar",
+    "anio": "2020"
+   },
+   {
+    "titulo": "Análisis de textura en frutas",
+    "anio": "2017"
+   },
+   {
+    "titulo": "¿Una “Nueva República”? El debate entre John Dewey y Walter Lippmann y su recepción en Alemania antes y después de la guerra",
+    "anio": "2009"
+   }
+  ]
+ },
+ "C6": {
+  "q": "\"mixture of experts\" \"supervised gating\"",
+  "total": 77,
+  "top": [
+   {
+    "titulo": "Domain-Adaptive Dual-Gating Mixture of Experts for Generalizable Speech Deepfake Detection",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Evidence-based mixture of MLP-experts",
+    "anio": "2010"
+   },
+   {
+    "titulo": "From Self-Supervised Speech Models to Mixture-of-Experts for Robust Anti-Spoofing",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Mixture of heterogeneous experts applied to time series: a comparative study",
+    "anio": "2006"
+   },
+   {
+    "titulo": "Semi-Supervised Learning of Noisy Mixture of Experts Models",
+    "anio": "2024"
+   },
+   {
+    "titulo": "DESIRE-ME: Domain-Enhanced Supervised Information Retrieval Using Mixture-of-Experts",
+    "anio": "2024"
+   },
+   {
+    "titulo": "CoMEx: Continual Mixture of Experts for Fast Policy Adaptation in RAN Slicing",
+    "anio": "2026"
+   },
+   {
+    "titulo": "A multigradient algorithm using a mixture of experts architecture for land cover classification of multisensor images",
+    "anio": "2011"
+   },
+   {
+    "titulo": "Semi-MoE: Mixture-of-Experts meets Semi-Supervised Histopathology Segmentation",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Mixture-of-Experts Model for Hypernymy Discrimination",
+    "anio": "2023"
+   },
+   {
+    "titulo": "Mezcla de expertos superpuestos con penalización entrópica",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Beyond Hard Sharing: Efficient Multi-Task Speech-to-Text Modeling with Supervised Mixture of Experts",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Self-Supervised Mixture-of-Experts by Uncertainty Estimation",
+    "anio": "2019"
+   },
+   {
+    "titulo": "Designing mixture of deep experts",
+    "anio": "2017"
+   },
+   {
+    "titulo": "Mixture of experts: a literature survey",
+    "anio": "2012"
+   },
+   {
+    "titulo": "A Single Loop EM Algorithm for the Mixture of Experts Architecture",
+    "anio": "2009"
+   },
+   {
+    "titulo": "Mixture of Experts Models in Deep Learning and Their Techniques Applications and Challenges",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Investigation the Effect of Particle Swarm Optimization in Performance of Mixture of Experts",
+    "anio": "2014"
+   },
+   {
+    "titulo": "CSA-GMoE: Condition-Supervised Adaptive Gating Mixture-of-Experts for Context-Aware Multi-Label Object-Presence Prediction in Autonomous Driving",
+    "anio": "2026"
+   },
+   {
+    "titulo": "TopoMoE: Decentralized Mixture-of-Experts Architecture via Tensor Topology Optimization and Information Flow Conservation",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Cluster-aware mixture of experts for forecasting EV thermal management energy consumption",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Adaptive Graph Mixture of Residual Experts: Unsupervised Learning on Diverse Graphs with Heterogeneous Specialization",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Mixture-of-Variational-Experts for Continual Learning",
+    "anio": "2021"
+   },
+   {
+    "titulo": "A Mixture-of-Experts model for multimodal emotion recognition in conversations",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Mixture-of-Variational-Experts for Continual Learning",
+    "anio": "2021"
+   },
+   {
+    "titulo": "MoËT: Mixture of Expert Trees and its application to verifiable reinforcement learning",
+    "anio": "2022"
+   },
+   {
+    "titulo": "Differentiation of Two Subtypes of Adult Hydrocephalus by Mixture of Experts",
+    "anio": "2008"
+   },
+   {
+    "titulo": "Gradient-free variational learning with conditional mixture networks",
+    "anio": "2024"
+   },
+   {
+    "titulo": "EEG signal classification using wavelet feature extraction and a mixture of expert model",
+    "anio": "2007"
+   },
+   {
+    "titulo": "A mixture of experts network structure for modelling Doppler ultrasound blood flow signals",
+    "anio": "2005"
+   },
+   {
+    "titulo": "Opportunistic Osteoporosis Diagnosis via Texture-Preserving Self-supervision, Mixture of Experts and Multi-task Integration",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Oblique Genomics Mixture of Experts: Prediction of Brain Disorder with Aging-Related Changes of Brain’s Structural Connectivity Under Genomic Influences",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Mobius: Mixture-Of-Experts Transformer Model in Epigenetics of ME/CFS and Long COVID",
+    "anio": "2025"
+   },
+   {
+    "titulo": "PAM-MoE-AD: A plane-aware multi-stage mixture-of-experts framework for Alzheimer’s disease classification from sMRI",
+    "anio": "2026"
+   },
+   {
+    "titulo": "BioFact-MoE: Biologically Factorized Mixture of Experts for Vision–Language Prognostic Modeling in Hepatocellular Carcinoma",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Wavelet/mixture of experts network structure for EEG signals classification",
+    "anio": "2008"
+   },
+   {
+    "titulo": "Autonomous discovery of hidden physical structures via competitive physics-informed neural experts",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Asymptotic Convergence Properties of the EM Algorithm for Mixture of Experts",
+    "anio": "2011"
+   },
+   {
+    "titulo": "GatorSC: multi-scale cell and gene graphs with mixture-of-experts fusion for single-cell transcriptomics",
+    "anio": "2025"
+   },
+   {
+    "titulo": "EpistoNet: an ensemble of Epistocracy-optimized mixture of experts for detecting COVID-19 on chest X-ray images",
+    "anio": "2021"
+   },
+   {
+    "titulo": "Fast Training of Mixture-of-Experts for Time Series Forecasting via Expert Loss Integration",
+    "anio": "2026"
+   },
+   {
+    "titulo": "MD-Face: MoE-Enhanced Label-Free Disentangled Representation for Interactive Facial Attribute Editing",
+    "anio": "2026"
+   },
+   {
+    "titulo": "TAME: Element-wise Mixture-of-Experts Fusion for Data-Efficient and Interpretable Molecular Property Prediction",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Facet-Aware Multi-Head Mixture-of-Experts Model with Text-Enhanced Pre-training for Sequential Recommendation",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Efficient and Interpretable Mixtures of Experts: Statistical Inference, Initialization, and Applications",
+    "anio": "2026"
+   },
+   {
+    "titulo": "Cross-modal privacy-preserving synthesis and mixture-of-experts ensemble for robust ASD prediction",
+    "anio": "2025"
+   },
+   {
+    "titulo": "Implementing wavelet transform/mixture of experts network for analysis of electrocardiogram beats",
+    "anio": "2008"
+   },
+   {
+    "titulo": "Mixture models for unsupervised and supervised learning",
+    "anio": "2000"
+   },
+   {
+    "titulo": "Mixture Models for Unsupervised and Supervised Learning",
+    "anio": "2000"
+   },
+   {
+    "titulo": "Fast deep mixtures of Gaussian process experts",
+    "anio": "2024"
+   }
+  ]
+ },
+ "C7": {
+  "q": "SIPSA forecasting",
+  "total": 0,
+  "top": []
+ }
+}

@@ -1,0 +1,788 @@
+{
+ "C1": {
+  "openalex_q": "\"mixture of experts\" AND (\"food supply\" OR \"wholesale market\" OR \"agricultural supply\" OR \"food market\")",
+  "arxiv_q": "abs:\"mixture of experts\" AND (abs:\"food supply\" OR abs:\"wholesale market\" OR abs:\"agricultural\")",
+  "dblp_q": "mixture experts food supply",
+  "s2_q": "mixture of experts food supply forecasting",
+  "openalex": {
+   "total": 2,
+   "top": [
+    {
+     "titulo": "CoAtNet-DeepMoE: A Convolution-Attention Hybrid with DeepSeek Mixture-of-Experts for Parameter-Efficient Tomato Disease Classification",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2609.18038",
+     "id": "https://openalex.org/W7213521135",
+     "citas": 0
+    },
+    {
+     "titulo": "Early Warning System for Food Price Spikes: A Regime-Aware Framework with Social Impact Quantification for Brazil",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/ghtc71023.2026.11798178",
+     "id": "https://openalex.org/W7240239045",
+     "citas": 0
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 6,
+   "top": [
+    {
+     "titulo": "CoAtNet-DeepMoE: A Convolution-Attention Hybrid with DeepSeek Mixture-of-Experts for Parameter-Efficient Tomato Disease Classification",
+     "id": "http://arxiv.org/abs/2609.18038v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "Cross-Architectural Mixture-of-Experts with Adaptive Soft Routing for Plant Leaf Disease Classification",
+     "id": "http://arxiv.org/abs/2606.23441v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "ClimateLLM: Efficient Weather Forecasting via Frequency-Aware Large Language Models",
+     "id": "http://arxiv.org/abs/2502.11059v1",
+     "anio": "2025"
+    },
+    {
+     "titulo": "Knowledge-Guided Adaptive Mixture of Experts for Precipitation Prediction",
+     "id": "http://arxiv.org/abs/2509.11459v1",
+     "anio": "2025"
+    },
+    {
+     "titulo": "Multi-Modal Spatio-Temporal Graph Neural Network with Mixture of Experts for Soil Organic Carbon Prediction",
+     "id": "http://arxiv.org/abs/2606.16580v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "A Multi-Modal Generative Model for Tomato Disease Leaves Understanding",
+     "id": "http://arxiv.org/abs/2609.19555v1",
+     "anio": "2026"
+    }
+   ]
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C2": {
+  "openalex_q": "\"mixture of experts\" AND \"time series\" AND (regime OR disruption OR interruption OR anomaly)",
+  "arxiv_q": "abs:\"mixture of experts\" AND abs:\"time series\" AND (abs:regime OR abs:disruption)",
+  "dblp_q": "mixture experts regime time series",
+  "s2_q": "mixture of experts time series regime forecasting",
+  "openalex": {
+   "total": 77,
+   "top": [
+    {
+     "titulo": "Graph Mixture of Experts and Memory-augmented Routers for Multivariate Time Series Anomaly Detection",
+     "anio": 2025,
+     "doi": "https://doi.org/10.1609/aaai.v39i16.33921",
+     "id": "https://openalex.org/W4409364385",
+     "citas": 67
+    },
+    {
+     "titulo": "ACT: Anomaly-aware causal transformer with mixture-of-experts for time-series forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.knosys.2026.115774",
+     "id": "https://openalex.org/W7137911847",
+     "citas": 1
+    },
+    {
+     "titulo": "Transferable Unsupervised Time Series Anomaly Detection with Mixture-of-Experts for Web Systems",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/icws72778.2026.00058",
+     "id": "https://openalex.org/W7211873891",
+     "citas": 0
+    },
+    {
+     "titulo": "Mixture-of-Experts for Time Series Imputation",
+     "anio": 2025,
+     "doi": "https://doi.org/10.21428/594757db.e3e5bb44",
+     "id": "https://openalex.org/W7126380116",
+     "citas": 0
+    },
+    {
+     "titulo": "MoE-KAN-AD: Mixture-of-Experts Kolmogorov-Arnold Autoencoders for Univariate Time Series Anomaly Detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/mapr72750.2026.11685800",
+     "id": "https://openalex.org/W7213424538",
+     "citas": 0
+    },
+    {
+     "titulo": "AME-TS: Anchored Mixture-of-Experts for Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2605.25166",
+     "id": "https://openalex.org/W7162451712",
+     "citas": 2
+    },
+    {
+     "titulo": "Expert Transformer: Fine-Grained Mixture-of-Experts for Time-Series forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.eswa.2026.132634",
+     "id": "https://openalex.org/W7156310058",
+     "citas": 4
+    },
+    {
+     "titulo": "FAME: Forecastability-Aware Mixture of Experts for Heterogeneous Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2606.08896",
+     "id": "https://openalex.org/W7164027183",
+     "citas": 2
+    },
+    {
+     "titulo": "Extreme-Aware Time-Series Forecasting via Weak-Label-Guided Mixture of Experts",
+     "anio": 2026,
+     "doi": "https://doi.org/10.3390/s26051571",
+     "id": "https://openalex.org/W7133219775",
+     "citas": 5
+    },
+    {
+     "titulo": "DMoE: Multi-scale Mixture of Experts with Adaptive KANs for Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/978-981-92-8122-0_9",
+     "id": "https://openalex.org/W7239726329",
+     "citas": 0
+    },
+    {
+     "titulo": "Deep Statistical Jump Models: Towards General Mixture-of-Experts Framework for Time Series Learning",
+     "anio": 2025,
+     "doi": "https://doi.org/10.2139/ssrn.5817083",
+     "id": "https://openalex.org/W7108480112",
+     "citas": 1
+    },
+    {
+     "titulo": "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2605.20678",
+     "id": "https://openalex.org/W7161937467",
+     "citas": 3
+    },
+    {
+     "titulo": "Hybrid Recurrent Expert Gating: An Adaptive Mixture of Experts Framework for Financial Time Series Prediction",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.procs.2026.06.366",
+     "id": "https://openalex.org/W7167698793",
+     "citas": 1
+    },
+    {
+     "titulo": "A Heterogeneous Mixture of Experts Neural Network with Adaptive Multi-Gate Attention for Non-Linear Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.71856/impcs.2026.1228514",
+     "id": "https://openalex.org/W7166469844",
+     "citas": 0
+    },
+    {
+     "titulo": "NEST: Tackling Dataset-Level Distribution Shifts via Regime-Oriented Mixture-of-Experts",
+     "anio": 2026,
+     "doi": "https://doi.org/10.24963/ijcai.2026/308",
+     "id": "https://openalex.org/W7167839892",
+     "citas": 0
+    },
+    {
+     "titulo": "Cortico-striatal forecast network: risk-sensitive reinforcement routing for horizon-conditioned mixture-of-experts in time series forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.eswa.2026.134013",
+     "id": "https://openalex.org/W7203483183",
+     "citas": 0
+    },
+    {
+     "titulo": "Building-MoE: A closed-loop routing sparse mixture-of-experts time-series foundation model for building short-term load forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/s12273-026-1403-6",
+     "id": "https://openalex.org/W7162212230",
+     "citas": 5
+    },
+    {
+     "titulo": "Comparative Study of LSTM, Transformer, and Mixture of Experts for RUL Prediction with Regime-Aware Optimization Research",
+     "anio": 2026,
+     "doi": "https://doi.org/10.54254/2755-2721/2026.ba32663",
+     "id": "https://openalex.org/W7154036449",
+     "citas": 1
+    },
+    {
+     "titulo": "Modeling heterogeneous normality in time series anomaly detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.ipm.2026.104644",
+     "id": "https://openalex.org/W7125913733",
+     "citas": 3
+    },
+    {
+     "titulo": "Beyond Sharing: Conflict-Aware Multivariate Time Series Anomaly Detection",
+     "anio": 2023,
+     "doi": "https://doi.org/10.1145/3611643.3613896",
+     "id": "https://openalex.org/W4389158492",
+     "citas": 21
+    },
+    {
+     "titulo": "EAME: Extreme-Aware Mixture-of-Experts for Electricity Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.2139/ssrn.6830308",
+     "id": "https://openalex.org/W7162443228",
+     "citas": 0
+    },
+    {
+     "titulo": "BAMoE: Bi-Attention Synergy With Expert Routing For Time Series Anomaly Detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/icassp55912.2026.11462394",
+     "id": "https://openalex.org/W7155073335",
+     "citas": 0
+    },
+    {
+     "titulo": "WGMixer: Adaptive Time-Frequency Forecasting via Asymmetric Wavelet Mixture of Experts",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/ijcnn69854.2026.11728496",
+     "id": "https://openalex.org/W7222931017",
+     "citas": 0
+    },
+    {
+     "titulo": "TR-MoE: Temporal Reliability-Aware Mixture-of-Experts for Robust Tracking",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/978-3-032-37362-5_10",
+     "id": "https://openalex.org/W7212167129",
+     "citas": 0
+    },
+    {
+     "titulo": "A Gaussian Process-based Streaming Algorithm for Prediction of Time Series With Regimes and Outliers",
+     "anio": 2024,
+     "doi": "https://doi.org/10.23919/fusion59988.2024.10706404",
+     "id": "https://openalex.org/W4403331710",
+     "citas": 4
+    },
+    {
+     "titulo": "Residual Mixture-of-Experts LSTM Models for Multi-Regional Wind Speed Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/access.2026.3697822",
+     "id": "https://openalex.org/W7162683508",
+     "citas": 0
+    },
+    {
+     "titulo": "BARTEC: Replay-based Adaptive Routing for Time Series Continual Anomaly Detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/ijcnn69854.2026.11728411",
+     "id": "https://openalex.org/W7222956422",
+     "citas": 0
+    },
+    {
+     "titulo": "STAR: Spectral and Trend Adaptive Regime-Guided Forecasting for Multivariate Time Series",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/iri69576.2026.00031",
+     "id": "https://openalex.org/W7211990612",
+     "citas": 0
+    },
+    {
+     "titulo": "A structure-aware routing based anomaly detection for industrial multi-sensor time series",
+     "anio": 2025,
+     "doi": "https://doi.org/10.1016/j.engappai.2025.112765",
+     "id": "https://openalex.org/W4415314869",
+     "citas": 3
+    },
+    {
+     "titulo": "A scale-adaptive spatio-temporal modeling approach for multivariate time-series anomaly detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/s10489-026-07120-5",
+     "id": "https://openalex.org/W7126376720",
+     "citas": 3
+    },
+    {
+     "titulo": "Synthetic Stock Data via a Mixture of Experts Neural SDE: Modeling Fibonacci Levels",
+     "anio": 2026,
+     "doi": "https://doi.org/10.2139/ssrn.7690700",
+     "id": "https://openalex.org/W7234257468",
+     "citas": 0
+    },
+    {
+     "titulo": "Time Series Anomaly Detection Based on the Combination of Trend Feature Discrimination and Expert Memory",
+     "anio": 2025,
+     "doi": "https://doi.org/10.4236/jcc.2025.1310004",
+     "id": "https://openalex.org/W4415211550",
+     "citas": 0
+    },
+    {
+     "titulo": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2606.24062",
+     "id": "https://openalex.org/W7165742765",
+     "citas": 1
+    },
+    {
+     "titulo": "Towards Foundational Models for Dynamical System Reconstruction: Hierarchical Meta-Learning via Mixture of Experts",
+     "anio": 2025,
+     "doi": "https://doi.org/10.48550/arxiv.2502.05335",
+     "id": "https://openalex.org/W4407372805",
+     "citas": 5
+    },
+    {
+     "titulo": "DRCAD: Dual-View Experts Routing and Counterfactual Generation for Explainable Time Series Anomaly Detection",
+     "anio": 2025,
+     "doi": "https://doi.org/10.1109/tifs.2025.3639899",
+     "id": "https://openalex.org/W4416961230",
+     "citas": 0
+    },
+    {
+     "titulo": "Time Series Anomaly Detection Based on Entropy-Sparsified Time-Frequency Fusion and MsRwGWO Meta-Optimization",
+     "anio": 2026,
+     "doi": "https://doi.org/10.14569/ijacsa.2026.0170299",
+     "id": "https://openalex.org/W7133739521",
+     "citas": 1
+    },
+    {
+     "titulo": "More Experts, Worse Dynamics: Inverse Scaling and Spectral Bias in Mixture-of-Experts State-Space Models",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2608.21840",
+     "id": "https://openalex.org/W7204161226",
+     "citas": 0
+    },
+    {
+     "titulo": "Fuzzy-MoE: Interpretable Regime-Conditioned Expert Routing for Non-Stationary Multivariate Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2608.20761",
+     "id": "https://openalex.org/W7204082394",
+     "citas": 0
+    },
+    {
+     "titulo": "FreFilterTST: a dynamic channel graph sparsification approach to multivariate time series anomaly detection with frequency-domain restoration",
+     "anio": 2025,
+     "doi": "https://doi.org/10.1038/s41598-025-33186-1",
+     "id": "https://openalex.org/W7116930136",
+     "citas": 2
+    },
+    {
+     "titulo": "MoE Nonstationary Transformer: A Self-Supervised Learning Framework for UAV Time-Series Anomaly Detection with Multiple Periodicities",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/978-981-92-3410-3_48",
+     "id": "https://openalex.org/W7169670689",
+     "citas": 0
+    },
+    {
+     "titulo": "Ensemble Methods for Financial Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.18523/2617-3808.2026.9.74-79",
+     "id": "https://openalex.org/W7238644138",
+     "citas": 0
+    },
+    {
+     "titulo": "MIRA: Medical Time Series Foundation Model for Real-World Health Data",
+     "anio": 2025,
+     "doi": "https://doi.org/10.52202/085713-3296",
+     "id": "https://openalex.org/W4417134201",
+     "citas": 51
+    },
+    {
+     "titulo": "Super-Linear: A Lightweight Pretrained Mixture of Linear Experts for Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2509.15105",
+     "id": "https://openalex.org/W4417077809",
+     "citas": 8
+    },
+    {
+     "titulo": "MoHETS: Long-term Time Series Forecasting with Mixture-of-Heterogeneous-Experts",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2601.21866",
+     "id": "https://openalex.org/W7126280403",
+     "citas": 3
+    },
+    {
+     "titulo": "CATF: A Manager-Worker Framework for Context-Aware Time-Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2611.05325",
+     "id": "https://openalex.org/W7225250503",
+     "citas": 0
+    },
+    {
+     "titulo": "FMoE: Frequency-Guided Multi-Period MoE Modeling for Time Series Forecasting",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729405",
+     "id": "https://openalex.org/W7222929542",
+     "citas": 3
+    },
+    {
+     "titulo": "MIRA: Medical Time Series Foundation Model for Real-World Health Data",
+     "anio": 2025,
+     "doi": null,
+     "id": "https://openalex.org/W7113159914",
+     "citas": 2
+    },
+    {
+     "titulo": "Foundation and pretrained time series models (Chronos, TimesFM, Moirai) in agriculture: Opportunities and limits",
+     "anio": 2026,
+     "doi": "https://doi.org/10.33545/26180723.2026.v9.i3h.4474",
+     "id": "https://openalex.org/W7223172665",
+     "citas": 0
+    },
+    {
+     "titulo": "MoEKAN: Multi-Scale Transformer-Based Gating KAN Experts Network for Time Series Forecasting",
+     "anio": 2025,
+     "doi": "https://doi.org/10.3390/s25237287",
+     "id": "https://openalex.org/W4417050048",
+     "citas": 3
+    },
+    {
+     "titulo": "SEER: Transformer-based Robust Time Series Forecasting via Automated Patch Enhancement and Replacement",
+     "anio": 2026,
+     "doi": "https://doi.org/10.48550/arxiv.2602.00589",
+     "id": "https://openalex.org/W7127290096",
+     "citas": 3
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 14,
+   "top": [
+    {
+     "titulo": "A Gaussian Process-based Streaming Algorithm for Prediction of Time Series With Regimes and Outliers",
+     "id": "http://arxiv.org/abs/2406.00570v1",
+     "anio": "2024"
+    },
+    {
+     "titulo": "MIRA: Medical Time Series Foundation Model for Real-World Health Data",
+     "id": "http://arxiv.org/abs/2506.07584v7",
+     "anio": "2025"
+    },
+    {
+     "titulo": "Super-Linear: A Lightweight Pretrained Mixture of Linear Experts for Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2509.15105v3",
+     "anio": "2025"
+    },
+    {
+     "titulo": "AME-TS: Anchored Mixture-of-Experts for Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2605.25166v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "MoHETS: Long-term Time Series Forecasting with Mixture-of-Heterogeneous-Experts",
+     "id": "http://arxiv.org/abs/2601.21866v2",
+     "anio": "2026"
+    },
+    {
+     "titulo": "Dynamic TMoE: A Drift-Aware Dynamic Mixture of Experts Framework for Non-Stationary Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2605.20678v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "Towards Foundational Models for Dynamical System Reconstruction: Hierarchical Meta-Learning via Mixture of Experts",
+     "id": "http://arxiv.org/abs/2502.05335v2",
+     "anio": "2025"
+    },
+    {
+     "titulo": "More Experts, Worse Dynamics: Inverse Scaling and Spectral Bias in Mixture-of-Experts State-Space Models",
+     "id": "http://arxiv.org/abs/2608.21840v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "CATF: A Manager-Worker Framework for Context-Aware Time-Series Forecasting",
+     "id": "http://arxiv.org/abs/2611.05325v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "DeRegiME: Deep Regime Mixtures for Probabilistic Forecasting under Distribution Shift",
+     "id": "http://arxiv.org/abs/2605.19231v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "RAVEN: A Regime-Aware Variable-context Expert Network for Financial Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2606.24062v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "Raw-Routed Mixture of Adapters: A Causal Intervention for Routing Collapse in Time Series Foundation Models",
+     "id": "http://arxiv.org/abs/2609.39445v1",
+     "anio": "2026"
+    },
+    {
+     "titulo": "A Three-Phase Foundation Model for Tax-Aware Personalized Portfolio Management",
+     "id": "http://arxiv.org/abs/2606.30997v3",
+     "anio": "2026"
+    },
+    {
+     "titulo": "FAME: Forecastability-Aware Mixture of Experts for Heterogeneous Time Series Forecasting",
+     "id": "http://arxiv.org/abs/2606.08896v1",
+     "anio": "2026"
+    }
+   ]
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C3": {
+  "openalex_q": "(\"gating network\" OR \"gated mixture\" OR \"mixture of experts\") AND (\"supply disruption\" OR \"supply chain disruption\" OR \"supply interruption\") AND forecasting",
+  "arxiv_q": "abs:\"supply chain disruption\" AND abs:forecasting AND (abs:gating OR abs:\"mixture of experts\")",
+  "dblp_q": "gating supply disruption forecasting",
+  "s2_q": "gating network supply disruption forecasting",
+  "openalex": {
+   "total": 1,
+   "top": [
+    {
+     "titulo": "An interpretable and uncertainty-aware big data framework for intelligent price forecasting of transmission engineering materials",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.fraope.2026.100811",
+     "id": "https://openalex.org/W7225459105",
+     "citas": 0
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 0,
+   "top": []
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C4": {
+  "openalex_q": "(\"regime switching\" OR \"regime-switching\") AND (neural OR \"deep learning\") AND (\"food\" OR \"agricultural\") AND (supply OR arrivals OR market)",
+  "arxiv_q": "abs:\"regime switching\" AND abs:neural AND abs:food",
+  "dblp_q": "regime switching neural food",
+  "s2_q": "regime switching neural network food supply",
+  "openalex": {
+   "total": 0,
+   "top": []
+  },
+  "arxiv": {
+   "total": 0,
+   "top": []
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C5": {
+  "openalex_q": "\"mezcla de expertos\" OR (\"redes neuronales\" AND abastecimiento AND \"series de tiempo\")",
+  "arxiv_q": "abs:\"mezcla de expertos\"",
+  "dblp_q": "mezcla expertos",
+  "s2_q": "mezcla de expertos series de tiempo abastecimiento",
+  "openalex": {
+   "total": 18,
+   "top": [
+    {
+     "titulo": "Mezcla de expertos superpuestos con penalización entrópica",
+     "anio": 2017,
+     "doi": null,
+     "id": "https://openalex.org/W2784194461",
+     "citas": 0
+    },
+    {
+     "titulo": "Sistema de clasificación paralelo basado en un ensamble de tipo mezcla de expertos",
+     "anio": 2017,
+     "doi": "https://doi.org/10.24275/uami.v118rd525",
+     "id": "https://openalex.org/W4210631220",
+     "citas": 0
+    },
+    {
+     "titulo": "Propuesta de Desarrollo de un Sistema Informático para Tutoría Académica en Ingeniería de Sistemas Basado en Mezcla de Expertos",
+     "anio": 2026,
+     "doi": "https://doi.org/10.15381/risi.v19i1.32321",
+     "id": "https://openalex.org/W7218773880",
+     "citas": 0
+    },
+    {
+     "titulo": "Optimización de procesos contables mediante mezcla de expertos con enrutamiento jerárquico con clasificación inteligente y selección basada en confianza",
+     "anio": 2026,
+     "doi": "https://doi.org/10.31381/perfilesingenieria.v22i25.8785",
+     "id": "https://openalex.org/W7225400882",
+     "citas": 0
+    },
+    {
+     "titulo": "Análisis Matemático y Arquitectónico de Modelos de Lenguaje Basados en Mezcla de Expertos Dispersa: El Caso de Estudio Grok-4",
+     "anio": 2025,
+     "doi": "https://doi.org/10.5281/zenodo.17645409",
+     "id": "https://openalex.org/W7106113038",
+     "citas": 0
+    },
+    {
+     "titulo": "Modelo de Simulación de Inventario basado en Redes Neuronales Artificiales Supervisadas y Algoritmos Genéticos para Optimizar el Stock de Medicamentos de la Clínica Ricardo Palma",
+     "anio": 2014,
+     "doi": "https://doi.org/10.21503/rci.v2i1.176",
+     "id": "https://openalex.org/W1915809565",
+     "citas": 2
+    },
+    {
+     "titulo": "MODELO DE SIMULACIÓN DE INVENTARIO BASADO EN REDES NEURONALES ARTIFICIALES SUPERVISADAS Y ALGORITMOS GENÉTICOS PARA OPTIMIZAR EL STOCK DE MEDICAMENTOS DE LA CLÍNICA RICARDO PALMA",
+     "anio": 2016,
+     "doi": null,
+     "id": "https://openalex.org/W2415493448",
+     "citas": 0
+    },
+    {
+     "titulo": "Pronóstico de caudales medios mensuales del rio caplina, aplicando redes neuronales artificiales (rna) y modelo autorregresivo periódico de primer orden par (1)",
+     "anio": 2019,
+     "doi": "https://doi.org/10.33017/reveciperu2011.0025/",
+     "id": "https://openalex.org/W3007115670",
+     "citas": 1
+    },
+    {
+     "titulo": "Técnicas de análisis predictivo para determinar la demanda de combustibles en centros de distribución en el Ecuador.",
+     "anio": 2025,
+     "doi": null,
+     "id": "https://openalex.org/W7225509762",
+     "citas": 0
+    },
+    {
+     "titulo": "Síndrome nefrótico: Su patogenia, anatomía patológica, fisiopatología y clínica",
+     "anio": 2017,
+     "doi": "https://doi.org/10.15581/021.8022",
+     "id": "https://openalex.org/W4313139241",
+     "citas": 0
+    },
+    {
+     "titulo": "PESPAD: una nueva herramienta para la predicción de la estructura secundaria de la proteína basada en árboles de decisión",
+     "anio": 2011,
+     "doi": "https://doi.org/10.25100/iyc.v12i2.2690",
+     "id": "https://openalex.org/W2164191184",
+     "citas": 5
+    },
+    {
+     "titulo": "Clasificadores con pesos funcionales por puertas",
+     "anio": 2016,
+     "doi": null,
+     "id": "https://openalex.org/W2466374079",
+     "citas": 0
+    },
+    {
+     "titulo": "Implementación de Gating Adaptativo, Routing Dinámico y Cross-Expert Attention en Agricultura de Precisión: Un Caso de Estudio sobre cultivo del limón en el Perú",
+     "anio": 2025,
+     "doi": "https://doi.org/10.31381/perfilesingenieria.v21i24.7951",
+     "id": "https://openalex.org/W7117540644",
+     "citas": 0
+    },
+    {
+     "titulo": "CNN-PROMOTER, NEW CONSENSUS PROMOTER PREDICTION PROGRAM BASED ON NEURAL NETWORKS",
+     "anio": 2011,
+     "doi": "https://doi.org/10.24050/reia.v8i15.253",
+     "id": "https://openalex.org/W2118926289",
+     "citas": 4
+    },
+    {
+     "titulo": "Elementos locales en conjuntos de clasificadores diseñados por \"Boosting\"",
+     "anio": 2013,
+     "doi": null,
+     "id": "https://openalex.org/W1593643478",
+     "citas": 2
+    },
+    {
+     "titulo": "Diseño de detectores robustos en aplicaciones radar",
+     "anio": 2012,
+     "doi": null,
+     "id": "https://openalex.org/W2137093460",
+     "citas": 2
+    },
+    {
+     "titulo": "Desarrollo de un sistema basado en múltiples LLMs mediante técnicas de ensamblaje para la mejora de la calidad de la información",
+     "anio": 2026,
+     "doi": null,
+     "id": "https://openalex.org/W7213708078",
+     "citas": 0
+    },
+    {
+     "titulo": "FUNDAMENTOS Y ARQUITECTURA MÓDULO 1. Arquitectura de Modelos de Lenguaje y Entornos de Ejecución",
+     "anio": 2026,
+     "doi": "https://doi.org/10.5281/zenodo.21765213",
+     "id": "https://openalex.org/W7172303475",
+     "citas": 0
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 0,
+   "top": []
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C6": {
+  "openalex_q": "\"mixture of experts\" AND (\"supervised gating\" OR \"gate supervision\" OR \"supervised gate\" OR \"gating supervision\")",
+  "arxiv_q": "abs:\"mixture of experts\" AND (abs:\"supervised gating\" OR abs:\"gate supervision\")",
+  "dblp_q": "supervised gating mixture experts",
+  "s2_q": "mixture of experts supervised gating",
+  "openalex": {
+   "total": 7,
+   "top": [
+    {
+     "titulo": "Dual Mixture-of-Experts with Self-Supervised Gating for Predicting Gastric Cancer Neoadjuvant Chemotherapy Efficacy",
+     "anio": 2025,
+     "doi": "https://doi.org/10.1109/cac67268.2025.11487533",
+     "id": "https://openalex.org/W7159635992",
+     "citas": 0
+    },
+    {
+     "titulo": "Self-Supervised Mixture-of-Experts by Uncertainty Estimation",
+     "anio": 2019,
+     "doi": "https://doi.org/10.1609/aaai.v33i01.33015933",
+     "id": "https://openalex.org/W2903685241",
+     "citas": 12
+    },
+    {
+     "titulo": "CoMEx: Continual Mixture of Experts for Fast Policy Adaptation in RAN Slicing",
+     "anio": 2026,
+     "doi": "https://doi.org/10.3390/app16041823",
+     "id": "https://openalex.org/W7128700647",
+     "citas": 2
+    },
+    {
+     "titulo": "Decoupling Mixture-of-experts Routing from Gradient Noise: A Framework for Structured Specialization and Soft Generalization Toward Robust and Efficient Inference",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1016/j.eswa.2026.131128",
+     "id": "https://openalex.org/W7123963791",
+     "citas": 4
+    },
+    {
+     "titulo": "DynK-hydra: improved dynamic architecture ensembling for efficient inference",
+     "anio": 2022,
+     "doi": "https://doi.org/10.1007/s40747-022-00897-1",
+     "id": "https://openalex.org/W4309342213",
+     "citas": 1
+    },
+    {
+     "titulo": "Supervised Versus Agentic Control in Adaptive Vision Systems: A Diagnostic Study of Reinforcement Learning Limitations",
+     "anio": 2026,
+     "doi": "https://doi.org/10.1007/978-3-032-44185-0_16",
+     "id": "https://openalex.org/W7225110228",
+     "citas": 0
+    },
+    {
+     "titulo": "When Emotions Conflict: A Reliability-Aware Framework for Arabic Multi-Label Emotion Detection",
+     "anio": 2026,
+     "doi": "https://doi.org/10.3390/technologies14070404",
+     "id": "https://openalex.org/W7166824460",
+     "citas": 0
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 0,
+   "top": []
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ },
+ "C7": {
+  "openalex_q": "SIPSA AND (\"deep learning\" OR \"neural network\" OR forecasting)",
+  "arxiv_q": "abs:SIPSA",
+  "dblp_q": "SIPSA",
+  "s2_q": "SIPSA food supply Colombia forecasting",
+  "openalex": {
+   "total": 1,
+   "top": [
+    {
+     "titulo": "SIPSA-Net: Shift-Invariant Pan Sharpening with Moving Object Alignment for Satellite Imagery",
+     "anio": 2021,
+     "doi": "https://doi.org/10.1109/cvpr46437.2021.01003",
+     "id": "https://openalex.org/W3175432749",
+     "citas": 52
+    }
+   ]
+  },
+  "arxiv": {
+   "total": 1,
+   "top": [
+    {
+     "titulo": "SIPSA-Net: Shift-Invariant Pan Sharpening with Moving Object Alignment for Satellite Imagery",
+     "id": "http://arxiv.org/abs/2105.02400v1",
+     "anio": "2021"
+    }
+   ]
+  },
+  "semantic_scholar": {
+   "error": "<HTTPError 429: ''>"
+  }
+ }
+}

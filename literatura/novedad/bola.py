@@ -23,7 +23,7 @@ for k, doi in semillas.items():
         r["referencias_titulos"] = tit
     out[k] = r
     print(k, r["citado_por"], {e: r[e]["total"] for e in ("cita_y_supply", "cita_y_regimen")}, flush=True)
-json.dump(out, open("bola_de_nieve_2026-11-28.json", "w"), ensure_ascii=False, indent=1)
+json.dump(out, open("bola_de_nieve_" + __import__("datetime").date.today().isoformat() + ".json", "w"), ensure_ascii=False, indent=1)
 for k in out:
     for e in ("cita_y_supply", "cita_y_regimen"):
         for y, t in out[k][e]["top"][:15]: print(f"  {k} {e}: {y} {t[:110]}")
